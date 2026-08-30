@@ -1,3 +1,18 @@
+/**
+ * The parser is the second step in the language interpretation pipeline. It takes
+ * the `Token[]` the lexer produces and turns it into a `Program` (an AST). This 
+ * is where actual language syntax is checked.
+ * 
+ * This is a recursive-descent parser, each grammar rule in `grammar.md` has a 
+ * matching `parseX` function below, and each one takes the current token position
+ * and returns both the node it built and the position just past it so the caller
+ * knows where to resume. There is no separate cursor object and rather `pos` is 
+ * just threaded through every call manually.
+ * 
+ * Read this file along with the grammar.md's EBNF if you're trying to follow how a
+ * specific construct parses, or adding a new one.
+ */
+
 import type { Token, TokenType } from "./lexer.js";
 import type { Bool, Expr, Target, Stmt, Program, Args, Params, FunctionDef, Param } from "./types.js";
 
@@ -40,6 +55,9 @@ function parseArrayLiteral(tokens: Token[], pos: number): { node: Expr, nextPos:
 }
 
 
+// primary := NUMBER | arrayLiteral | "(" expression ")" | IDENTIFIER ("(" arguments ")")?
+// the base case of the expression grammar -- everything that hasn't built out of a 
+// binary/unary operator around another expression
 function parsePrimary(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
   const token = tokens[pos]!;
 
@@ -75,6 +93,9 @@ function parsePrimary(tokens: Token[], pos: number): { node: Expr, nextPos: numb
 }
 
 
+// postfix := primary ("[" expression "]")*
+// array indexing is it's own rule rather than living inside of primary or factor.
+// this is to specifically avoid left recursion -- see grammar.md's note on this.
 function parsePostfix(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
   let { node, nextPos } = parsePrimary(tokens, pos);
 
@@ -88,6 +109,9 @@ function parsePostfix(tokens: Token[], pos: number): { node: Expr, nextPos: numb
 }
 
 
+// factor := "-" factor | postfix
+// Unary minus recurses into itself (not postfix) so "--x" parses as
+// nested negation rather than being rejected.
 function parseFactor(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
   const token = tokens[pos]!;
 
@@ -100,6 +124,8 @@ function parseFactor(tokens: Token[], pos: number): { node: Expr, nextPos: numbe
 }
 
 
+// term := factor (("*" | "/") factor)*
+// "*" and "/" bind tighter than "+" and "-" simply by being one level deeper in the chain
 function parseTerm(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
   let { node: left, nextPos } = parseFactor(tokens, pos);
   while (tokens[nextPos]?.type === "STAR" || tokens[nextPos]?.type === "SLASH") {
@@ -114,6 +140,7 @@ function parseTerm(tokens: Token[], pos: number): { node: Expr, nextPos: number 
 }
 
 
+// arithmetic := term (("+" | "-") term )*
 function parseArithmetic(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
   let { node: left, nextPos } = parseTerm(tokens, pos);
   while (tokens[nextPos]?.type === "PLUS" || tokens[nextPos]?.type === "MINUS") {
@@ -132,6 +159,10 @@ const COMPARISON_OP: Partial<Record<TokenType, Bool>> = {
   LT: "<", GT: ">", LE: "<=", GE: ">=", EQEQ: "==", NE: "!="
 };
 
+
+// comparison := arithmetic (("<" | ">" | "<=" | ">=" | "==" | "!=") arithmatic)?
+// deliberatley left a "?" not a "*" as comparisons do not chain. "a < b < c" parses the
+// first "a < b" and then fails on the second since comparison doesn't call itself
 function parseComparison(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
   let { node: left, nextPos } = parseArithmetic(tokens, pos);
 
@@ -148,6 +179,10 @@ function parseComparison(tokens: Token[], pos: number): { node: Expr, nextPos: n
 }
 
 
+// expression := comparison
+// the named entry point for the chain above (primary -> postfix -> factor ->
+// term -> comparison). every other parseX function that needs "any expression"
+// calls this instead of parseComparison directly
 function parseExpression(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
   return parseComparison(tokens, pos);
 }
@@ -366,6 +401,9 @@ function parseAssignment(tokens: Token[], pos: number): { node: Stmt, nextPos: n
 }
 
 
+// decides based on the current token which kind of statement this is.
+// IDENTIFIER is ambiguous on its own so it peaks one token ahead to
+// tell them apart
 function parseStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: number } {
   const token = tokens[pos]!;
   
@@ -400,6 +438,17 @@ function parseStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: nu
 }
 
 
+/**
+ * Parse a full token stream (as produced by `tokenise()`) into a `Program`.
+ * 
+ * A `Program` is a list of top-level statements and function definitions.
+ * Function definitions can only appear here, at the top level (see grammar.md
+ * for more details of why), never nested in a statment. 
+ * 
+ * @param tokens stream of tokens
+ * @returns list of statements and function definitions
+ * @throws {Error} on any token sequence that doesn't match the grammar
+ */
 export function parseProgram(tokens: Token[]): Program {
   const program: Program = [];
   let pos = skipNewLines(tokens, 0);

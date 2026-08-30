@@ -1,3 +1,18 @@
+/**
+ * The lexer program is the first step in the lanugage interpreting pipeline.
+ * It is responsible for taking the source text file and converting that into a 
+ * stream of tokens. These tokens are any single blocks of information within the
+ * source code file, such as a single variable identifier or any operation symbols.
+ * 
+ * The lexer does not determine any program correctness and is only responsible for
+ * converting the source into tokens, as such the only errors it throws are fundamental
+ * formating errors where the input block of text cannot be matched to any know tokens.
+ * 
+ * This stream of tokens is then handed over to the parser later which program 
+ * correctness is verified then.
+ */
+
+/** Every kind of token `tokenise()` can produce. see `grammar.md` for more details */
 export type TokenType = 
   | "NUMBER" | "IDENTIFIER" 
   | "IF" | "THEN" | "ELSE" | "END"
@@ -8,6 +23,16 @@ export type TokenType =
   | "LPAREN" | "RPAREN" | "LBRACK" | "RBRACK" | "COMMA"
   | "NEWLINE" | "EOF";
 
+/** 
+ * A single token produced by `tokenise()`
+ * 
+ * `value` is always the exact source text which was scanned to produce the
+ * token (so a `NUMBER` token's value is still a string, e.g. `"42"` not `42`).
+ * The parser is responsible for converting it to the type it actually needs.
+ * 
+ * `line` is 1-indexed and is what every `"(line N)"` error message comes from.  
+ * 
+ */
 export interface Token {
   type: TokenType;
   value: string;
@@ -23,6 +48,7 @@ function scanNumber(source: string, start: number, line: number): { token: Token
   return {token: { type: "NUMBER", value: text, line }, nextPos: end};
 }
 
+// reserved words -- anything scanned by scanWord() that isn't here is an IDENTIFIER
 const KEYWORDS: Record<string, TokenType> = {
   if: "IF", then: "THEN", else: "ELSE", end: "END",
   while: "WHILE", for: "FOR", do: "DO", to: "TO", downto: "DOWNTO",
@@ -51,7 +77,7 @@ function scanComp(source: string, start: number, line: number): { token: Token, 
   }
   const value = source.slice(start, end);
   if (value === "!") {
-    throw new Error(`Unexpected char "!" on line ${line} - did you mean "!="?`);
+    throw new Error(`Unexpected char "!" - did you mean "!="? (line ${line})`);
   }
   const type = COMPARISON[value]!;
   return { token: { type, value, line}, nextPos: end };
@@ -62,6 +88,18 @@ const SYMBOLS: Record<string, TokenType> = {
  "(": "LPAREN", ")": "RPAREN", "[": "LBRACK", "]": "RBRACK"
 };
 
+/**
+ * Scans source text into an array of tokens, ending with a `EOF` token so
+ * the parser knows when a programs token stream has finished.
+ * 
+ * This only validates that every character can be turned into *some* token --
+ * it has no idea on the resulting sequences correctness. `parseProgram()` is
+ * what will reject incorrect program syntax.
+ * 
+ * @param source input raw source code text file as a string
+ * @returns a stream of tokens
+ * @throws {Error} an any character that cannot start a valid token
+ */
 export function tokenise(source: string): Token[] {
   source = source.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
   
@@ -106,7 +144,7 @@ export function tokenise(source: string): Token[] {
       continue;
     }
 
-    throw new Error(`Unexpected character "${char}" on line ${line}`);
+    throw new Error(`Unexpected character "${char}" (line ${line})`);
   }
 
   tokens.push({ type: "EOF", value: "", line });
