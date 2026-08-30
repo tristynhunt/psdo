@@ -1,0 +1,93 @@
+// =========== AST Types =========== //
+
+export type Binary = | "+" | "-" | "*" | "/";
+export type Bool   = | "<" | ">" | "<=" | ">=" | "==" | "!=";
+export type Unary  =   "-";
+export type Direction = | "TO" | "DOWNTO";
+export type Args = Expr[];
+export type Param = { name: string; byRef: boolean };
+export type Params = Param[];
+export type Call = { kind: "Call"; name: string; args: Args; line: number };
+export type Target = { name: string; indices: Expr[] };
+
+export type Expr = 
+  | { kind: "Number"; value: number }
+  | { kind: "Variable"; name: string }
+  | { kind: "Array"; elements: Expr[] }
+  | { kind: "Index"; array: Expr; index: Expr}
+  | { kind: "Binary"; op: Binary | Bool; left: Expr; right: Expr }
+  | { kind: "Unary"; op: Unary; operand: Expr }
+  | Call;
+
+export type Stmt =
+  | { kind: "Assign"; target: Target; value: Expr; line: number }
+  | { kind: "If"; condition: Expr; thenBranch: Stmt[]; elseBranch: Stmt[] | null; line: number }
+  | { kind: "While"; condition: Expr; block: Stmt[]; line: number }
+  | { kind: "For"; name: string; from: Expr; dir: Direction; to: Expr; block: Stmt[]; line: number }
+  | { kind: "Return"; value: Expr | undefined; line: number }
+  | Call;
+
+export type FunctionDef = { kind: "Function"; name: string; params: Params; block: Stmt[]; line: number };
+
+export type Program = (Stmt | FunctionDef)[];
+
+// ======= Interpreter Types ======= //
+
+export interface GraphNode {
+  id: string;
+  value: number;
+}
+
+export interface GraphEdge {
+  from: string;
+  to: string;
+  weight?: number;
+}
+
+export type Structure = 
+  | { kind: "array"; id: string; values: Value[] }
+  | { kind: "graph"; id: string; nodes: GraphNode[]; edges: GraphEdge[] };
+
+export type FrameEvent =
+  | { kind: "assign"; name: string; value: Value }
+  | { kind: "return"; name: string; value: Value }
+  | { kind: "branch"; taken: boolean }
+  | { kind: "compare"; a: number; b: number; result: boolean }
+  | { kind: "swap"; a: number; b: number }
+  | { kind: "visit"; nodeId: string };
+
+export interface Counters {
+  comparisons: number;
+  swaps: number;
+  visits: number;
+}
+
+export type Value = number | Value[];
+
+export type Env = Map<string, Value>;
+export type FunctionMap = Map<string, FunctionDef>;
+
+export type Ref = { get(): Value; set(v: Value): void };
+export type RefEnv = Map<string, Ref>;
+
+export interface Scope {
+  env: Env;
+  refs: RefEnv;
+  depth: number;
+}
+
+export interface Memory {
+  stackDepth: number;
+  arrayCells: number;
+  // TODO: add graph cells
+}
+
+export interface Frame {
+  line: number;
+  event: FrameEvent;
+  structures: Structure[];
+  env: Record<string, Value>;
+  counters: Counters;
+  memory: Memory;
+  timestampMs: number;
+}

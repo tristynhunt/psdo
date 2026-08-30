@@ -1,0 +1,6 @@
+{
+  "swap": {
+    "counters": { "swaps": 1 },
+    "event": { "kind": "swap", "a": "$arg0", "b": "$arg1" }
+  }
+}

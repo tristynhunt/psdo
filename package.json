@@ -1,0 +1,26 @@
+{
+  "name": "psdo-compiler",
+  "version": "0.1.0",
+  "description": "lexer, parser, and interpreter for the psdo pseudocode language",
+  "author": "rgbtq",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "lexer-test": "tsx test/lexer-test.ts",
+    "ast-test": "tsx test/ast-test.ts",
+    "interp-test": "tsx test/interp-test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  }
+}
