@@ -20,6 +20,7 @@ export type TokenType =
   | "FUNCTION" | "RETURN" | "REF"
   | "PLUS" | "MINUS" | "STAR" | "SLASH"
   | "EQ" | "LT" | "GT" | "LE" | "GE" | "EQEQ" | "NE"
+  | "AND" | "OR"
   | "LPAREN" | "RPAREN" | "LBRACK" | "RBRACK" | "COMMA"
   | "NEWLINE" | "EOF";
 
@@ -52,7 +53,8 @@ function scanNumber(source: string, start: number, line: number): { token: Token
 const KEYWORDS: Record<string, TokenType> = {
   if: "IF", then: "THEN", else: "ELSE", end: "END",
   while: "WHILE", for: "FOR", do: "DO", to: "TO", downto: "DOWNTO",
-  function: "FUNCTION", return: "RETURN", ref: "REF"
+  function: "FUNCTION", return: "RETURN", ref: "REF",
+  and: "AND", or: "OR"
 };
 
 function scanWord(source: string, start: number, line: number): { token: Token, nextPos: number} {

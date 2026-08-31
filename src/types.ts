@@ -2,6 +2,7 @@
 
 export type Binary = | "+" | "-" | "*" | "/";
 export type Bool   = | "<" | ">" | "<=" | ">=" | "==" | "!=";
+export type Logic  = | "and" | "or";
 export type Unary  =   "-";
 export type Direction = | "TO" | "DOWNTO";
 export type Args = Expr[];
@@ -15,7 +16,7 @@ export type Expr =
   | { kind: "Variable"; name: string }
   | { kind: "Array"; elements: Expr[] }
   | { kind: "Index"; array: Expr; index: Expr}
-  | { kind: "Binary"; op: Binary | Bool; left: Expr; right: Expr }
+  | { kind: "Binary"; op: Binary | Bool | Logic; left: Expr; right: Expr }
   | { kind: "Unary"; op: Unary; operand: Expr }
   | Call;
 

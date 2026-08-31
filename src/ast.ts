@@ -14,7 +14,7 @@
  */
 
 import type { Token, TokenType } from "./lexer.js";
-import type { Bool, Expr, Target, Stmt, Program, Args, Params, FunctionDef, Param } from "./types.js";
+import type { Bool, Expr, Target, Stmt, Program, Args, Params, FunctionDef, Param, Logic } from "./types.js";
 
 function skipNewLines(tokens: Token[], pos: number): number {
   let nextPos = pos;
@@ -178,13 +178,32 @@ function parseComparison(tokens: Token[], pos: number): { node: Expr, nextPos: n
   return { node: left, nextPos };
 }
 
+const LOGIC_OP: Partial<Record<TokenType, Logic>> = {
+  AND: "and", OR: "or"
+};
+
+function parseLogic(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
+  let { node: left, nextPos } = parseComparison(tokens, pos);
+
+  const opToken = tokens[nextPos];
+  const op = opToken && LOGIC_OP[opToken.type];
+
+  if (op) {
+    const right = parseComparison(tokens, nextPos + 1);
+    left = { kind: "Binary", op, left, right: right.node };
+    nextPos = right.nextPos;
+  }
+
+  return { node: left, nextPos };
+}
+
 
 // expression := comparison
 // the named entry point for the chain above (primary -> postfix -> factor ->
 // term -> comparison). every other parseX function that needs "any expression"
 // calls this instead of parseComparison directly
 function parseExpression(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
-  return parseComparison(tokens, pos);
+  return parseLogic(tokens, pos);
 }
 
 

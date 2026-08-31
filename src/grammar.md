@@ -29,6 +29,8 @@ Source text is scanned from left to right into a flattened token stream (see `le
   
   | Keyword    | Token      |
   | ---------- | ---------- |
+  | `and`      | `AND`      |
+  | `or`       | `OR`       |
   | `if`       | `IF`       |
   | `then`     | `THEN`     |
   | `else`     | `ELSE`     |
@@ -72,7 +74,8 @@ arguments      := (expression ("," expression)*)?
 whileStatement := "while" expression "do" statement* "end"
 forStatment    := "for" IDENTIFIER "=" expression ("to" | "downto") expression "do" statement* "end"
 ifStatement    := "if" expression "then" statement* ("else" statement*)? "end"
-expression 	   := comparison
+expression 	   := logic
+logic          := comparison (("and" | "or") comparison)?
 comparison 	   := arithmetic (("<" | ">" | "<=" | ">=" | "==" | "!=") arithmatic)?
 arithmetic     := term (("+" | "-") term)*
 term           := factor (("*" | "/") factor)*
@@ -92,11 +95,12 @@ From lowest to highest (reflects the grammar rule nesting above):
 
 | Precedence  | Operators                         | Associativity  |
 | ----------- | --------------------------------- | -------------- |
-| 1 (lowest)  | `<` `>` `<=` `>=` `==` `!=`       | none (non-chaining) |
-| 2           | `+` `-` (binary)                  | left           |
-| 3           | `*` `/`                           | left           |
-| 4           | `-` (unary negation)              | right (prefix) |
-| 5 (highest) | `[...]` (indexing), `(...)` (grouping/call) | left |
+| 1 (lowest)  | `and` `or` (binary)               | left           |
+| 2           | `<` `>` `<=` `>=` `==` `!=`       | none (non-chaining) |
+| 3           | `+` `-` (binary)                  | left           |
+| 4           | `*` `/`                           | left           |
+| 5           | `-` (unary negation)              | right (prefix) |
+| 6 (highest) | `[...]` (indexing), `(...)` (grouping/call) | left |
 
 There are no logical operators as of yet (`and`/`or`/`not`). The only way to combine condition right now is by using neted `if`.
 

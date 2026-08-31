@@ -1,4 +1,4 @@
-import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref } from "./types.js";
+import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic } from "./types.js";
 import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { tokenise } from "./lexer.js";
@@ -46,7 +46,7 @@ function applyEventTemplate(template: Record<string, unknown>, argValues: Value[
   return result as FrameEvent;
 }
 
-const binaryOp: Record<Binary | Bool, (a: number, b: number) => number> = {
+const binaryOp: Record<Binary | Bool | Logic, (a: number, b: number) => number> = {
   "+":  (a, b) => a + b,
   "-":  (a, b) => a - b,
   "*":  (a, b) => a * b,
@@ -57,9 +57,11 @@ const binaryOp: Record<Binary | Bool, (a: number, b: number) => number> = {
   ">=": (a, b) => a >= b ? 1 : 0,
   "==": (a, b) => a === b ? 1 : 0,
   "!=": (a, b) => a !== b ? 1 : 0,
+  "or": (a, b) => (a !== 0) || (b !== 0) ? 1 : 0,
+  "and":(a, b) => (a !== 0) && (b !== 0) ? 1 : 0,
 };
 
-const COMPARISON_OPS = new Set<Binary | Bool>(["<", ">", "<=", ">=", "==", "!="]);
+const COMPARISON_OPS = new Set<Binary | Bool | Logic>(["<", ">", "<=", ">=", "==", "!="]);
 
 class ReturnSignal {
   constructor(public value: Value | undefined) {}
