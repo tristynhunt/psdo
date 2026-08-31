@@ -179,7 +179,7 @@ function countArrayCells(env: Env): number {
 function deriveStructures(env: Env): Structure[] {
   const structures: Structure[] = [];
   for (const [name, value] of env.entries()) {
-    if (Array.isArray(value)) structures.push({ kind: "array", id: name, values: value });
+    if (Array.isArray(value)) structures.push({ kind: "array", id: name, values: structuredClone(value) });
   }
   return structures;
 }
@@ -203,7 +203,7 @@ function makeFrame(
   return {
     line, event,
     structures: deriveStructures(scope.env),
-    env: Object.fromEntries(scope.env),
+    env: Object.fromEntries(structuredClone(scope.env)),
     counters,
     memory,
     timestampMs: performance.now(),
@@ -233,7 +233,7 @@ function execute(stmt: Stmt, scope: Scope, functions: FunctionMap, frames: Frame
         container[lastIdx] = value;
       }
 
-      const event: FrameEvent = { kind: "assign", name: target.name, value };
+      const event: FrameEvent = { kind: "assign", name: target.name, value: structuredClone(value) };
       frames.push(makeFrame(frames, stmt.line, event, scope));
       return;
     }
@@ -317,7 +317,7 @@ function callFunction(call: Call, scope: Scope, functions: FunctionMap, frames: 
   } catch (error) {
     if (!(error instanceof ReturnSignal)) throw error;
     returnValue = error.value;
-    const event: FrameEvent = { kind: "return", name, value: returnValue ?? 0 };
+    const event: FrameEvent = { kind: "return", name, value: structuredClone(returnValue ?? 0) };
     frames.push(makeFrame(frames, line, event, funcScope));
   }
 
