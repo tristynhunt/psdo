@@ -1,4 +1,4 @@
-import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic } from "./types.js";
+import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location } from "./types.js";
 import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { tokenise } from "./lexer.js";
@@ -26,18 +26,28 @@ const PRELUDE_FUNCTIONS = loadPrelude();
 const PRELUDE_NAMES = new Set(PRELUDE_FUNCTIONS.map(f => f.name));
 const INSTRUMENTATION = loadInstrumentation();
 
-function applyEventTemplate(template: Record<string, unknown>, argValues: Value[]): FrameEvent {
+function applyEventTemplate(template: Record<string, unknown>, argValues: Value[], argLocations: (Location | undefined)[]): FrameEvent {
   const result: Record<string, unknown> = {};
   for (const [key, val] of Object.entries(template)) {
     if (typeof val === "string") {
-      const match = /^\$arg(\d+)$/.exec(val);
-      if (match) {
-        const idx = Number(match[1]);
+      const argMatch = /^\$arg(\d+)$/.exec(val);
+      if (argMatch) {
+        const idx = Number(argMatch[1]);
         const argVal = argValues[idx];
         if (argVal === undefined) {
           throw new Error(`Instrumentation template references $arg${idx} but only ${argValues.length} argument(s) were given`);
         }
         result[key] = argVal;
+        continue;
+      }
+
+      const locMatch = /^\$argLoc(\d+)$/.exec(val);
+      if (locMatch) {
+        const idx = Number(locMatch[1]);
+        if (idx >= argLocations.length) {
+          throw new Error(`Instrumentation template references $argLoc${idx} but only ${argLocations.length} argument(s) were given`);
+        }
+        if (argLocations[idx] !== undefined) result[key] = argLocations[idx];
         continue;
       }
     }
@@ -86,6 +96,43 @@ function toArr(val: Value): Value[] {
   throw new Error("Expected array type type");
 }
 
+let structureIds = new WeakMap<Value[], string>();
+let nextStructureId = 0;
+
+function stableIdFor(arr: Value[]): string {
+  let id = structureIds.get(arr);
+  if (id === undefined) {
+    id = `struct${nextStructureId++}`;
+    structureIds.set(arr, id);
+  }
+  return id;
+}
+
+interface Located {
+  value: Value;
+  location?: Location;
+}
+
+function evaluateLocated(expr: Expr, scope: Scope, functions: FunctionMap, frames: Frame[], line: number): Located {
+  if (expr.kind === "Variable") {
+    const value = readVar(expr.name, scope);
+    const structureId = Array.isArray(value) ? stableIdFor(value) : expr.name;
+    return { value, location: { structureId, indices: [] } };
+  }
+
+  if (expr.kind === "Index") {
+    const base = evaluateLocated(expr.array, scope, functions, frames, line);
+    const arr = toArr(base.value);
+    const idx = toNum(evaluate(expr.index, scope, functions, frames, line));
+    const val = arr[idx];
+    if (val === undefined) throw new Error(`Index ${idx} out of bounds`);
+    const location = base.location && { structureId: base.location.structureId, indices: [...base.location.indices, idx] };
+    return location ? { value: val, location } : { value: val };
+  }
+
+  return { value: evaluate(expr, scope, functions, frames, line) };
+}
+
 function readVar(name: string, scope: Scope): Value {
   const ref = scope.refs.get(name);
   if (ref) return ref.get();
@@ -105,15 +152,20 @@ function resolveRef(expr: Expr, scope: Scope, functions: FunctionMap, frames: Fr
     const existing = scope.refs.get(expr.name);
     if (existing) return existing;
     const name = expr.name;
+    const value = readVar(name, scope);
+    const structureId = Array.isArray(value) ? stableIdFor(value) : name;
     return {
       get: () => readVar(name, scope),
       set: (v: Value) => writeVar(name, v, scope),
+      location: { structureId, indices: [] }
     };
   }
 
   if (expr.kind === "Index") {
-    const arr = toArr(evaluate(expr.array, scope, functions, frames, line));
+    const base = evaluateLocated(expr.array, scope, functions, frames, line);
+    const arr = toArr(base.value);
     const idx = toNum(evaluate(expr.index, scope, functions, frames, line));
+    const location = base.location && { structureId: base.location.structureId, indices: [...base.location.indices, idx] };
     return {
       get: () => {
         const v = arr[idx];
@@ -121,6 +173,7 @@ function resolveRef(expr: Expr, scope: Scope, functions: FunctionMap, frames: Fr
         return v;
       },
       set: (v: Value) => { arr[idx] = v; },
+      ...(location ? { location } : {})
     };
   }
 
@@ -144,12 +197,18 @@ function evaluate(expr: Expr, scope: Scope, functions: FunctionMap, frames: Fram
       return val;
     }
     case "Binary": {
-      const left = toNum(evaluate(expr.left, scope, functions, frames, line));
-      const right = toNum(evaluate(expr.right, scope, functions, frames, line));
+      const leftL = evaluateLocated(expr.left, scope, functions, frames, line);
+      const rightL = evaluateLocated(expr.right, scope, functions, frames, line);
+      const left = toNum(leftL.value);
+      const right = toNum(rightL.value);
       const result =  binaryOp[expr.op](left, right);
       
       if (COMPARISON_OPS.has(expr.op)) {
-        const event: FrameEvent = { kind: "compare", a: left, b: right, result: result != 0 };
+        const event: FrameEvent = {
+          kind: "compare", a: left, b: right, result: result != 0,
+          ...(leftL.location ? { aLocation: leftL.location } : {}),
+          ...(rightL.location ? { bLocation: rightL.location } : {}),
+        };
         frames.push(makeFrame(frames, line, event, scope, { comparisons: 1 }));
       }
       return result;
@@ -181,7 +240,7 @@ function countArrayCells(env: Env): number {
 function deriveStructures(env: Env): Structure[] {
   const structures: Structure[] = [];
   for (const [name, value] of env.entries()) {
-    if (Array.isArray(value)) structures.push({ kind: "array", id: name, values: structuredClone(value) });
+    if (Array.isArray(value)) structures.push({ kind: "array", id: stableIdFor(value), name, values: structuredClone(value) });
   }
   return structures;
 }
@@ -217,14 +276,19 @@ function execute(stmt: Stmt, scope: Scope, functions: FunctionMap, frames: Frame
     case "Assign": {
       let value = evaluate(stmt.value, scope, functions, frames, stmt.line);
       const target = stmt.target;
+      let location: Location | undefined;
 
       if (target.indices.length === 0) {
         writeVar(target.name, value, scope);
       } else {
-        let container = toArr(readVar(target.name, scope));
+        const root = toArr(readVar(target.name, scope));
+        const structureId = stableIdFor(root);
+        const indices: number[] = [];
+        let container = root;
 
         for (let i = 0; i < target.indices.length - 1; i++) {
           const idx = toNum(evaluate(target.indices[i]!, scope, functions, frames, stmt.line));
+          indices.push(idx);
           const next = container[idx];
           if (!Array.isArray(next)) {
             throw new Error(`Cannot index into "${target.name}" at depth ${i}`);
@@ -232,10 +296,15 @@ function execute(stmt: Stmt, scope: Scope, functions: FunctionMap, frames: Frame
           container = next;
         }
         const lastIdx = toNum(evaluate(target.indices.at(-1)!, scope, functions, frames, stmt.line));
+        indices.push(lastIdx);
         container[lastIdx] = value;
+        location = { structureId, indices };
       }
 
-      const event: FrameEvent = { kind: "assign", name: target.name, value: structuredClone(value) };
+      const event: FrameEvent = {
+        kind: "assign", name: target.name, value: structuredClone(value),
+        ...(location ? { location } : {})
+      };
       frames.push(makeFrame(frames, stmt.line, event, scope));
       return;
     }
@@ -294,6 +363,7 @@ function callFunction(call: Call, scope: Scope, functions: FunctionMap, frames: 
   const funcEnv: Env = new Map();
   const funcRefs: RefEnv = new Map();
   const argSnapshot: Value[] = [];
+  const argLocations: (Location | undefined)[] = [];
 
   for (let i = 0; i < args.length; i++) {
     const param = params[i]!;
@@ -301,10 +371,12 @@ function callFunction(call: Call, scope: Scope, functions: FunctionMap, frames: 
       const ref = resolveRef(args[i]!, scope, functions, frames, line);
       funcRefs.set(param.name, ref);
       argSnapshot.push(ref.get());
+      argLocations.push(ref.location);
     } else {
-      const value = evaluate(args[i]!, scope, functions, frames, line);
-      funcEnv.set(param.name, value);
-      argSnapshot.push(value);
+      const located = evaluateLocated(args[i]!, scope, functions, frames, line);
+      funcEnv.set(param.name, located.value);
+      argSnapshot.push(located.value);
+      argLocations.push(located.location);
     }
   }
 
@@ -325,7 +397,7 @@ function callFunction(call: Call, scope: Scope, functions: FunctionMap, frames: 
 
   const instrumentation = INSTRUMENTATION[name];
   if (instrumentation) {
-    const event = instrumentation.event ? applyEventTemplate(instrumentation.event, argSnapshot) : undefined;
+    const event = instrumentation.event ? applyEventTemplate(instrumentation.event, argSnapshot, argLocations) : undefined;
     if (event) frames.push(makeFrame(frames, line, event, scope, instrumentation.counters));
   }
 
@@ -333,6 +405,8 @@ function callFunction(call: Call, scope: Scope, functions: FunctionMap, frames: 
 }
 
 export function interpret(program: Program): Frame[] {
+  structureIds = new WeakMap();
+  nextStructureId = 0;
   const env: Env = new Map();
   const frames: Frame[] = [];
   const functions: FunctionMap = new Map();

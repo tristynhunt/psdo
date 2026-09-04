@@ -46,16 +46,18 @@ export interface GraphEdge {
 }
 
 export type Structure = 
-  | { kind: "array"; id: string; values: Value[] }
+  | { kind: "array"; id: string; name: string; values: Value[] }
   | { kind: "graph"; id: string; nodes: GraphNode[]; edges: GraphEdge[] };
 
 export type FrameEvent =
-  | { kind: "assign"; name: string; value: Value }
+  | { kind: "assign"; name: string; value: Value; location?: Location }
   | { kind: "return"; name: string; value: Value }
   | { kind: "branch"; taken: boolean }
-  | { kind: "compare"; a: number; b: number; result: boolean }
-  | { kind: "swap"; a: number; b: number }
+  | { kind: "compare"; a: number; b: number; result: boolean; aLocation?: Location; bLocation?: Location; }
+  | { kind: "swap"; a: number; b: number; aLocation?: Location; bLocation?: Location; }
   | { kind: "visit"; nodeId: string };
+
+export type Location = { structureId: string, indices: number[] }
 
 export interface Counters {
   comparisons: number;
@@ -68,7 +70,7 @@ export type Value = number | Value[];
 export type Env = Map<string, Value>;
 export type FunctionMap = Map<string, FunctionDef>;
 
-export type Ref = { get(): Value; set(v: Value): void };
+export type Ref = { get(): Value; set(v: Value): void, location?: Location };
 export type RefEnv = Map<string, Ref>;
 
 export interface Scope {
