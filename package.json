@@ -11,7 +11,7 @@
   },
   "files": ["dist"],
   "scripts": {
-    "build": "tsc && node scripts/copy-assets.mjs",
+    "build": "tsc --project tsconfig.build.json && node scripts/copy-assets.mjs",
     "dev": "tsc --watch",
     "typecheck": "tsc --noEmit",
     "lexer-test": "tsx test/lexer-test.ts",
