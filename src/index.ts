@@ -9,6 +9,6 @@ import { parseProgram } from "./ast.js";
 import { interpret } from "./interpreter.js";
 import type { Frame } from "./types.js";
 
-export function run(source: string): Frame[] {
-  return interpret(parseProgram(tokenise(source)));
+export function run(source: string, inject?: string): Frame[] {
+  return interpret(parseProgram(tokenise(`${inject ?? ""}\n${source}\n`)));
 }
