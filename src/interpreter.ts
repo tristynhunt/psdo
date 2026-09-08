@@ -6,6 +6,9 @@ import { parseProgram } from "./ast.js";
 
 const PRELUDE_PATH = fileURLToPath(new URL("./prelude.psdo", import.meta.url));
 const INSTRUMENTATION_PATH = fileURLToPath(new URL("./instrumentation.json", import.meta.url));
+const STACK_DEPTH_LIMIT = 128;
+const EXECUTION_LIMIT = 165535;
+let   EXECUTION_COUNT = 0;
 
 interface InstrumentationEntry {
   counters?: Partial<Counters>;
@@ -272,6 +275,11 @@ function makeFrame(
 }
 
 function execute(stmt: Stmt, scope: Scope, functions: FunctionMap, frames: Frame[]) {
+  EXECUTION_COUNT++;
+  if (EXECUTION_COUNT >= EXECUTION_LIMIT) {
+    throw new Error(`Execution limit of ${EXECUTION_LIMIT} reached, ensure there are no infinite loops (line ${stmt.line})`);
+  }
+  
   switch (stmt.kind) {
     case "Assign": {
       let value = evaluate(stmt.value, scope, functions, frames, stmt.line);
@@ -353,6 +361,10 @@ function execute(stmt: Stmt, scope: Scope, functions: FunctionMap, frames: Frame
 
 
 function callFunction(call: Call, scope: Scope, functions: FunctionMap, frames: Frame[]): Value | undefined {
+  if (scope.depth >= STACK_DEPTH_LIMIT) {
+    throw new Error(`Stack depth limit of ${STACK_DEPTH_LIMIT} reached, ensure there are no infinite loops (line ${call.line})`);
+  }
+  
   const { name, args, line } = call;
 
   const funct = functions.get(name);
