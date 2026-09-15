@@ -47,7 +47,7 @@ export interface GraphEdge {
 
 export type Structure = 
   | { kind: "array"; id: string; name: string; values: Value[] }
-  | { kind: "graph"; id: string; nodes: GraphNode[]; edges: GraphEdge[] };
+  | { kind: "graph"; id: string; name: string; nodes: GraphNode[]; edges: GraphEdge[] };
 
 export type FrameEvent =
   | { kind: "assign"; name: string; value: Value; location?: Location }
