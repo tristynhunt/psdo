@@ -1,33 +1,20 @@
 import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location } from "./types.js";
-import { readFileSync } from "fs";
-import { fileURLToPath } from "url";
 import { tokenise } from "./lexer.js";
 import { parseProgram } from "./ast.js";
+import { PRELUDE } from "./prelude.js"
+import { INSTRUMENTATION } from "./instrumentation.js"
 
-const PRELUDE_PATH = fileURLToPath(new URL("./prelude.psdo", import.meta.url));
-const INSTRUMENTATION_PATH = fileURLToPath(new URL("./instrumentation.json", import.meta.url));
 const STACK_DEPTH_LIMIT = 128;
 const EXECUTION_LIMIT = 165535;
 let   EXECUTION_COUNT = 0;
 
-interface InstrumentationEntry {
-  counters?: Partial<Counters>;
-  event?: Record<string, unknown>;
-}
-
 function loadPrelude(): FunctionDef[] {
-  const source = readFileSync(PRELUDE_PATH, "utf8");
-  const program = parseProgram(tokenise(source));
+  const program = parseProgram(tokenise(PRELUDE));
   return program.filter((stmt): stmt is FunctionDef => stmt.kind === "Function");
-}
-
-function loadInstrumentation(): Record<string, InstrumentationEntry> {
-  return JSON.parse(readFileSync(INSTRUMENTATION_PATH, "utf8"));
 }
 
 const PRELUDE_FUNCTIONS = loadPrelude();
 const PRELUDE_NAMES = new Set(PRELUDE_FUNCTIONS.map(f => f.name));
-const INSTRUMENTATION = loadInstrumentation();
 
 function applyEventTemplate(template: Record<string, unknown>, argValues: Value[], argLocations: (Location | undefined)[]): FrameEvent {
   const result: Record<string, unknown> = {};
