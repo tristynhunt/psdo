@@ -61,6 +61,11 @@ const binaryOp: Record<Binary | Bool | Logic, (a: number, b: number) => number> 
   "and":(a, b) => (a !== 0) && (b !== 0) ? 1 : 0,
 };
 
+const lazyEvalCheck: Partial<Record<Binary | Bool | Logic, (a: number) => boolean>> = {
+  "and": (a) => a === 0,
+  "or":  (a) => a !== 0,
+}
+
 const COMPARISON_OPS = new Set<Binary | Bool | Logic>(["<", ">", "<=", ">=", "==", "!="]);
 
 class ReturnSignal {
@@ -188,11 +193,21 @@ function evaluate(expr: Expr, scope: Scope, functions: FunctionMap, frames: Fram
     }
     case "Binary": {
       const leftL = evaluateLocated(expr.left, scope, functions, frames, line);
-      const rightL = evaluateLocated(expr.right, scope, functions, frames, line);
       const left = toNum(leftL.value);
-      const right = toNum(rightL.value);
-      const result =  binaryOp[expr.op](left, right);
-      
+      let rightL;
+      let right;
+      let result;
+
+      const lazyCheck = lazyEvalCheck[expr.op] !== undefined ? lazyEvalCheck[expr.op]!(left) : false;
+      try {
+        rightL = evaluateLocated(expr.right, scope, functions, frames, line);
+        right = toNum(rightL.value);
+        result =  binaryOp[expr.op](left, right);
+        
+      } catch (error) {
+        if (!lazyCheck) throw error;
+        right = left; result = left; rightL = leftL;
+      }
       if (COMPARISON_OPS.has(expr.op)) {
         const event: FrameEvent = {
           kind: "compare", a: left, b: right, result: result != 0,
