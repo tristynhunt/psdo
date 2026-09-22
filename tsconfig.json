@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
-    "rootDir": "./",
+    "rootDir": "./src",
     "outDir": "./dist",
+
     "module": "nodenext",
     "target": "esnext",
     "lib": ["esnext"],
@@ -9,8 +10,10 @@
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
+
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
+
     "strict": true,
     "jsx": "react-jsx",
     "verbatimModuleSyntax": true,
@@ -19,5 +22,8 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
   },
-  "include": ["src/**/*", "test/**/*"],
+  "include": ["src/**/*"],
+  "exclude": [
+    "node_modules"
+  ]
 }

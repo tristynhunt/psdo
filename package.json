@@ -11,12 +11,13 @@
   },
   "files": ["dist"],
   "scripts": {
-    "build": "tsc --project tsconfig.build.json && node scripts/copy-assets.mjs",
+    "build": "tsc --project tsconfig.build.json",
     "dev": "tsc --watch",
     "typecheck": "tsc --noEmit",
     "lexer-test": "tsx test/lexer-test.ts",
     "ast-test": "tsx test/ast-test.ts",
-    "interp-test": "tsx test/interp-test"
+    "interp-test": "tsx test/interp-test",
+    "test": "tsx test/run-test"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",
