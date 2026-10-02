@@ -55,7 +55,8 @@ export type FrameEvent =
   | { kind: "branch"; taken: boolean }
   | { kind: "compare"; a: number; b: number; result: boolean; aLocation?: Location; bLocation?: Location; }
   | { kind: "swap"; a: number; b: number; aLocation?: Location; bLocation?: Location; }
-  | { kind: "visit"; nodeId: string };
+  | { kind: "visit"; nodeId: string }
+  | { kind: "end"; };
 
 export type Location = { structureId: string, indices: number[] }
 

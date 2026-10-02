@@ -441,5 +441,7 @@ export function interpret(program: Program): Frame[] {
     if (stmt.kind !== "Function") execute(stmt, scope, functions, frames);
   }
 
+  frames.push(makeFrame(frames, program.at(-1)!.line, { kind: 'end' }, scope));
+
   return frames;
 }
