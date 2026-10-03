@@ -66,6 +66,12 @@ export interface Counters {
   visits: number;
 }
 
+export const COUNTERS_DEFAULT: Counters = {
+  comparisons: 0,
+  swaps: 0,
+  visits: 0
+} as const;
+
 export type Value = number | Value[];
 
 export type Env = Map<string, Value>;
