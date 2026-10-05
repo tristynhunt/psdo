@@ -209,12 +209,13 @@ function evaluate(expr: Expr, scope: Scope, functions: FunctionMap, frames: Fram
         right = left; result = left; rightL = leftL;
       }
       if (COMPARISON_OPS.has(expr.op)) {
+        const actualEvent = (leftL.location?.indices.length ?? 0) > 0 || (rightL.location?.indices.length ?? 0) > 0;
         const event: FrameEvent = {
           kind: "compare", a: left, b: right, result: result != 0,
           ...(leftL.location ? { aLocation: leftL.location } : {}),
           ...(rightL.location ? { bLocation: rightL.location } : {}),
         };
-        frames.push(makeFrame(frames, line, event, scope, { comparisons: 1 }));
+        frames.push(makeFrame(frames, line, event, scope, actualEvent ? { comparisons: 1 } : undefined));
       }
       return result;
     }
