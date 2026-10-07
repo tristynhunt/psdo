@@ -1,30 +1,20 @@
 import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location } from "./types.js";
-import { readFileSync } from "fs";
-import { fileURLToPath } from "url";
 import { tokenise } from "./lexer.js";
 import { parseProgram } from "./ast.js";
+import { PRELUDE } from "./prelude.js"
+import { INSTRUMENTATION } from "./instrumentation.js"
 
-const PRELUDE_PATH = fileURLToPath(new URL("./prelude.psdo", import.meta.url));
-const INSTRUMENTATION_PATH = fileURLToPath(new URL("./instrumentation.json", import.meta.url));
-
-interface InstrumentationEntry {
-  counters?: Partial<Counters>;
-  event?: Record<string, unknown>;
-}
+const STACK_DEPTH_LIMIT = 128;
+const EXECUTION_LIMIT = 165535;
+let   EXECUTION_COUNT = 0;
 
 function loadPrelude(): FunctionDef[] {
-  const source = readFileSync(PRELUDE_PATH, "utf8");
-  const program = parseProgram(tokenise(source));
+  const program = parseProgram(tokenise(PRELUDE));
   return program.filter((stmt): stmt is FunctionDef => stmt.kind === "Function");
-}
-
-function loadInstrumentation(): Record<string, InstrumentationEntry> {
-  return JSON.parse(readFileSync(INSTRUMENTATION_PATH, "utf8"));
 }
 
 const PRELUDE_FUNCTIONS = loadPrelude();
 const PRELUDE_NAMES = new Set(PRELUDE_FUNCTIONS.map(f => f.name));
-const INSTRUMENTATION = loadInstrumentation();
 
 function applyEventTemplate(template: Record<string, unknown>, argValues: Value[], argLocations: (Location | undefined)[]): FrameEvent {
   const result: Record<string, unknown> = {};
@@ -70,6 +60,11 @@ const binaryOp: Record<Binary | Bool | Logic, (a: number, b: number) => number> 
   "or": (a, b) => (a !== 0) || (b !== 0) ? 1 : 0,
   "and":(a, b) => (a !== 0) && (b !== 0) ? 1 : 0,
 };
+
+const lazyEvalCheck: Partial<Record<Binary | Bool | Logic, (a: number) => boolean>> = {
+  "and": (a) => a === 0,
+  "or":  (a) => a !== 0,
+}
 
 const COMPARISON_OPS = new Set<Binary | Bool | Logic>(["<", ">", "<=", ">=", "==", "!="]);
 
@@ -198,18 +193,29 @@ function evaluate(expr: Expr, scope: Scope, functions: FunctionMap, frames: Fram
     }
     case "Binary": {
       const leftL = evaluateLocated(expr.left, scope, functions, frames, line);
-      const rightL = evaluateLocated(expr.right, scope, functions, frames, line);
       const left = toNum(leftL.value);
-      const right = toNum(rightL.value);
-      const result =  binaryOp[expr.op](left, right);
-      
+      let rightL;
+      let right;
+      let result;
+
+      const lazyCheck = lazyEvalCheck[expr.op] !== undefined ? lazyEvalCheck[expr.op]!(left) : false;
+      try {
+        rightL = evaluateLocated(expr.right, scope, functions, frames, line);
+        right = toNum(rightL.value);
+        result =  binaryOp[expr.op](left, right);
+        
+      } catch (error) {
+        if (!lazyCheck) throw error;
+        right = left; result = left; rightL = leftL;
+      }
       if (COMPARISON_OPS.has(expr.op)) {
+        const actualEvent = (leftL.location?.indices.length ?? 0) > 0 || (rightL.location?.indices.length ?? 0) > 0;
         const event: FrameEvent = {
           kind: "compare", a: left, b: right, result: result != 0,
           ...(leftL.location ? { aLocation: leftL.location } : {}),
           ...(rightL.location ? { bLocation: rightL.location } : {}),
         };
-        frames.push(makeFrame(frames, line, event, scope, { comparisons: 1 }));
+        frames.push(makeFrame(frames, line, event, scope, actualEvent ? { comparisons: 1 } : undefined));
       }
       return result;
     }
@@ -272,6 +278,11 @@ function makeFrame(
 }
 
 function execute(stmt: Stmt, scope: Scope, functions: FunctionMap, frames: Frame[]) {
+  EXECUTION_COUNT++;
+  if (EXECUTION_COUNT >= EXECUTION_LIMIT) {
+    throw new Error(`Execution limit of ${EXECUTION_LIMIT} reached, ensure there are no infinite loops (line ${stmt.line})`);
+  }
+  
   switch (stmt.kind) {
     case "Assign": {
       let value = evaluate(stmt.value, scope, functions, frames, stmt.line);
@@ -353,6 +364,10 @@ function execute(stmt: Stmt, scope: Scope, functions: FunctionMap, frames: Frame
 
 
 function callFunction(call: Call, scope: Scope, functions: FunctionMap, frames: Frame[]): Value | undefined {
+  if (scope.depth >= STACK_DEPTH_LIMIT) {
+    throw new Error(`Stack depth limit of ${STACK_DEPTH_LIMIT} reached, ensure there are no infinite loops (line ${call.line})`);
+  }
+  
   const { name, args, line } = call;
 
   const funct = functions.get(name);
@@ -426,6 +441,8 @@ export function interpret(program: Program): Frame[] {
   for (const stmt of program) {
     if (stmt.kind !== "Function") execute(stmt, scope, functions, frames);
   }
+
+  frames.push(makeFrame(frames, program.at(-1)!.line, { kind: 'end' }, scope));
 
   return frames;
 }

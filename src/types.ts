@@ -46,8 +46,8 @@ export interface GraphEdge {
 }
 
 export type Structure = 
-  | { kind: "array"; id: string; name: string; values: Value[] }
-  | { kind: "graph"; id: string; nodes: GraphNode[]; edges: GraphEdge[] };
+  | { kind: "array"; id: string; name: string; values: Value[] };
+  // | { kind: "graph"; id: string; name: string; nodes: GraphNode[]; edges: GraphEdge[] };
 
 export type FrameEvent =
   | { kind: "assign"; name: string; value: Value; location?: Location }
@@ -55,7 +55,8 @@ export type FrameEvent =
   | { kind: "branch"; taken: boolean }
   | { kind: "compare"; a: number; b: number; result: boolean; aLocation?: Location; bLocation?: Location; }
   | { kind: "swap"; a: number; b: number; aLocation?: Location; bLocation?: Location; }
-  | { kind: "visit"; nodeId: string };
+  | { kind: "visit"; nodeId: string }
+  | { kind: "end"; };
 
 export type Location = { structureId: string, indices: number[] }
 
@@ -64,6 +65,12 @@ export interface Counters {
   swaps: number;
   visits: number;
 }
+
+export const COUNTERS_DEFAULT: Counters = {
+  comparisons: 0,
+  swaps: 0,
+  visits: 0
+} as const;
 
 export type Value = number | Value[];
 
