@@ -15,13 +15,15 @@
 /** Every kind of token `tokenise()` can produce. see `grammar.md` for more details */
 export type TokenType = 
   | "NUMBER" | "IDENTIFIER" 
-  | "IF" | "THEN" | "ELSE" | "END"
-  | "FOR" | "WHILE" | "DO" | "TO" | "DOWNTO"
-  | "FUNCTION" | "RETURN" | "REF"
+  | "IF" | "THEN" | "ELSE" | "END" | "ENDIF"
+  | "FOR" | "WHILE" | "DO" | "TO" | "DOWNTO" | "ENDFOR" | "ENDWHILE"
+  | "FUNCTION" | "RETURN" | "REF" | "ENDFUNCTION"
   | "PLUS" | "MINUS" | "STAR" | "SLASH"
   | "EQ" | "LT" | "GT" | "LE" | "GE" | "EQEQ" | "NE"
   | "AND" | "OR"
-  | "LPAREN" | "RPAREN" | "LBRACK" | "RBRACK" | "COMMA"
+  | "LPAREN" | "RPAREN" | "LBRACK" | "RBRACK" | "COMMA" | "DOT"
+  | "CONSTRUCTOR" | "CLASS" | "PUBLIC" | "PRIVATE" | "NEW"
+  | "ENDCONSTRUCTOR" | "ENDCLASS"
   | "NEWLINE" | "EOF";
 
 /** 
@@ -50,12 +52,16 @@ function scanNumber(source: string, start: number, line: number): { token: Token
 }
 
 // reserved words -- anything scanned by scanWord() that isn't here is an IDENTIFIER
-const KEYWORDS: Record<string, TokenType> = {
-  if: "IF", then: "THEN", else: "ELSE", end: "END",
-  while: "WHILE", for: "FOR", do: "DO", to: "TO", downto: "DOWNTO",
-  function: "FUNCTION", return: "RETURN", ref: "REF",
-  and: "AND", or: "OR"
-};
+const KEYWORDS = new Map<string, TokenType>([
+  ["if", "IF"], ["then", "THEN"], ["else", "ELSE"], ["endif", "ENDIF"],
+  ["while", "WHILE"], ["for", "FOR"], ["do", "DO"], ["to", "TO"], ["downto", "DOWNTO"],
+  ["endwhile", "ENDWHILE"], ["endfor", "ENDFOR"], ["endfunction", "ENDFUNCTION"],
+  ["function", "FUNCTION"], ["return", "RETURN"], ["ref", "REF"], 
+  ["and", "AND"], ["or", "OR"], 
+  ["public", "PUBLIC"], ["private", "PRIVATE"], ["new", "NEW"],
+  ["class", "CLASS"], ["constructor", "CONSTRUCTOR"],
+  ["endclass", "ENDCLASS"], ["endconstructor", "ENDCONSTRUCTOR"]
+]);
 
 function scanWord(source: string, start: number, line: number): { token: Token, nextPos: number} {
   let end = start;
@@ -63,7 +69,7 @@ function scanWord(source: string, start: number, line: number): { token: Token, 
     end++;
   }
   const value = source.slice(start, end);
-  const type = KEYWORDS[value] ?? "IDENTIFIER";
+  const type = KEYWORDS.get(value) ?? "IDENTIFIER";
   return { token: { type, value, line}, nextPos: end };
 }
 
@@ -87,7 +93,7 @@ function scanComp(source: string, start: number, line: number): { token: Token, 
 
 const SYMBOLS: Record<string, TokenType> = {
  "+": "PLUS", "-": "MINUS","*": "STAR", "/": "SLASH", ",": "COMMA",
- "(": "LPAREN", ")": "RPAREN", "[": "LBRACK", "]": "RBRACK"
+ "(": "LPAREN", ")": "RPAREN", "[": "LBRACK", "]": "RBRACK", ".": "DOT"
 };
 
 /**

@@ -5,16 +5,15 @@ function selectionSort(A, n)
     for j = i + 1 to n - 1 do
       if A[j] < A[minIndex] then
         minIndex = j
-      end
-    end
+      endif
+    endfor
     
     if minIndex != i then
       swap(A[i], A[minIndex])
-    end
-  end
+    endif
+  endfor
   return
-end
-
+endfunction
 
 arr  = [7,1,2,8,45,5,0]
 size = 7

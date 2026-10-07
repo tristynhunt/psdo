@@ -3,4 +3,4 @@ function swap(ref a, ref b)
   a = b
   b = temp
   return
-end
+endfunction

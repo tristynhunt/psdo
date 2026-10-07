@@ -4,7 +4,7 @@ function swap(ref a, ref b)
   a = b
   b = temp
   return
-end
+endfunction
 ` as const;
 
 export const PRELUDE = [SWAP].join("\n\n");

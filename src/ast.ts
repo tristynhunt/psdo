@@ -16,6 +16,10 @@
 import type { Token, TokenType } from "./lexer.js";
 import type { Bool, Expr, Target, Stmt, Program, Args, Params, FunctionDef, Param, Logic } from "./types.js";
 
+type EnvRef = Set<string>;
+const functionDefs = new Set<string>();
+const classDefs = new Set<string>();
+
 function skipNewLines(tokens: Token[], pos: number): number {
   let nextPos = pos;
   while (tokens[nextPos]?.type === "NEWLINE") nextPos++;
@@ -33,7 +37,7 @@ function expect(tokens: Token[], pos: number, type: TokenType): number {
 }
 
 
-function parseArrayLiteral(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
+function parseArrayLiteral(tokens: Token[], pos: number, env: EnvRef): { node: Expr, nextPos: number } {
   let nextPos = pos + 1; 
   if (tokens[nextPos]?.type === "RBRACK") {
     nextPos = expect(tokens, nextPos, "RBRACK");
@@ -41,11 +45,11 @@ function parseArrayLiteral(tokens: Token[], pos: number): { node: Expr, nextPos:
   }
 
   const elements: Expr[] = [];
-  let el = parseExpression(tokens, nextPos);
+  let el = parseExpression(tokens, nextPos, env);
   elements.push(el.node);
   nextPos = el.nextPos;
   while (tokens[el.nextPos]?.type === "COMMA") {
-    el = parseExpression(tokens, nextPos + 1);
+    el = parseExpression(tokens, nextPos + 1, env);
     elements.push(el.node);
     nextPos = el.nextPos;
   }
@@ -58,7 +62,7 @@ function parseArrayLiteral(tokens: Token[], pos: number): { node: Expr, nextPos:
 // primary := NUMBER | arrayLiteral | "(" expression ")" | IDENTIFIER ("(" arguments ")")?
 // the base case of the expression grammar -- everything that hasn't built out of a 
 // binary/unary operator around another expression
-function parsePrimary(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
+function parsePrimary(tokens: Token[], pos: number, env: EnvRef): { node: Expr, nextPos: number } {
   const token = tokens[pos]!;
 
   if (token.type === "IDENTIFIER") {
@@ -66,7 +70,7 @@ function parsePrimary(tokens: Token[], pos: number): { node: Expr, nextPos: numb
     let nextPos = pos + 1;
 
     if (tokens[nextPos]?.type === "LPAREN") { 
-      const args = parseArguments(tokens, nextPos + 1);
+      const args = parseArguments(tokens, nextPos + 1, env);
       nextPos = expect(tokens, args.nextPos, "RPAREN");
 
       return { node: { kind: "Call", name, args: args.args, line: tokens[pos]!.line }, nextPos };
@@ -80,13 +84,22 @@ function parsePrimary(tokens: Token[], pos: number): { node: Expr, nextPos: numb
   }
 
   if (token.type === "LBRACK") {
-    return parseArrayLiteral(tokens, pos);
+    return parseArrayLiteral(tokens, pos, env);
   }
 
   if (token.type === "LPAREN") {
-    let { node, nextPos } = parseExpression(tokens, pos + 1);
+    let { node, nextPos } = parseExpression(tokens, pos + 1, env);
     nextPos = expect(tokens, nextPos, "RPAREN");
     return { node, nextPos };
+  }
+
+  if (token.type === "NEW") {
+    let nextPos = expect(tokens, pos + 1, "IDENTIFIER");
+    const name = tokens[nextPos - 1]!.value;
+    nextPos = expect(tokens, nextPos, "LPAREN");
+    const args = parseArguments(tokens, nextPos, env);
+    nextPos = expect(tokens, args.nextPos, "RPAREN");
+    return { node: { kind: "New", name, args: args.args }, nextPos };
   }
 
   throw new Error(`Unexpected token "${token.value}". (line ${token.line})`);
@@ -96,11 +109,11 @@ function parsePrimary(tokens: Token[], pos: number): { node: Expr, nextPos: numb
 // postfix := primary ("[" expression "]")*
 // array indexing is it's own rule rather than living inside of primary or factor.
 // this is to specifically avoid left recursion -- see grammar.md's note on this.
-function parsePostfix(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
-  let { node, nextPos } = parsePrimary(tokens, pos);
+function parsePostfix(tokens: Token[], pos: number, env: EnvRef): { node: Expr, nextPos: number } {
+  let { node, nextPos } = parsePrimary(tokens, pos, env);
 
   while (tokens[nextPos]?.type === "LBRACK") {
-    const indexResult = parseExpression(tokens, nextPos + 1);
+    const indexResult = parseExpression(tokens, nextPos + 1, env);
     nextPos = expect(tokens, indexResult.nextPos, "RBRACK");
     node = { kind: "Index", array: node, index: indexResult.node };
   }
@@ -112,26 +125,26 @@ function parsePostfix(tokens: Token[], pos: number): { node: Expr, nextPos: numb
 // factor := "-" factor | postfix
 // Unary minus recurses into itself (not postfix) so "--x" parses as
 // nested negation rather than being rejected.
-function parseFactor(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
+function parseFactor(tokens: Token[], pos: number, env: EnvRef): { node: Expr, nextPos: number } {
   const token = tokens[pos]!;
 
   if (token.type === "MINUS") {
-    const { node: operand, nextPos } = parseFactor(tokens, pos + 1);
+    const { node: operand, nextPos } = parseFactor(tokens, pos + 1, env);
     return { node: { kind: "Unary", op: "-", operand }, nextPos };
   }
 
-  return parsePostfix(tokens, pos);
+  return parsePostfix(tokens, pos, env);
 }
 
 
 // term := factor (("*" | "/") factor)*
 // "*" and "/" bind tighter than "+" and "-" simply by being one level deeper in the chain
-function parseTerm(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
-  let { node: left, nextPos } = parseFactor(tokens, pos);
+function parseTerm(tokens: Token[], pos: number, env: EnvRef): { node: Expr, nextPos: number } {
+  let { node: left, nextPos } = parseFactor(tokens, pos, env);
   while (tokens[nextPos]?.type === "STAR" || tokens[nextPos]?.type === "SLASH") {
     const opToken = tokens[nextPos]!;
     const op = opToken.type === "STAR" ? "*" : "/";
-    const right = parseFactor(tokens, nextPos + 1);
+    const right = parseFactor(tokens, nextPos + 1, env);
     left = { kind: "Binary", op, left, right: right.node };
     nextPos = right.nextPos;
   }
@@ -141,12 +154,12 @@ function parseTerm(tokens: Token[], pos: number): { node: Expr, nextPos: number 
 
 
 // arithmetic := term (("+" | "-") term )*
-function parseArithmetic(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
-  let { node: left, nextPos } = parseTerm(tokens, pos);
+function parseArithmetic(tokens: Token[], pos: number, env: EnvRef): { node: Expr, nextPos: number } {
+  let { node: left, nextPos } = parseTerm(tokens, pos, env);
   while (tokens[nextPos]?.type === "PLUS" || tokens[nextPos]?.type === "MINUS") {
     const opToken = tokens[nextPos]!;
     const op = opToken.type === "PLUS" ? "+" : "-";
-    const right = parseTerm(tokens, nextPos + 1);
+    const right = parseTerm(tokens, nextPos + 1, env);
     left = { kind: "Binary", op, left, right: right.node };
     nextPos = right.nextPos;
   }
@@ -163,14 +176,14 @@ const COMPARISON_OP: Partial<Record<TokenType, Bool>> = {
 // comparison := arithmetic (("<" | ">" | "<=" | ">=" | "==" | "!=") arithmatic)?
 // deliberatley left a "?" not a "*" as comparisons do not chain. "a < b < c" parses the
 // first "a < b" and then fails on the second since comparison doesn't call itself
-function parseComparison(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
-  let { node: left, nextPos } = parseArithmetic(tokens, pos);
+function parseComparison(tokens: Token[], pos: number, env: EnvRef): { node: Expr, nextPos: number } {
+  let { node: left, nextPos } = parseArithmetic(tokens, pos, env);
 
   const opToken = tokens[nextPos];
   const op = opToken && COMPARISON_OP[opToken.type];
 
   if (op) {
-    const right = parseArithmetic(tokens, nextPos + 1);
+    const right = parseArithmetic(tokens, nextPos + 1, env);
     left = { kind: "Binary", op, left, right: right.node };
     nextPos = right.nextPos;
   }
@@ -182,14 +195,14 @@ const LOGIC_OP: Partial<Record<TokenType, Logic>> = {
   AND: "and", OR: "or"
 };
 
-function parseLogic(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
-  let { node: left, nextPos } = parseComparison(tokens, pos);
+function parseLogic(tokens: Token[], pos: number, env: EnvRef): { node: Expr, nextPos: number } {
+  let { node: left, nextPos } = parseComparison(tokens, pos, env);
 
   const opToken = tokens[nextPos];
   const op = opToken && LOGIC_OP[opToken.type];
 
   if (op) {
-    const right = parseComparison(tokens, nextPos + 1);
+    const right = parseComparison(tokens, nextPos + 1, env);
     left = { kind: "Binary", op, left, right: right.node };
     nextPos = right.nextPos;
   }
@@ -202,41 +215,42 @@ function parseLogic(tokens: Token[], pos: number): { node: Expr, nextPos: number
 // the named entry point for the chain above (primary -> postfix -> factor ->
 // term -> comparison). every other parseX function that needs "any expression"
 // calls this instead of parseComparison directly
-function parseExpression(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
-  return parseLogic(tokens, pos);
+function parseExpression(tokens: Token[], pos: number, env: EnvRef): { node: Expr, nextPos: number } {
+  return parseLogic(tokens, pos, env);
 }
 
 
-function parseBlock(tokens: Token[], pos: number, terminators: TokenType[]): { stmts: Stmt[], nextPos: number} {
+
+function parseBlock(tokens: Token[], pos: number, terminators: TokenType[], env: EnvRef): { stmts: Stmt[], nextPos: number} {
   const stmts: Stmt[] = [];
   let nextPos = pos;
   while (true) {
     nextPos = skipNewLines(tokens, nextPos);
     const current = tokens[nextPos];
     if (!current || current.type === "EOF" || terminators.includes(current.type)) break;
-    const stmt = parseStatement(tokens, nextPos);
+    const stmt = parseStatement(tokens, nextPos, env);
     stmts.push(stmt.node);
     nextPos = skipNewLines(tokens, stmt.nextPos);
   }
   return { stmts, nextPos };
 }
 
-function parseIfStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: number } {
-  let { node: condition, nextPos } = parseExpression(tokens, pos + 1);
+function parseIfStatement(tokens: Token[], pos: number, env: EnvRef): { node: Stmt, nextPos: number } {
+  let { node: condition, nextPos } = parseExpression(tokens, pos + 1, env);
   nextPos = expect(tokens, nextPos, "THEN");
 
-  const then = parseBlock(tokens, nextPos, ["END", "ELSE"]);
+  const then = parseBlock(tokens, nextPos, ["ENDIF", "ELSE"], env);
   nextPos = then.nextPos;
 
   let elseBranch: Stmt[] | null = null;
   if (tokens[nextPos]?.type === "ELSE") {
     nextPos++;
-    const elseBlock = parseBlock(tokens, nextPos, ["END"]);
+    const elseBlock = parseBlock(tokens, nextPos, ["ENDIF"], env);
     elseBranch = elseBlock.stmts;
     nextPos = elseBlock.nextPos;
   }
 
-  nextPos = expect(tokens, nextPos, "END");
+  nextPos = expect(tokens, nextPos, "ENDIF");
 
   return {
     node: { kind: "If", condition, thenBranch: then.stmts, elseBranch, line: tokens[pos]!.line },
@@ -245,14 +259,14 @@ function parseIfStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: 
 }
 
 
-function parseForStatment(tokens: Token[], pos: number): { node: Stmt, nextPos: number } {
+function parseForStatment(tokens: Token[], pos: number, env: EnvRef): { node: Stmt, nextPos: number } {
   const line = tokens[pos]!.line;
   let nextPos = expect(tokens, pos + 1, "IDENTIFIER");
   const name = tokens[pos + 1]!.value;
   
   nextPos = expect(tokens, nextPos, "EQ");
 
-  const from = parseExpression(tokens, nextPos);
+  const from = parseExpression(tokens, nextPos, env);
   nextPos = from.nextPos;
 
   const dir = tokens[nextPos];
@@ -260,12 +274,12 @@ function parseForStatment(tokens: Token[], pos: number): { node: Stmt, nextPos: 
     throw new Error(`Expected "TO" or "DOWNTO" but found ${dir}. (line ${dir?.line})`);
   }
   nextPos = expect(tokens, nextPos, dir.type);
-  const to = parseExpression(tokens, nextPos);
+  const to = parseExpression(tokens, nextPos, env);
   nextPos = to.nextPos;
 
   nextPos = expect(tokens, nextPos, "DO");
-  const block = parseBlock(tokens, nextPos, ["END"]);
-  nextPos = expect(tokens, block.nextPos, "END");
+  const block = parseBlock(tokens, nextPos, ["ENDFOR"], env);
+  nextPos = expect(tokens, block.nextPos, "ENDFOR");
 
   return { 
     node: { kind: "For", name, from: from.node, dir: dir.type, to: to.node, block: block.stmts, line },
@@ -274,14 +288,14 @@ function parseForStatment(tokens: Token[], pos: number): { node: Stmt, nextPos: 
 }
 
 
-function parseWhileStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: number } {
+function parseWhileStatement(tokens: Token[], pos: number, env: EnvRef): { node: Stmt, nextPos: number } {
   const line = tokens[pos]!.line;
-  const condition = parseExpression(tokens, pos + 1);
+  const condition = parseExpression(tokens, pos + 1, env);
   let nextPos = condition.nextPos;
 
   nextPos = expect(tokens, nextPos, "DO");
-  const block = parseBlock(tokens, nextPos, ["END"]);
-  nextPos = expect(tokens, block.nextPos, "END");
+  const block = parseBlock(tokens, nextPos, ["ENDWHILE"], env);
+  nextPos = expect(tokens, block.nextPos, "ENDWHILE");
   
   return {
     node: { kind: "While", condition: condition.node, block: block.stmts, line },
@@ -290,20 +304,20 @@ function parseWhileStatement(tokens: Token[], pos: number): { node: Stmt, nextPo
 }
 
 
-function parseArguments(tokens: Token[], pos: number): { args: Args, nextPos: number} {
+function parseArguments(tokens: Token[], pos: number, env: EnvRef): { args: Args, nextPos: number} {
   const args: Args = [];
   let nextPos = pos;
 
   const next = tokens[nextPos];
   if (next?.type === "RPAREN") return { args, nextPos };
   
-  let expr = parseExpression(tokens, nextPos);
+  let expr = parseExpression(tokens, nextPos, env);
   args.push(expr.node);
   nextPos = expr.nextPos;
 
   while (tokens[nextPos]?.type === "COMMA") {
     nextPos++;
-    expr = parseExpression(tokens, nextPos);
+    expr = parseExpression(tokens, nextPos, env);
     args.push(expr.node);
     nextPos = expr.nextPos;
   }
@@ -347,26 +361,43 @@ function parseParameters(tokens: Token[], pos: number): { params: Params, nextPo
 }
 
 
-function parseReturnStmt(tokens: Token[], pos: number): { node: Stmt, nextPos: number } {
+function parseReturnStmt(tokens: Token[], pos: number, env: EnvRef): { node: Stmt, nextPos: number } {
   let nextPos = pos + 1;
   const next = tokens[nextPos];
 
-  if (!next || next.type === "NEWLINE" || next.type === "EOF" || next.type === "END") {
+  if (!next || next.type === "NEWLINE" || next.type === "EOF" || next.type === "ENDFUNCTION") {
     return { node: { kind: "Return", value: undefined, line: tokens[pos]!.line }, nextPos };
   }
 
-  const value = parseExpression(tokens, nextPos);
+  const value = parseExpression(tokens, nextPos, env);
   nextPos = value.nextPos;
 
   return { node: { kind: "Return", value: value.node, line: tokens[pos]!.line }, nextPos };
 }
 
 
-function parseCallStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: number } {
+
+
+function parseTarget(tokens: Token[], pos: number, env: EnvRef): { target: Target, nextPos: number } {
+  const name: string = tokens[pos]!.value;
+  const indices: Expr[] = [];
+  let nextPos = pos + 1;
+
+  while (tokens[nextPos]?.type === "LBRACK") {
+    const indexResult = parseExpression(tokens, nextPos + 1, env);
+    nextPos = expect(tokens, indexResult.nextPos, "RBRACK");
+    indices.push(indexResult.node);
+  }
+  
+  return { target: { name, indices }, nextPos };
+}
+
+
+function parseCallStatement(tokens: Token[], pos: number, env: EnvRef): { node: Stmt, nextPos: number } {
   const name = tokens[pos]!.value;
   let nextPos = expect(tokens, pos + 1, "LPAREN");
 
-  const args = parseArguments(tokens, nextPos);
+  const args = parseArguments(tokens, nextPos, env);
   nextPos = expect(tokens, args.nextPos, "RPAREN");
 
   return { node: { kind: "Call", name, args: args.args, line: tokens[pos]!.line }, nextPos };
@@ -381,8 +412,9 @@ function parseFunctionDef(tokens: Token[], pos: number): { node: FunctionDef, ne
   const params = parseParameters(tokens, nextPos);
   nextPos = expect(tokens, params.nextPos, "RPAREN");
 
-  const block = parseBlock(tokens, nextPos, ["END"]);
-  nextPos = expect(tokens, block.nextPos, "END");
+  const env: EnvRef = new Set();
+  const block = parseBlock(tokens, nextPos, ["ENDFUNCTION"], env);
+  nextPos = expect(tokens, block.nextPos, "ENDFUNCTION");
 
   return {
     node: { kind: "Function", name, params: params.params, block: block.stmts, line: tokens[pos]!.line },
@@ -390,27 +422,11 @@ function parseFunctionDef(tokens: Token[], pos: number): { node: FunctionDef, ne
   };
 }
 
-
-function parseTarget(tokens: Token[], pos: number): { target: Target, nextPos: number } {
-  const name: string = tokens[pos]!.value;
-  const indices: Expr[] = [];
-  let nextPos = pos + 1;
-
-  while (tokens[nextPos]?.type === "LBRACK") {
-    const indexResult = parseExpression(tokens, nextPos + 1);
-    nextPos = expect(tokens, indexResult.nextPos, "RBRACK");
-    indices.push(indexResult.node);
-  }
-  
-  return { target: { name, indices }, nextPos };
-}
-
-
-function parseAssignment(tokens: Token[], pos: number): { node: Stmt, nextPos: number } {
-  const target = parseTarget(tokens, pos);
+function parseAssignment(tokens: Token[], pos: number, env: EnvRef): { node: Stmt, nextPos: number } {
+  const target = parseTarget(tokens, pos, env);
   let nextPos = expect(tokens, target.nextPos, "EQ");
   
-  const value = parseExpression(tokens, nextPos);
+  const value = parseExpression(tokens, nextPos, env);
   nextPos = value.nextPos;
   
   return { 
@@ -423,33 +439,33 @@ function parseAssignment(tokens: Token[], pos: number): { node: Stmt, nextPos: n
 // decides based on the current token which kind of statement this is.
 // IDENTIFIER is ambiguous on its own so it peaks one token ahead to
 // tell them apart
-function parseStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: number } {
+function parseStatement(tokens: Token[], pos: number, env: EnvRef): { node: Stmt, nextPos: number } {
   const token = tokens[pos]!;
   
   if (token.type === "IF") {
-    return parseIfStatement(tokens, pos);
+    return parseIfStatement(tokens, pos, env);
   }
 
   if (token.type === "WHILE") {
-    return parseWhileStatement(tokens, pos);
+    return parseWhileStatement(tokens, pos, env);
   }
 
   if (token.type === "FOR") {
-    return parseForStatment(tokens, pos);
+    return parseForStatment(tokens, pos, env);
   }
 
   if (token.type === "RETURN") {
-    return parseReturnStmt(tokens, pos);
+    return parseReturnStmt(tokens, pos, env);
   }
 
   if (token.type === "IDENTIFIER") {
     const nextToken = tokens[pos + 1];
     if (nextToken?.type === "EQ" || nextToken?.type === "LBRACK") {
-      return parseAssignment(tokens, pos);
+      return parseAssignment(tokens, pos, env);
     }
 
     if (nextToken?.type === "LPAREN") {
-      return parseCallStatement(tokens, pos);
+      return parseCallStatement(tokens, pos, env);
     }
   }
 
@@ -471,12 +487,13 @@ function parseStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: nu
 export function parseProgram(tokens: Token[]): Program {
   const program: Program = [];
   let pos = skipNewLines(tokens, 0);
+  const env: EnvRef = new Set();
 
   while (tokens[pos] && tokens[pos]!.type !== "EOF") {
     const { node, nextPos } = 
       tokens[pos]!.type === "FUNCTION" ? 
       parseFunctionDef(tokens, pos) : 
-      parseStatement(tokens, pos);
+      parseStatement(tokens, pos, env);
 
     program.push(node);
     pos = skipNewLines(tokens, nextPos);

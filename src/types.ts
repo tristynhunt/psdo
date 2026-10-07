@@ -18,6 +18,7 @@ export type Expr =
   | { kind: "Index"; array: Expr; index: Expr}
   | { kind: "Binary"; op: Binary | Bool | Logic; left: Expr; right: Expr }
   | { kind: "Unary"; op: Unary; operand: Expr }
+  | { kind: "New"; name: string; args: Args }
   | Call;
 
 export type Stmt =
@@ -29,6 +30,16 @@ export type Stmt =
   | Call;
 
 export type FunctionDef = { kind: "Function"; name: string; params: Params; block: Stmt[]; line: number };
+
+export type Access = "public" | "private";
+export type FieldDef = { kind: "Field"; name: string; access: Access; line: number };
+export type MethodDef = { kind: "Method"; access: Access; fn: FunctionDef };
+export type ConstructorDef = { kind: "Constructor"; params: Params; block: Stmt[]; line: number };
+export type ClassDef = {
+  kind: "Class"; name: string; 
+  fields: FieldDef[]; ctor: ConstructorDef | null; methods: MethodDef[];
+  line: number;
+};
 
 export type Program = (Stmt | FunctionDef)[];
 

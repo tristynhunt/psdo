@@ -63,17 +63,18 @@ Anything that isn't whitespace, a letter, a digit, a recognised symbol, or part 
 
 ```
 program        := (functionDef | classDef | statement)*
-classDef       := "class" IDENTIFIER (assignment)* (constructor)? (("public" | "private")? functionDef)* "end"
-constructor    := "constructor" "(" parameters ")" statement* "end"
+classDef       := "class" IDENTIFIER fieldDef* constructor? (("public" | "private")? functionDef)* "endclass"
+fieldDef       := ("public" | "private")? IDENTIFIER
+constructor    := "constructor" "(" parameters ")" statement* "endconstructor"
 statement      := assignment | ifStatement | whileStatement | forStatment | returnStmt | callStatement
 assignment     := target "=" expression
-functionDef    := "function" IDENTIFIER "(" parameters ")" statement* "end"
+functionDef    := "function" IDENTIFIER "(" parameters ")" statement* "endfunction"
 returnStmt     := "return" expression
 parameters     := (("ref")? IDENTIFIER ("," ("ref")? IDENTIFIER)*)?
 arguments      := (expression ("," expression)*)?
-whileStatement := "while" expression "do" statement* "end"
-forStatment    := "for" IDENTIFIER "=" expression ("to" | "downto") expression "do" statement* "end"
-ifStatement    := "if" expression "then" statement* ("else" statement*)? "end"
+whileStatement := "while" expression "do" statement* "endwhile"
+forStatment    := "for" IDENTIFIER "=" expression ("to" | "downto") expression "do" statement* "endfor"
+ifStatement    := "if" expression "then" statement* ("else" statement*)? "endif"
 
 callStatement  := target call
 target         := ("this" | IDENTIFIER) accessor*

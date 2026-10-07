@@ -21,9 +21,9 @@
     "typecheck": "tsc --noEmit",
 
     "test": "vitest run",
-    "lexer-test": "tsx test/lexer-test.ts",
-    "ast-test": "tsx test/ast-test.ts",
-    "interp-test": "tsx test/interp-test.ts",
+    "lexer-test": "tsx manual/lexer-test.ts",
+    "ast-test": "tsx manual/ast-test.ts",
+    "interp-test": "tsx manual/interp-test.ts",
     "check": "npm run typecheck && npm test"
   },
   "devDependencies": {
