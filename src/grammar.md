@@ -62,26 +62,32 @@ Anything that isn't whitespace, a letter, a digit, a recognised symbol, or part 
 ## Syntax grammar
 
 ```
-program        := (functionDef | statement)*
+program        := (functionDef | classDef | statement)*
+classDef       := "class" IDENTIFIER (assignment)* (constructor)? (("public" | "private")? functionDef)* "end"
+constructor    := "constructor" "(" parameters ")" statement* "end"
 statement      := assignment | ifStatement | whileStatement | forStatment | returnStmt | callStatement
 assignment     := target "=" expression
-target         := IDENTIFIER ("[" expression "]")*
 functionDef    := "function" IDENTIFIER "(" parameters ")" statement* "end"
-callStatement  := IDENTIFIER "(" arguments ")"
 returnStmt     := "return" expression
-parameters     := (("ref")? IDENTIFIER (("," ("ref")? IDENTIFIER)*)?
+parameters     := (("ref")? IDENTIFIER ("," ("ref")? IDENTIFIER)*)?
 arguments      := (expression ("," expression)*)?
 whileStatement := "while" expression "do" statement* "end"
 forStatment    := "for" IDENTIFIER "=" expression ("to" | "downto") expression "do" statement* "end"
 ifStatement    := "if" expression "then" statement* ("else" statement*)? "end"
+
+callStatement  := target call
+target         := ("this" | IDENTIFIER) accessor*
+accessor       := ("." IDENTIFIER) | ("[" expression "]")
+call           := "(" arguments ")"
+
 expression 	   := logic
 logic          := comparison (("and" | "or") comparison)?
 comparison 	   := arithmetic (("<" | ">" | "<=" | ">=" | "==" | "!=") arithmatic)?
 arithmetic     := term (("+" | "-") term)*
 term           := factor (("*" | "/") factor)*
 factor         := "-" factor | postfix
-postfix        := primary ("[" expression "]")*
-primary        := NUMBER | arrayLiteral | "(" expression ")" | IDENTIFIER ("(" arguments ")")?
+postfix        := primary | (target call?)
+primary        := NUMBER | arrayLiteral | "(" expression ")" | "new" IDENTIFIER "(" arguments ")"
 arrayLiteral   := "[" (expression ("," expression)*)? "]"
 ```
 
