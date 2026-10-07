@@ -118,6 +118,29 @@ export function tokenise(source: string): Token[] {
       line++; pos++; continue;
     }
 
+    if (char === '/') {
+      const next = source[pos + 1];
+      if (next === '/') {
+        pos += 2;
+        while (source[pos] !== undefined && source[pos] !== '\n') {
+          pos++;
+        }
+        continue;
+      }
+      if (next === '*') {
+        pos += 2;
+        while (source[pos] !== undefined) {
+          if (source[pos] === '*' && source[pos + 1] === '/') {
+            pos += 2
+            break;
+          }
+          if (source[pos] === '\n') line++;
+          pos++;
+        }
+        continue;
+      }
+    }
+
     if (/[0-9]/.test(char)) {
       const { token, nextPos } = scanNumber(source, pos, line);
       tokens.push(token);

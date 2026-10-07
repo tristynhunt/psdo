@@ -1,12 +1,11 @@
 {
   "compilerOptions": {
-    "rootDir": "./src",
-    "outDir": "./dist",
-
     "module": "nodenext",
     "target": "esnext",
     "lib": ["esnext"],
     "types": ["node"],
+    "noEmit": true,
+
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
@@ -20,10 +19,7 @@
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
-    "skipLibCheck": true,
+    "skipLibCheck": true
   },
-  "include": ["src/**/*"],
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["src", "tests", "manual"]
 }
