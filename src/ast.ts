@@ -14,7 +14,7 @@
  */
 
 import type { Token, TokenType } from "./lexer.js";
-import type { Bool, Expr, Target, Stmt, Program, Args, Params, FunctionDef, Param, Logic, Root, Accessor, Call } from "./types.js";
+import type { Bool, Expr, Target, Stmt, Program, Args, Params, FunctionDef, Param, Logic, Root, Accessor, Call, Access, FieldDef, ClassDef, ConstructorDef, MethodDef } from "./types.js";
 
 const found = (t: Token | undefined) => !t || t.type === "EOF" ? "end of input" 
   : t.type === "NEWLINE" ? "end of line" : `${t.value}`;
@@ -462,6 +462,96 @@ function parseStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: nu
 }
 
 
+const DEFAULT_ACCESS: Access = "private";
+
+function parseAccess(tokens: Token[], pos: number): { access: Access, nextPos: number } {
+  const type = tokens[pos]?.type;
+  if (type === "PUBLIC") return  { access: "public", nextPos: pos + 1 };
+  if (type === "PRIVATE") return { access: "private", nextPos: pos + 1 };
+  return { access: DEFAULT_ACCESS, nextPos: pos };
+}
+
+
+// fieldDef := ("public" | "private")? IDENTIFIER
+function parseField(tokens: Token[], pos: number): { node: FieldDef, nextPos: number } {
+  const { access, nextPos: afterAccess } = parseAccess(tokens, pos);
+  const nextPos = expect(tokens, afterAccess, "IDENTIFIER");
+  const token = tokens[nextPos - 1]!;
+  return { node: { kind: "Field", name: token.value, access, line: token.line }, nextPos };
+}
+
+
+// constructor := "constructor" "(" parameters ")" statement* "endconstructor"
+function parseConstructor(tokens: Token[], pos: number): { node: ConstructorDef, nextPos: number } {
+  const line = tokens[pos]!.line;
+  let nextPos = expect(tokens, pos + 1, "LPAREN");
+  const params = parseParameters(tokens, nextPos);
+  nextPos = expect(tokens, params.nextPos, "RPAREN");
+  const block = parseBlock(tokens, nextPos, ["ENDCONSTRUCTOR"]);
+  nextPos = expect(tokens, block.nextPos, "ENDCONSTRUCTOR");
+  return { node: { kind: "Constructor", params: params.params, block: block.stmts, line }, nextPos };
+}
+
+
+// classDef := "class" IDENTIFIER fieldDef* constructor? (("public" | "private")? functionDef)* "endclass"
+// a field and method can both start with public/private, so the token after the
+// modifier says which one it is (IDENTIFIER = field, FUNCTION = method).
+function parseClassDef(tokens: Token[], pos: number): { node: ClassDef, nextPos: number } {
+  const line = tokens[pos]!.line;
+  let nextPos = expect(tokens, pos + 1, "IDENTIFIER");
+  const name = tokens[nextPos - 1]!.value;
+
+  const fields: FieldDef[] = [];
+  let ctor: ConstructorDef | null = null;
+  const methods: MethodDef[] = [];
+
+  // class field defs
+  while (true) {
+    nextPos = skipNewLines(tokens, nextPos);
+    if (tokens[parseAccess(tokens, nextPos)?.nextPos]?.type !== "IDENTIFIER") break;
+    const field = parseField(tokens, nextPos);
+    fields.push(field.node);
+    nextPos = field.nextPos;
+  }
+
+  // constructor
+  nextPos = skipNewLines(tokens, nextPos);
+  if (tokens[nextPos]?.type === "CONSTRUCTOR") {
+    const c = parseConstructor(tokens, nextPos);
+    ctor = c.node;
+    nextPos = c.nextPos;
+  }
+
+  // class method defs
+  while(true) {
+    nextPos = skipNewLines(tokens, nextPos);
+    const { access, nextPos: afterAccess } = parseAccess(tokens, nextPos);
+    if (tokens[afterAccess]?.type !== "FUNCTION") break;
+    const fn = parseFunctionDef(tokens, afterAccess);
+    methods.push({ kind: "Method", access, fn: fn.node });
+    nextPos = fn.nextPos;
+  }
+
+  // likely mistake errors
+  nextPos = skipNewLines(tokens, nextPos);
+  const stray = tokens[nextPos]!;
+  if (stray.type === "EQ") {
+    throw new Error(`Fields can't have a value where they're declared, assign them in the constructor with this.<name> = ... (line ${stray.line})`);
+  }
+  if (stray.type === "CONSTRUCTOR") {
+    throw new Error(`A class can only have one constructor, and it must come before the methods. (line ${stray.line})`);
+  }
+  if (tokens[parseAccess(tokens, nextPos).nextPos]?.type === "IDENTIFIER") {
+    throw new Error(`Fields must be declared before the constructor and the methods. (line ${stray.line})`);
+  }
+
+  nextPos = expect(tokens, nextPos, "ENDCLASS");
+  return { node: { kind: "Class", name, fields, ctor, methods, line }, nextPos };
+}
+
+
+
+
 /**
  * Parse a full token stream (as produced by `tokenise()`) into a `Program`.
  * 
@@ -478,9 +568,10 @@ export function parseProgram(tokens: Token[]): Program {
   let pos = skipNewLines(tokens, 0);
 
   while (tokens[pos] && tokens[pos]!.type !== "EOF") {
-    const { node, nextPos } = 
-      tokens[pos]!.type === "FUNCTION" ? 
-      parseFunctionDef(tokens, pos) : 
+    const type = tokens[pos]!.type;
+    const { node, nextPos } =
+      type === "FUNCTION" ? parseFunctionDef(tokens, pos) : 
+      type === "CLASS"    ? parseClassDef(tokens, pos) :
       parseStatement(tokens, pos);
 
     program.push(node);
