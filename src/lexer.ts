@@ -12,6 +12,9 @@
  * correctness is verified then.
  */
 
+import { CompileError } from "./errors.js";
+import type { Diagnostic } from "./errors.js";
+
 /** Every kind of token `tokenise()` can produce. see `grammar.md` for more details */
 export type TokenType = 
   | "NUMBER" | "IDENTIFIER" 
@@ -78,14 +81,14 @@ const COMPARISON: Record<string, TokenType> = {
   "<=": "LE", ">=": "GE", "==": "EQEQ", "!=": "NE"
 };
 
-function scanComp(source: string, start: number, line: number): { token: Token, nextPos: number} {
+function scanComp(source: string, start: number, line: number): { token: Token, nextPos: number} | { error: string, nextPos: number } {
   let end = start + 1;
   if (source[end] === "=") {
     end++;
   }
   const value = source.slice(start, end);
   if (value === "!") {
-    throw new Error(`Unexpected char "!" - did you mean "!="? (line ${line})`);
+    return { error: `Unexpected char "!" - did you mean "!="?`, nextPos: end };
   }
   const type = COMPARISON[value]!;
   return { token: { type, value, line}, nextPos: end };
@@ -114,6 +117,8 @@ export function tokenise(source: string): Token[] {
   let line = 1;
   let pos = 0;
   const tokens: Token[] = [];
+  const errors: Diagnostic[] = [];
+  let badRunEnd = -1;
 
   while (pos < source.length) {
     const char = source[pos]!;
@@ -162,9 +167,10 @@ export function tokenise(source: string): Token[] {
     }
 
     if (/[<>=!]/.test(char)) {
-      const { token, nextPos } = scanComp(source, pos, line);
-      tokens.push(token);
-      pos = nextPos;
+      const scanned = scanComp(source, pos, line);
+      if ("error" in scanned) errors.push({ message: scanned.error, line });
+      else tokens.push(scanned.token);
+      pos = scanned.nextPos;
       continue;
     }
 
@@ -175,8 +181,12 @@ export function tokenise(source: string): Token[] {
       continue;
     }
 
-    throw new Error(`Unexpected character "${char}" (line ${line})`);
+    if (pos !== badRunEnd) errors.push({ message: `Unexpected character "${char}"`, line });
+    badRunEnd = pos + 1;
+    pos++;
   }
+
+  if (errors.length > 0) throw new CompileError(errors);
 
   tokens.push({ type: "EOF", value: "", line });
   return tokens;
