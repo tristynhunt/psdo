@@ -23,7 +23,7 @@ export type TokenType =
   | "AND" | "OR"
   | "LPAREN" | "RPAREN" | "LBRACK" | "RBRACK" | "COMMA" | "DOT"
   | "CONSTRUCTOR" | "CLASS" | "PUBLIC" | "PRIVATE" | "NEW"
-  | "ENDCONSTRUCTOR" | "ENDCLASS"
+  | "ENDCONSTRUCTOR" | "ENDCLASS" | "THIS"
   | "NEWLINE" | "EOF";
 
 /** 
@@ -57,7 +57,7 @@ const KEYWORDS = new Map<string, TokenType>([
   ["while", "WHILE"], ["for", "FOR"], ["do", "DO"], ["to", "TO"], ["downto", "DOWNTO"],
   ["endwhile", "ENDWHILE"], ["endfor", "ENDFOR"], ["endfunction", "ENDFUNCTION"],
   ["function", "FUNCTION"], ["return", "RETURN"], ["ref", "REF"], 
-  ["and", "AND"], ["or", "OR"], 
+  ["and", "AND"], ["or", "OR"], ["this", "THIS"],
   ["public", "PUBLIC"], ["private", "PRIVATE"], ["new", "NEW"],
   ["class", "CLASS"], ["constructor", "CONSTRUCTOR"],
   ["endclass", "ENDCLASS"], ["endconstructor", "ENDCONSTRUCTOR"]
@@ -168,7 +168,7 @@ export function tokenise(source: string): Token[] {
       continue;
     }
 
-    if (/[-+*/()\[\],]/.test(char)) {
+    if (/[-+*/()\[\],.]/.test(char)) {
       const type: TokenType = SYMBOLS[char]!;
       tokens.push({ type, value: char, line });
       pos++;

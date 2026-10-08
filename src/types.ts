@@ -5,20 +5,27 @@ export type Bool   = | "<" | ">" | "<=" | ">=" | "==" | "!=";
 export type Logic  = | "and" | "or";
 export type Unary  =   "-";
 export type Direction = | "TO" | "DOWNTO";
+
 export type Args = Expr[];
 export type Param = { name: string; byRef: boolean };
 export type Params = Param[];
-export type Call = { kind: "Call"; name: string; args: Args; line: number };
-export type Target = { name: string; indices: Expr[] };
+
+export type Accessor =
+| { kind: "Field"; name: string; }
+| { kind: "Index"; index: Expr };
+
+export type Root = { kind: "This" } | { kind: "Name"; name: string };
+export type Target = { root: Root; path: Accessor[]; line: number };
+
+export type Call = { kind: "Call"; callee: Target; args: Args; line: number };
 
 export type Expr = 
   | { kind: "Number"; value: number }
-  | { kind: "Variable"; name: string }
   | { kind: "Array"; elements: Expr[] }
-  | { kind: "Index"; array: Expr; index: Expr}
+  | { kind: "Path"; target: Target }
   | { kind: "Binary"; op: Binary | Bool | Logic; left: Expr; right: Expr }
   | { kind: "Unary"; op: Unary; operand: Expr }
-  | { kind: "New"; name: string; args: Args }
+  | { kind: "New"; name: string; args: Args; line: number }
   | Call;
 
 export type Stmt =
@@ -41,7 +48,7 @@ export type ClassDef = {
   line: number;
 };
 
-export type Program = (Stmt | FunctionDef)[];
+export type Program = (Stmt | FunctionDef | ClassDef)[];
 
 // ======= Interpreter Types ======= //
 

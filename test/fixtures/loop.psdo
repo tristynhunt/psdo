@@ -1,8 +1,8 @@
 function loop(n)
   while 1 do
     n = n + 1
-  end
+  endwhile
   return
-end
+endfunction
 
 loop(1)

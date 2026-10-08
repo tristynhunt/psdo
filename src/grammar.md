@@ -61,7 +61,7 @@ Anything that isn't whitespace, a letter, a digit, a recognised symbol, or part 
 
 ## Syntax grammar
 
-```
+```ebnf
 program        := (functionDef | classDef | statement)*
 classDef       := "class" IDENTIFIER fieldDef* constructor? (("public" | "private")? functionDef)* "endclass"
 fieldDef       := ("public" | "private")? IDENTIFIER

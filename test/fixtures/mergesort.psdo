@@ -1,7 +1,7 @@
 function mergeSort(A, left, right)
   if left >= right then
     return
-  end
+  endif
 
   mid = (right + left) / 2
 
@@ -10,7 +10,7 @@ function mergeSort(A, left, right)
   
   merge(A, left, mid, right)
   return
-end
+endfunction
 
 function merge(A, left, mid, right)
   lenL = mid - left + 1
@@ -21,11 +21,11 @@ function merge(A, left, mid, right)
 
   for i = 0 to lenL - 1 do
     L[i] = A[left + i]
-  end
+  endfor
 
   for i = 0 to lenR - 1 do
     R[i] = A[mid + 1 + i]
-  end
+  endfor
 
   i = 0 
   j = 0
@@ -38,20 +38,20 @@ function merge(A, left, mid, right)
     else
       A[k] = R[j]
       j = j +1
-    end
+    endif
     k = k + 1
-  end
+  endwhile
 
   while i < lenL do
     A[k] = L[i]
     i = i + 1
     k = k + 1
-  end
+  endwhile
 
   while j < lenR do
     A[j] = R[j]
     j = j + 1
     k = k + 1
-  end
+  endwhile
   return
-end
+endfunction
