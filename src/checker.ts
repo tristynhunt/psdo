@@ -165,6 +165,13 @@ class Checker {
       else this.requireVar(root.name, s.target.line, flow);
       return;
     }
+
+    const cls = this.thisClass(s.target.line);
+    if (!cls) return;
+    const first = path[0];
+    if (!first) { this.err(s.target.line, `Can't assign to "this" itself`); return; }
+    if (first.kind === "Index") { this.err(s.target.line, `"this" can't be indexed`); return; }
+    if (!this.thisField(cls, first.name, s.target.line)) return;
   }
 
   expr(e: Expr, flow: Flow) {
@@ -191,6 +198,13 @@ class Checker {
       this.requireVar(t.root.name, t.line, flow);
       return;
     }
+
+    const cls = this.thisClass(t.line);
+    if (!cls) return;
+    const first = t.path[0];
+    if (!first) return;
+    if (first.kind === "Index") { this.err(t.line, `"this" can't be indexed`); return; }
+    if (!this.thisField(cls, first.name, t.line)) return;
   }
 
   call(c: Call, flow: Flow) {
@@ -213,9 +227,25 @@ class Checker {
       return;
     }
 
-    if (root.kind === "This") {
+    const cls = this.thisClass(c.line);
+    if (!cls) return;
+    const first = path[0];
+    if (!first) { this.err(c.line, `"this" can't be called`); return; }
+    if (first.kind === "Index") { this.err(c.line, `"this" can't be indexed`); return; }
+
+    if (path.length > 1) {
+      this.thisField(cls, first.name, c.line);
       return;
     }
+
+    const method = cls.methods.get(first.name);
+    if (!method) {
+      this.err(c.line, cls.fields.has(first.name)
+        ? `"this.${first.name}" is a field, not a method`
+        : `Class ${cls.def.name} has no method "${first.name}"`);
+      return;
+    }
+    this.checkArgs(`Method "${first.name}"`, method.fn.params, c.args, c.line);
   }
 
   functionCall(c: Call, name: string) {
@@ -246,6 +276,19 @@ class Checker {
 
   currentClass(): ClassInfo | null {
     return this.ctx.kind === "method" || this.ctx.kind === "constructor" ? this.ctx.cls : null;
+  }
+
+  thisClass(line: number): ClassInfo | null {
+    const cls = this.currentClass();
+    if (!cls) this.err(line, `"this" can only be used inside a class`);
+    return cls;
+  }
+
+  thisField(cls: ClassInfo, name: string, line: number): boolean {
+    if (cls.fields.has(name)) return true;
+    if (cls.methods.has(name)) this.err(line, `"this.${name}" is a method, not a field`);
+    else this.err(line, `Class ${cls.def.name} has no field "${name}"`);
+    return false;
   }
 
   checkParams(params: Params, line: number) {
