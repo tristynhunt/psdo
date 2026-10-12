@@ -13,12 +13,90 @@
  * specific construct parses, or adding a new one.
  */
 
+import { CompileError, type Diagnostic } from "./errors.js";
 import type { Token, TokenType } from "./lexer.js";
-import type { Bool, Expr, Target, Stmt, Program, Args, Params, FunctionDef, Param, Logic, Root, Accessor, Call, Access, FieldDef, ClassDef, ConstructorDef, MethodDef } from "./types.js";
+import type { Bool, Expr, Target, Stmt, Program, Args, Params, FunctionDef, Param, Logic, Root, Accessor, Call, Access, FieldDef, ClassDef, ConstructorDef, MethodDef, Direction } from "./types.js";
 
 const found = (t: Token | undefined) => !t || t.type === "EOF" ? "end of input" 
   : t.type === "NEWLINE" ? "end of line" : `${t.value}`;
 
+
+let errors: Diagnostic[] = [];
+// the closing keywords of every block being parsed right now
+let openBlocks: TokenType[][] = [];
+
+class ParseError extends Error {
+  readonly line: number;
+  readonly pos: number;
+  constructor(message: string, line: number, pos: number) {
+    super(message);
+    this.name = "ParseError";
+    this.line = line;
+    this.pos = pos;
+  }
+}
+
+// stop parsing the current token, where pos is the offending token
+function fail(tokens: Token[], pos: number, message: string): never {
+  const line = tokens[pos]?.line ?? tokens[pos - 1]!.line;
+  throw new ParseError(message, line, pos);
+}
+
+// records a problem without stopping the parse
+function report(line: number, message: string): void {
+  errors.push({ message, line });
+}
+
+const BLOCK_ENDERS = new Set<TokenType>([
+  "ELSE", "ENDIF", "ENDWHILE", "ENDFOR", "ENDFUNCTION", "ENDCONSTRUCTOR", "ENDCLASS"
+]);
+
+// where to resume after the bad statement
+function skipToLineEnd(tokens: Token[], from: number): number {
+  let pos = from;
+  while (true) {
+    const type = tokens[pos]?.type;
+    if (!type || type === "EOF" || type === "NEWLINE" || BLOCK_ENDERS.has(type)) return pos;
+    pos++;
+  }
+}
+
+// resume point after a bad class member
+function skipToMemberEnd(tokens: Token[], from: number): number {
+  let pos = from;
+  const first = tokens[pos]?.type;
+  if (first && first !== "ENDCLASS" && BLOCK_ENDERS.has(first)) pos++;
+  while (true) {
+    const type = tokens[pos]?.type;
+    if (!type || type === "EOF" || type === "NEWLINE" || type === "ENDCLASS") return pos;
+    pos++;
+  }
+}
+
+// records a caught ParseError and returns where parsing should resume
+function recover(
+  e: unknown, tokens: Token[], start: number,
+  sync: (tokens: Token[], from: number) => number
+): number {
+  if (!(e instanceof ParseError)) throw e;
+  report(e.line, e.message);
+  return Math.max(sync(tokens, Math.max(e.pos, start)), start + 1);
+}
+
+// stand in for an expression that couldnt be parsed
+// the tree is never used and only has to have the right shape
+const PLACEHOLDER: Expr = { kind: 'Number', value: 0 };
+
+function parseHeader<T>(
+  tokens: Token[], start: number, fallback: T,
+  parse: () => { value: T, nextPos: number }
+): { value: T, nextPos: number } {
+  try {
+    return parse();
+  } catch (e) {
+    return { value: fallback, nextPos: recover(e, tokens, start, skipToLineEnd) };
+  }
+}
 
 function skipNewLines(tokens: Token[], pos: number): number {
   let nextPos = pos;
@@ -29,9 +107,8 @@ function skipNewLines(tokens: Token[], pos: number): number {
 function expect(tokens: Token[], pos: number, type: TokenType): number {
   const token = tokens[pos];
   if (!token || token.type !== type) {
-    const found = !token || token.type === "EOF" ? "end of input" : `"${token.value}"`;
-    const line = token?.line ?? tokens[tokens.length - 1]!.line;
-    throw new Error(`Expected ${type} but found ${found}. (line ${line})`);
+    
+    fail(tokens, pos, `Expected ${type} but found ${found(token)}.`);
   }
   return pos + 1;
 }
@@ -88,7 +165,7 @@ function parsePrimary(tokens: Token[], pos: number): { node: Expr, nextPos: numb
     return { node: { kind: "New", name, args: args.args, line: token.line }, nextPos };
   }
 
-  throw new Error(`Unexpected token "${token.value}". (line ${token.line})`);
+  fail(tokens, pos, `Unexpected ${found(token)}.`);
 }
 
 
@@ -204,24 +281,48 @@ function parseExpression(tokens: Token[], pos: number): { node: Expr, nextPos: n
 }
 
 
-
 function parseBlock(tokens: Token[], pos: number, terminators: TokenType[]): { stmts: Stmt[], nextPos: number} {
   const stmts: Stmt[] = [];
   let nextPos = pos;
-  while (true) {
-    nextPos = skipNewLines(tokens, nextPos);
-    const current = tokens[nextPos];
-    if (!current || current.type === "EOF" || terminators.includes(current.type)) break;
-    const stmt = parseStatement(tokens, nextPos);
-    stmts.push(stmt.node);
-    nextPos = skipNewLines(tokens, stmt.nextPos);
+  openBlocks.push(terminators);
+  try {
+    while (true) {
+      nextPos = skipNewLines(tokens, nextPos);
+      const current = tokens[nextPos];
+      if (!current || current.type === "EOF" || terminators.includes(current.type)) break;
+  
+      if (BLOCK_ENDERS.has(current.type)) {
+        // something further out is waiting for this one
+        // stop here and let the caller report its own closer as missing
+        if (openBlocks.some(t => t.includes(current.type))) break;
+        // nothing is waiting for it, so it is extra
+        report(current.line, `Unexpected ${found(current)}, there is nothing for it to close.`);
+        nextPos++;
+        continue;
+      }
+  
+      try {
+        const stmt = parseStatement(tokens, nextPos);
+        stmts.push(stmt.node);
+        nextPos = skipNewLines(tokens, stmt.nextPos);
+      } catch (e) {
+        nextPos = recover(e, tokens, nextPos, skipToLineEnd);
+      }
+    }
+  } finally {
+    openBlocks.pop();
   }
   return { stmts, nextPos };
 }
 
 function parseIfStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: number } {
-  let { node: condition, nextPos } = parseExpression(tokens, pos + 1);
-  nextPos = expect(tokens, nextPos, "THEN");
+  const head = parseHeader(tokens, pos, PLACEHOLDER, () => {
+    const condition = parseExpression(tokens, pos + 1);
+    return { value: condition.node, nextPos: expect(tokens, condition.nextPos, "THEN") };
+  });
+  
+  const condition = head.value;
+  let nextPos = head.nextPos;
 
   const then = parseBlock(tokens, nextPos, ["ENDIF", "ELSE"]);
   nextPos = then.nextPos;
@@ -243,30 +344,42 @@ function parseIfStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: 
 }
 
 
+interface ForHeader {
+  name: string;
+  from: Expr;
+  dir: Direction;
+  to: Expr;
+}
+const FOR_FALLBACK: ForHeader = { name: "", from: PLACEHOLDER, dir: "TO", to: PLACEHOLDER };
+
 function parseForStatment(tokens: Token[], pos: number): { node: Stmt, nextPos: number } {
   const line = tokens[pos]!.line;
-  let nextPos = expect(tokens, pos + 1, "IDENTIFIER");
-  const name = tokens[pos + 1]!.value;
+
+  const head = parseHeader<ForHeader>(tokens, pos, FOR_FALLBACK, () => {
+    let nextPos = expect(tokens, pos + 1, "IDENTIFIER");
+    const name = tokens[pos + 1]!.value;
+    
+    nextPos = expect(tokens, nextPos, "EQ");
   
-  nextPos = expect(tokens, nextPos, "EQ");
+    const from = parseExpression(tokens, nextPos);
+    nextPos = from.nextPos;
+  
+    const dir = tokens[nextPos];
+    if (dir?.type !== "TO" && dir?.type !== "DOWNTO") { 
+      fail(tokens, nextPos, `Expected "to" or "downto" but found ${found(dir)}.`);
+    }
+    nextPos = expect(tokens, nextPos, dir.type);
+    const to = parseExpression(tokens, nextPos);
+    nextPos = expect(tokens, nextPos, "DO");
+    
+    return { value: { name, from: from.node, dir: dir.type, to: to.node }, nextPos };
+  });
 
-  const from = parseExpression(tokens, nextPos);
-  nextPos = from.nextPos;
-
-  const dir = tokens[nextPos];
-  if (dir?.type !== "TO" && dir?.type !== "DOWNTO") { 
-    throw new Error(`Expected "TO" or "DOWNTO" but found ${dir?.value}. (line ${dir?.line})`);
-  }
-  nextPos = expect(tokens, nextPos, dir.type);
-  const to = parseExpression(tokens, nextPos);
-  nextPos = to.nextPos;
-
-  nextPos = expect(tokens, nextPos, "DO");
-  const block = parseBlock(tokens, nextPos, ["ENDFOR"]);
-  nextPos = expect(tokens, block.nextPos, "ENDFOR");
+  const block = parseBlock(tokens, head.nextPos, ["ENDFOR"]);
+  const nextPos = expect(tokens, block.nextPos, "ENDFOR");
 
   return { 
-    node: { kind: "For", name, from: from.node, dir: dir.type, to: to.node, block: block.stmts, line },
+    node: { kind: "For", ...head.value, block: block.stmts, line },
     nextPos
   };
 }
@@ -274,15 +387,19 @@ function parseForStatment(tokens: Token[], pos: number): { node: Stmt, nextPos: 
 
 function parseWhileStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: number } {
   const line = tokens[pos]!.line;
-  const condition = parseExpression(tokens, pos + 1);
-  let nextPos = condition.nextPos;
+  const head = parseHeader(tokens, pos, PLACEHOLDER, () => {
+    const condition = parseExpression(tokens, pos + 1);
+    return { value: condition.node, nextPos: expect(tokens, condition.nextPos, "DO") };
+  });
+  
+  const condition = head.value;
+  let nextPos = head.nextPos;
 
-  nextPos = expect(tokens, nextPos, "DO");
   const block = parseBlock(tokens, nextPos, ["ENDWHILE"]);
   nextPos = expect(tokens, block.nextPos, "ENDWHILE");
   
   return {
-    node: { kind: "While", condition: condition.node, block: block.stmts, line },
+    node: { kind: "While", condition, block: block.stmts, line },
     nextPos
   };
 }
@@ -349,7 +466,7 @@ function parseReturnStmt(tokens: Token[], pos: number): { node: Stmt, nextPos: n
   let nextPos = pos + 1;
   const next = tokens[nextPos];
 
-  if (!next || next.type === "NEWLINE" || next.type === "EOF" || next.type === "ENDFUNCTION") {
+  if (!next || next.type === "NEWLINE" || next.type === "EOF" || BLOCK_ENDERS.has(next.type)) {
     return { node: { kind: "Return", value: undefined, line: tokens[pos]!.line }, nextPos };
   }
 
@@ -366,7 +483,7 @@ function parseTarget(tokens: Token[], pos: number): { target: Target, nextPos: n
   let root: Root;
   if (first.type === "THIS") root = { kind: "This" };
   else if (first.type === "IDENTIFIER") root = { kind: "Name", name: first.value };
-  else throw new Error(`Expected a variable or "this" but found "${first.value}". (line ${first.line})`);
+  else fail(tokens, pos, `Expected a variable or "this" but found ${found(first)}.`);
 
   const path: Accessor[] = [];
   let nextPos = pos + 1;
@@ -402,7 +519,7 @@ function parseTargetStatement(tokens: Token[], pos: number): { node: Stmt, nextP
     return parseCall(tokens, t.nextPos, t.target);
   }
 
-  throw new Error(`Expected "=" or "(" after variable but found ${found(next)}. (line ${next?.line ?? t.target.line})`);
+  fail(tokens, t.nextPos, `Expected "=" or "(" after variable but found ${found(next)}`);
 }
 
 
@@ -414,19 +531,26 @@ function parseCall(tokens: Token[], pos: number, callee: Target): { node: Call, 
 }
 
 
+interface FunctionHeader { name: string; params: Params };
+const FUNCTION_FALLBACK: FunctionHeader = { name: "", params: [] as Params };
+
 function parseFunctionDef(tokens: Token[], pos: number): { node: FunctionDef, nextPos: number } {
-  let nextPos = expect(tokens, pos + 1, "IDENTIFIER");
-  const name = tokens[pos + 1]!.value;
+  const head = parseHeader<FunctionHeader>(tokens, pos, FUNCTION_FALLBACK, () => {
+    let nextPos = expect(tokens, pos + 1, "IDENTIFIER");
+    const name = tokens[pos + 1]!.value;
+  
+    nextPos = expect(tokens, nextPos, "LPAREN");
+    const params = parseParameters(tokens, nextPos);
+    nextPos = expect(tokens, params.nextPos, "RPAREN");
+    
+    return { value: { name, params: params.params }, nextPos };
+  });
 
-  nextPos = expect(tokens, nextPos, "LPAREN");
-  const params = parseParameters(tokens, nextPos);
-  nextPos = expect(tokens, params.nextPos, "RPAREN");
-
-  const block = parseBlock(tokens, nextPos, ["ENDFUNCTION"]);
-  nextPos = expect(tokens, block.nextPos, "ENDFUNCTION");
+  const block = parseBlock(tokens, head.nextPos, ["ENDFUNCTION"]);
+  const nextPos = expect(tokens, block.nextPos, "ENDFUNCTION");
 
   return {
-    node: { kind: "Function", name, params: params.params, block: block.stmts, line: tokens[pos]!.line },
+    node: { kind: "Function", ...head.value, block: block.stmts, line: tokens[pos]!.line },
     nextPos
   };
 }
@@ -458,7 +582,24 @@ function parseStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: nu
     return parseTargetStatement(tokens, pos);
   }
 
-  throw new Error(`Unexpected token "${token.value}". (line ${token.line})`);
+  // these are common mistakes with a likely cause
+  // the likely error is reported as a single case
+  if (token.type === "FUNCTION") {
+    const f = parseFunctionDef(tokens, pos);
+    throw new ParseError(
+      `Functions can't be defined inside other blocks. If that's not what you meant, an "end..." keyword may be missing above this.`,
+      token.line, f.nextPos);
+  }
+  if (token.type === "CLASS") {
+    const c = parseClassDef(tokens, pos);
+    throw new ParseError("Classes can only be defined at the top level.", token.line, c.nextPos);
+  }
+  // parseBlock deals with these itself, so this is only reached at the top level
+  if (BLOCK_ENDERS.has(token.type)) {
+    fail(tokens, pos, `Unexpected ${found(token)}, there is nothing for it to close.`);
+  }
+
+  fail(tokens, pos, `Unexpected ${found(token)}.`);
 }
 
 
@@ -484,12 +625,15 @@ function parseField(tokens: Token[], pos: number): { node: FieldDef, nextPos: nu
 // constructor := "constructor" "(" parameters ")" statement* "endconstructor"
 function parseConstructor(tokens: Token[], pos: number): { node: ConstructorDef, nextPos: number } {
   const line = tokens[pos]!.line;
-  let nextPos = expect(tokens, pos + 1, "LPAREN");
-  const params = parseParameters(tokens, nextPos);
-  nextPos = expect(tokens, params.nextPos, "RPAREN");
-  const block = parseBlock(tokens, nextPos, ["ENDCONSTRUCTOR"]);
-  nextPos = expect(tokens, block.nextPos, "ENDCONSTRUCTOR");
-  return { node: { kind: "Constructor", params: params.params, block: block.stmts, line }, nextPos };
+  const head = parseHeader<Params>(tokens, pos, [] as Params, () => {
+    let nextPos = expect(tokens, pos + 1, "LPAREN");
+    const params = parseParameters(tokens, nextPos);
+    nextPos = expect(tokens, params.nextPos, "RPAREN");
+    return { value: params.params, nextPos};
+  })
+  const block = parseBlock(tokens, head.nextPos, ["ENDCONSTRUCTOR"]);
+  const nextPos = expect(tokens, block.nextPos, "ENDCONSTRUCTOR");
+  return { node: { kind: "Constructor", params: head.value, block: block.stmts, line }, nextPos };
 }
 
 
@@ -505,44 +649,56 @@ function parseClassDef(tokens: Token[], pos: number): { node: ClassDef, nextPos:
   let ctor: ConstructorDef | null = null;
   const methods: MethodDef[] = [];
 
-  // class field defs
-  while (true) {
-    nextPos = skipNewLines(tokens, nextPos);
-    if (tokens[parseAccess(tokens, nextPos)?.nextPos]?.type !== "IDENTIFIER") break;
-    const field = parseField(tokens, nextPos);
-    fields.push(field.node);
-    nextPos = field.nextPos;
-  }
-
-  // constructor
-  nextPos = skipNewLines(tokens, nextPos);
-  if (tokens[nextPos]?.type === "CONSTRUCTOR") {
-    const c = parseConstructor(tokens, nextPos);
-    ctor = c.node;
-    nextPos = c.nextPos;
-  }
-
-  // class method defs
-  while(true) {
-    nextPos = skipNewLines(tokens, nextPos);
-    const { access, nextPos: afterAccess } = parseAccess(tokens, nextPos);
-    if (tokens[afterAccess]?.type !== "FUNCTION") break;
-    const fn = parseFunctionDef(tokens, afterAccess);
-    methods.push({ kind: "Method", access, fn: fn.node });
-    nextPos = fn.nextPos;
-  }
-
-  // likely mistake errors
-  nextPos = skipNewLines(tokens, nextPos);
-  const stray = tokens[nextPos]!;
-  if (stray.type === "EQ") {
-    throw new Error(`Fields can't have a value where they're declared, assign them in the constructor with this.<name> = ... (line ${stray.line})`);
-  }
-  if (stray.type === "CONSTRUCTOR") {
-    throw new Error(`A class can only have one constructor, and it must come before the methods. (line ${stray.line})`);
-  }
-  if (tokens[parseAccess(tokens, nextPos).nextPos]?.type === "IDENTIFIER") {
-    throw new Error(`Fields must be declared before the constructor and the methods. (line ${stray.line})`);
+  openBlocks.push(["ENDCLASS"]);
+  try {
+    while (true) {
+      nextPos = skipNewLines(tokens, nextPos);
+      const start = nextPos;
+      const type = tokens[start]?.type;
+      if (!type || type === "ENDCLASS" || type === "EOF") break;
+  
+      try {
+        const { access, nextPos: afterAccess } = parseAccess(tokens, start);
+        const hasAccess = afterAccess !== start;
+        const kind = tokens[afterAccess]?.type;
+  
+        if (kind === "IDENTIFIER") {
+          const field = parseField(tokens, start);
+          if (ctor || methods.length > 0) {
+            report(field.node.line, "Fields must be declared before the constructor and methods.");
+          }
+          fields.push(field.node);
+          nextPos = field.nextPos;
+          if (tokens[nextPos]?.type === "EQ") {
+            report(tokens[nextPos]!.line, "Fields can't have a value where they're declared, assign them in the constructor with this.<name> = ...");
+            nextPos = skipToLineEnd(tokens, nextPos);
+          }
+        } else if (kind === "CONSTRUCTOR") {
+          const ctorLine = tokens[afterAccess]!.line;
+          if (hasAccess) report(ctorLine, "A constructor can't be public or private.");
+          if (ctor) report(ctorLine, "A class can only have one constructor.");
+          else if (methods.length > 0) report(ctorLine, "The constructor must come before the methods.");
+  
+          const c = parseConstructor(tokens, afterAccess);
+          ctor = ctor ?? c.node;
+          nextPos = c.nextPos;
+        } else if (kind === "FUNCTION") {
+          const fn = parseFunctionDef(tokens, afterAccess);
+          methods.push({ kind: "Method", access, fn: fn.node });
+          nextPos = fn.nextPos;
+        } else if (hasAccess) {
+          fail(tokens, start,
+            `Expected a field name or "function" after "${tokens[start]!.value}" but found ${found(tokens[afterAccess])}.`
+          );
+        } else {
+          fail(tokens, start, `Unexpected ${found(tokens[start])} in a class body.`);
+        }
+      } catch (e) {
+        nextPos = recover(e, tokens, start, skipToMemberEnd);
+      }
+    }
+  } finally {
+    openBlocks.pop();
   }
 
   nextPos = expect(tokens, nextPos, "ENDCLASS");
@@ -561,22 +717,29 @@ function parseClassDef(tokens: Token[], pos: number): { node: ClassDef, nextPos:
  * 
  * @param tokens stream of tokens
  * @returns list of statements and function definitions
- * @throws {Error} on any token sequence that doesn't match the grammar
+ * @throws {CompileError} on any token sequence that doesn't match the grammar
  */
 export function parseProgram(tokens: Token[]): Program {
+  errors = [];
   const program: Program = [];
   let pos = skipNewLines(tokens, 0);
 
   while (tokens[pos] && tokens[pos]!.type !== "EOF") {
-    const type = tokens[pos]!.type;
-    const { node, nextPos } =
-      type === "FUNCTION" ? parseFunctionDef(tokens, pos) : 
-      type === "CLASS"    ? parseClassDef(tokens, pos) :
-      parseStatement(tokens, pos);
-
-    program.push(node);
-    pos = skipNewLines(tokens, nextPos);
+    const start = pos;
+    try {
+      const type = tokens[pos]!.type;
+      const { node, nextPos } =
+        type === "FUNCTION" ? parseFunctionDef(tokens, pos) : 
+        type === "CLASS"    ? parseClassDef(tokens, pos) :
+        parseStatement(tokens, pos);
+  
+      program.push(node);
+      pos = skipNewLines(tokens, nextPos);
+    } catch (e) {
+      pos = skipNewLines(tokens, recover(e, tokens, start, skipToLineEnd));
+    }
   }
   
+  if (errors.length > 0) throw new CompileError(errors);
   return program;
 }
