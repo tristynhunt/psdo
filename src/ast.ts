@@ -370,7 +370,7 @@ function parseForStatment(tokens: Token[], pos: number): { node: Stmt, nextPos: 
     }
     nextPos = expect(tokens, nextPos, dir.type);
     const to = parseExpression(tokens, nextPos);
-    nextPos = expect(tokens, nextPos, "DO");
+    nextPos = expect(tokens, to.nextPos, "DO");
     
     return { value: { name, from: from.node, dir: dir.type, to: to.node }, nextPos };
   });
