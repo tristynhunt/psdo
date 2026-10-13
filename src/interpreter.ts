@@ -13,7 +13,7 @@ function loadPrelude(): FunctionDef[] {
   return program.filter((stmt): stmt is FunctionDef => stmt.kind === "Function");
 }
 
-const PRELUDE_FUNCTIONS = loadPrelude();
+export const PRELUDE_FUNCTIONS = loadPrelude();
 const PRELUDE_NAMES = new Set(PRELUDE_FUNCTIONS.map(f => f.name));
 
 function applyEventTemplate(template: Record<string, unknown>, argValues: Value[], argLocations: (Location | undefined)[]): FrameEvent {

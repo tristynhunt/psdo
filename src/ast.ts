@@ -721,6 +721,7 @@ function parseClassDef(tokens: Token[], pos: number): { node: ClassDef, nextPos:
  */
 export function parseProgram(tokens: Token[]): Program {
   errors = [];
+  openBlocks = [];
   const program: Program = [];
   let pos = skipNewLines(tokens, 0);
 

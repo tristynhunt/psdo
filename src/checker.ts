@@ -3,6 +3,7 @@ import type { Diagnostic } from "./errors.js";
 export type { Diagnostic };
 
 type AssignStmt = Extract<Stmt, { kind: "Assign" }>;
+type NewExpr = Extract<Expr, { kind: "New" }>;
 
 type ClassInfo = {
   def: ClassDef;
@@ -19,20 +20,21 @@ type Context =
 // what is known to be set at the current statement
 type Flow = {
   vars: Set<string>;
+  fields: Set<string>;
   returns: boolean;
 };
 
-const newFlow = (names: string[]): Flow => ({ vars: new Set(names), returns: false });
-const clone = (f: Flow): Flow => ({ vars: new Set(f.vars), returns: f.returns });
+const newFlow = (names: string[]): Flow => ({ vars: new Set(names), fields: new Set(),returns: false });
+const clone = (f: Flow): Flow => ({ vars: new Set(f.vars), fields: new Set(f.fields), returns: f.returns });
 const intersect = (a: Set<string>, b: Set<string>) => new Set([...a].filter(x => b.has(x)));
 
 function merge(a: Flow, b: Flow): Flow {
   if (a.returns) return b;
   if (b.returns) return a;
-  return { vars: intersect(a.vars, b.vars), returns: false };
+  return { vars: intersect(a.vars, b.vars), fields: intersect(a.fields, b.fields), returns: false };
 }
 
-function assertNever(x: never) {
+function assertNever(x: never): never {
   throw new Error(`Unhandled node: ${JSON.stringify(x)}`);
 }
 
@@ -48,7 +50,6 @@ class Checker {
 
   // phase A -- collect every function so order doesnt matter
   declare(program: Program) {
-    const funcStmts = program.filter(s => s.kind === "Function");
     for (const item of program) {
       if (item.kind === "Function") {
         if (this.classes.has(item.name) || this.functions.has(item.name)) {
@@ -107,7 +108,16 @@ class Checker {
     if (def.ctor) {
       this.ctx = { kind: "constructor", cls };
       this.checkParams(def.ctor.params, def.ctor.line);
-      this.block(def.ctor.block, newFlow(def.ctor.params.map(p => p.name)));
+      const flow = this.block(def.ctor.block, newFlow(def.ctor.params.map(p => p.name)));
+      if (!flow.returns) {
+        for (const name of cls.fields.keys()) {
+          if (!flow.fields.has(name)) {
+            this.err(def.ctor.line, `Field "${name}" is never assigned in the constructor of ${def.name}`);
+          }
+        }
+      }
+    } else if (cls.fields.size > 0) {
+      this.err(def.line, `Class ${def.name} has fields but no constructor to assign them`);
     }
 
     for (const m of def.methods) this.checkFunction(m.fn, { kind: "method", cls });
@@ -124,6 +134,8 @@ class Checker {
         this.assign(s, flow); return;
       case "Return":
         if (s.value) this.expr(s.value, flow);
+        if (this.ctx.kind === "top") this.err(s.line, `"return" can only be used inside a function`);
+        if (this.ctx.kind === "constructor") this.err(s.line, "A constructor can't return");
         flow.returns = true;
         return;
       case "If": {
@@ -132,6 +144,7 @@ class Checker {
         const elseFlow = this.block(s.elseBranch ?? [], clone(flow));
         const after = merge(thenFlow, elseFlow);
         flow.vars = after.vars;
+        flow.fields = after.fields;
         flow.returns = after.returns;
         return;
       }
@@ -172,6 +185,8 @@ class Checker {
     if (!first) { this.err(s.target.line, `Can't assign to "this" itself`); return; }
     if (first.kind === "Index") { this.err(s.target.line, `"this" can't be indexed`); return; }
     if (!this.thisField(cls, first.name, s.target.line)) return;
+    if (path.length === 1 && this.ctx.kind === "constructor") flow.fields.add(first.name);
+    else this.requireFieldSet(first.name, s.target.line, flow);
   }
 
   expr(e: Expr, flow: Flow) {
@@ -187,9 +202,18 @@ class Checker {
       case "Path": 
         this.read(e.target, flow); return;
       case "Call":
-        this.call(e, flow);
-      default: return;
+        this.call(e, flow); return;
+      case "New":
+        this.newExpr(e, flow); return;
+      default: return assertNever(e);
     }
+  }
+
+  newExpr(e: NewExpr, flow: Flow) {
+    e.args.forEach(a => this.expr(a, flow));
+    const cls = this.classes.get(e.name);
+    if (!cls) { this.err(e.line, `Class "${e.name}" is not defined`); return; }
+    this.checkArgs(`Constructor of ${e.name}`, cls.def.ctor?.params ?? [], e.args, e.line);
   }
 
   read(t: Target, flow: Flow) {
@@ -202,9 +226,9 @@ class Checker {
     const cls = this.thisClass(t.line);
     if (!cls) return;
     const first = t.path[0];
-    if (!first) return;
+    if (!first) { this.requireAllFields(cls, t.line, flow, `"this"`); return; }
     if (first.kind === "Index") { this.err(t.line, `"this" can't be indexed`); return; }
-    if (!this.thisField(cls, first.name, t.line)) return;
+    if (this.thisField(cls, first.name, t.line)) this.requireFieldSet(first.name, t.line, flow);
   }
 
   call(c: Call, flow: Flow) {
@@ -234,7 +258,7 @@ class Checker {
     if (first.kind === "Index") { this.err(c.line, `"this" can't be indexed`); return; }
 
     if (path.length > 1) {
-      this.thisField(cls, first.name, c.line);
+      if(this.thisField(cls, first.name, c.line)) this.requireFieldSet(first.name, c.line, flow);
       return;
     }
 
@@ -245,6 +269,7 @@ class Checker {
         : `Class ${cls.def.name} has no method "${first.name}"`);
       return;
     }
+    this.requireAllFields(cls, c.line, flow, `Method "${first.name}"`);
     this.checkArgs(`Method "${first.name}"`, method.fn.params, c.args, c.line);
   }
 
@@ -289,6 +314,20 @@ class Checker {
     if (cls.methods.has(name)) this.err(line, `"this.${name}" is a method, not a field`);
     else this.err(line, `Class ${cls.def.name} has no field "${name}"`);
     return false;
+  }
+
+  requireFieldSet(name: string, line: number, flow: Flow) {
+    if (this.ctx.kind === "constructor" && !flow.fields.has(name)) {
+      this.err(line, `Field "${name}" is used in the constructor before it is assigned`);
+    }
+  }
+
+  requireAllFields(cls: ClassInfo, line: number, flow: Flow, what: string) {
+    if (this.ctx.kind !== "constructor") return;
+    const missing = [...cls.fields.keys()].filter(f => !flow.fields.has(f));
+    if (missing.length > 0) {
+      this.err(line, `${what} can't be used in the constructor until every field is assigned (missing: ${missing.join(", ")})`);
+    }
   }
 
   checkParams(params: Params, line: number) {

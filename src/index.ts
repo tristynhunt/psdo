@@ -7,9 +7,18 @@ export { COUNTERS_DEFAULT } from './types.js'
 
 import { tokenise } from "./lexer.js";
 import { parseProgram } from "./ast.js";
-import { interpret } from "./interpreter.js";
-import type { Frame } from "./types.js";
+import { interpret, PRELUDE_FUNCTIONS } from "./interpreter.js";
+import type { Frame, Program } from "./types.js";
+import { checkProgram } from "./checker.js";
+import { CompileError } from "./errors.js";
+
+export function compile(source: string, inject?: string): Program {
+  const program = parseProgram(tokenise(`${inject ?? ""}\n${source}\n`));
+  const problems = checkProgram([...PRELUDE_FUNCTIONS, ...program]);
+  if (problems.length > 0) throw new CompileError(problems);
+  return program;
+}
 
 export function run(source: string, inject?: string): Frame[] {
-  return interpret(parseProgram(tokenise(`${inject ?? ""}\n${source}\n`)));
+  return interpret(compile(source, inject));
 }
