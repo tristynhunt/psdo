@@ -1,0 +1,7 @@
+class Helper
+    function double(n)
+        return n * 2
+    endfunction
+endclass
+h = new Helper()
+x = h.double(4)

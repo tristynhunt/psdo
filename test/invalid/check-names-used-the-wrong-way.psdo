@@ -1,0 +1,12 @@
+function f()
+    return 1
+endfunction
+class C
+endclass
+a = f                   // ERROR: "f" is a function, call it with "f()"
+b = C                   // ERROR: "C" is a class, create one with "new C()"
+c = C()                 // ERROR: "C" is a class, create one with "new C()"
+foo(3)                  // ERROR: Function "foo" is not defined
+d = bar(1, 2)           // ERROR: Function "bar" is not defined
+list = [1, 2]
+list[0]()               // ERROR: Only functions and methods can be called, not array elements

@@ -1,0 +1,16 @@
+function one(a)
+    return a
+endfunction
+function two(a, b)
+    return a + b
+endfunction
+function none()
+    return 1
+endfunction
+x = one(1, 2)            // ERROR: takes 1 argument but got 2
+y = two(1)               // ERROR: takes 2 arguments but got 1
+z = none(1, 2, 3)        // ERROR: takes 0 arguments but got 3
+swap(1, 2)               // ERROR: Argument 1 of Function "swap" is passed by ref | Argument 2 of Function "swap" is passed by ref
+arr = [1, 2]
+swap(arr[0], arr[1] + 1) // ERROR: Argument 2 of Function "swap" is passed by ref
+w = one(p, q)            // ERROR: Variable "p" is not assigned | Variable "q" is not assigned | takes 1 argument but got 2

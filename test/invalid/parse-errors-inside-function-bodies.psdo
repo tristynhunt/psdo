@@ -1,0 +1,9 @@
+function f()
+    a =         // ERROR: Unexpected end of line
+    b = 2
+    c = )       // ERROR: Unexpected )
+endfunction
+function g()
+    return 1
+endfunction
+d = *           // ERROR: Unexpected *

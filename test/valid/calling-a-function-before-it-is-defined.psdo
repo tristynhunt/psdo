@@ -1,0 +1,4 @@
+x = double(4)
+function double(n)
+    return n * 2
+endfunction

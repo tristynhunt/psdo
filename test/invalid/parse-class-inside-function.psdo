@@ -1,0 +1,6 @@
+function f()
+    class A         // ERROR: Classes can only be defined at the top level
+        x
+    endclass
+    return 1
+endfunction

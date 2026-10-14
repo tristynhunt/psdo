@@ -1,0 +1,6 @@
+for i = 1 to 3 do
+    x = i
+endfor
+for i = 1 to 3 do
+    y = i
+endfor

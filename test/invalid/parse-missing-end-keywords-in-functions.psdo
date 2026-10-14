@@ -1,0 +1,9 @@
+function f(x)
+    if x then
+        y = 1
+    return 2
+endfunction   // ERROR: Expected ENDIF but found endfunction
+function g(x)
+    while x do
+        x = x - 1
+endfunction   // ERROR: Expected ENDWHILE but found endfunction

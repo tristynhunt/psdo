@@ -1,0 +1,6 @@
+function f(x)
+    if x then
+        y = 1
+    endwhile    // ERROR: Unexpected endwhile, there is nothing for it to close
+    return 1
+endfunction     // ERROR: Expected ENDIF but found endfunction

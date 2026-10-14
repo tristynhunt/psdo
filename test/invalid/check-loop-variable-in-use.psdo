@@ -1,0 +1,15 @@
+for i = 1 to 3 do
+    for i = 1 to 3 do          // ERROR: Loop variable "i" is already in use
+        x = i
+    endfor
+endfor
+j = 0
+for j = 1 to 3 do              // ERROR: Loop variable "j" is already in use
+    y = j
+endfor
+function f(k)
+    for k = 1 to 3 do          // ERROR: Loop variable "k" is already in use
+        z = k
+    endfor
+    return 1
+endfunction

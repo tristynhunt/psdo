@@ -1,0 +1,18 @@
+x = 3
+if x > 2 then
+    y = 1
+else
+    y = 2
+endif
+if x == 3 then
+    z = 1
+endif
+if x != 3 then
+    w = 1
+endif
+if x >= 1 and x <= 5 then
+    v = 1
+endif
+if x < 0 or x > 10 then
+    u = 1
+endif

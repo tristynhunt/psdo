@@ -1,0 +1,9 @@
+function f(x)
+    if x == 1          // ERROR: Expected THEN but found end of line
+        y = 2
+    endif
+    if x = 1 then      // ERROR: Expected THEN but found =
+        y = 3
+    endif
+    return 1
+endfunction

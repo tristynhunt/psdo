@@ -1,0 +1,6 @@
+function f(a)       // ERROR: Function "f" must return on every path
+    b = a + c       // ERROR: Variable "c" is not assigned
+endfunction
+x = g(1)            // ERROR: Function "g" is not defined
+y = f(1, 2)         // ERROR: Function "f" takes 1 argument but got 2
+return 1            // ERROR: "return" can only be used inside a function

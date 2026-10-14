@@ -1,0 +1,14 @@
+function fact(n)
+    if n <= 1 then
+        return 1
+    endif
+    return n * fact(n - 1)
+endfunction
+function fib(n)
+    if n < 2 then
+        return n
+    endif
+    return fib(n - 1) + fib(n - 2)
+endfunction
+x = fact(5)
+y = fib(10)

@@ -1,0 +1,3 @@
+x = 1 @       // ERROR: Unexpected character "@"
+y = = 2
+z = undefinedVar

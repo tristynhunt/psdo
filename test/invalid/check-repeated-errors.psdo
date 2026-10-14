@@ -1,0 +1,3 @@
+a = nope + nope   // ERROR: Variable "nope" is not assigned
+b = nope          // ERROR: Variable "nope" is not assigned
+c = nope          // ERROR: Variable "nope" is not assigned

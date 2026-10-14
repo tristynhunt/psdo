@@ -1,0 +1,13 @@
+a = b                     // ERROR: Variable "b" is not assigned
+x = y + 1                  // ERROR: Variable "y" is not assigned before this point
+y = 2
+list = [1, 2, 3]
+v = list[i]                // ERROR: Variable "i" is not assigned
+fresh[0] = 1               // ERROR: Variable "fresh" is not assigned
+if ready then              // ERROR: Variable "ready" is not assigned
+    w = 1
+endif
+for k = start to stop do   // ERROR: Variable "start" is not assigned | Variable "stop" is not assigned
+    w = k
+endfor
+swap(m1, m2)               // ERROR: Variable "m1" is not assigned | Variable "m2" is not assigned

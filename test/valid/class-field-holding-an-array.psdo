@@ -1,0 +1,15 @@
+class Stack
+    items
+    size
+    constructor()
+        this.items = [0, 0, 0, 0]
+        this.size = 0
+    endconstructor
+    function push(v)
+        this.items[this.size] = v
+        this.size = this.size + 1
+        return this.size
+    endfunction
+endclass
+s = new Stack()
+s.push(5)

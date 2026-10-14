@@ -1,0 +1,17 @@
+x = this.a                 // ERROR: "this" can only be used inside a class
+function f()
+    this.a = 1             // ERROR: "this" can only be used inside a class
+    return 1
+endfunction
+class C
+    a
+    constructor()
+        this.a = 1
+    endconstructor
+    function m()
+        this = 5           // ERROR: Can't assign to "this" itself
+        y = this[0]        // ERROR: "this" can't be indexed
+        this()             // ERROR: "this" can't be called
+        return 1
+    endfunction
+endclass

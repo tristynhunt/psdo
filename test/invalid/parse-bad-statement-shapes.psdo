@@ -1,0 +1,4 @@
+x 5                // ERROR: Expected "=" or "(" after variable but found 5
+1 + 2              // ERROR: Unexpected 1
+y = new            // ERROR: Expected IDENTIFIER but found end of line
+z = new 5()        // ERROR: Expected IDENTIFIER but found 5

@@ -1,0 +1,5 @@
+x = 1 @        // ERROR: Unexpected character "@"
+y = 2 #        // ERROR: Unexpected character "#"
+z = 3 $        // ERROR: Unexpected character "$"
+w = @@@@ 1     // ERROR: Unexpected character "@"
+name = "hi"    // ERROR: Unexpected character

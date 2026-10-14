@@ -1,0 +1,7 @@
+class A
+    x = 1     // ERROR: Fields can't have a value
+endclass
+class B
+    5         // ERROR: Unexpected 5 in a class body
+endclass
+y = )         // ERROR: Unexpected )

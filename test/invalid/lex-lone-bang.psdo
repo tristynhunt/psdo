@@ -1,0 +1,2 @@
+x = 1 ! 2   // ERROR: did you mean "!="
+y = ~       // ERROR: Unexpected character "~"

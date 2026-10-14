@@ -1,0 +1,13 @@
+class C
+    a
+    constructor(v)
+        this.a = v
+    endconstructor
+endclass
+class E
+endclass
+x = new Nope()            // ERROR: Class "Nope" is not defined
+y = new C()               // ERROR: Constructor of C takes 1 argument but got 0
+z = new C(1, 2)           // ERROR: Constructor of C takes 1 argument but got 2
+w = new E(1)              // ERROR: Constructor of E takes 0 arguments but got 1
+v = new C(missing)        // ERROR: Variable "missing" is not assigned

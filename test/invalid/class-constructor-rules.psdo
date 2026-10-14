@@ -1,0 +1,17 @@
+class A
+    public constructor()      // ERROR: A constructor can't be public or private
+    endconstructor
+endclass
+class B
+    constructor()
+    endconstructor
+    constructor()             // ERROR: can only have one constructor
+    endconstructor
+endclass
+class C
+    function m()
+        return 1
+    endfunction
+    constructor()             // ERROR: must come before the methods
+    endconstructor
+endclass
