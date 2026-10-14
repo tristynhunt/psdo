@@ -10,7 +10,7 @@ import { parseProgram } from "./ast.js";
 import { interpret, PRELUDE_FUNCTIONS } from "./interpreter.js";
 import type { Frame, Program } from "./types.js";
 import { checkProgram } from "./checker.js";
-import { CompileError } from "./errors.js";
+import { CompileError, type Diagnostic } from "./errors.js";
 
 export function compile(source: string, inject?: string): Program {
   const program = parseProgram(tokenise(`${inject ?? ""}\n${source}\n`));
@@ -21,4 +21,14 @@ export function compile(source: string, inject?: string): Program {
 
 export function run(source: string, inject?: string): Frame[] {
   return interpret(compile(source, inject));
+}
+
+export function diagnose(source: string): Diagnostic[] {
+  try {
+    const program = parseProgram(tokenise(source));
+    return checkProgram([...PRELUDE_FUNCTIONS, ...program]);
+  } catch (e) {
+    if (e instanceof CompileError) return e.diagnostics;
+    throw e;
+  }
 }
