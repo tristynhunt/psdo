@@ -1,0 +1,7968 @@
+[
+  {
+    "line": 41,
+    "event": {
+      "kind": "assign",
+      "name": "a",
+      "value": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ]
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "a",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "a": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ]
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "minIndex",
+      "value": 0
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 1,
+      "b": 7,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          1
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          0
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 0,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 1,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 0,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 1,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "assign",
+      "name": "minIndex",
+      "value": 1
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 1,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 1,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 2,
+      "b": 1,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          2
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 1,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 2,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 1,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 2,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 8,
+      "b": 1,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          3
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 1,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 3,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 1,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 3,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 45,
+      "b": 1,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          4
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 1,
+      "j": 4
+    },
+    "counters": {
+      "comparisons": 4,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 1,
+      "j": 4
+    },
+    "counters": {
+      "comparisons": 4,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 5,
+      "b": 1,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          5
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 1,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 5,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 1,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 5,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 0,
+      "b": 1,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          6
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 1,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 6,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 1,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 6,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "assign",
+      "name": "minIndex",
+      "value": 6
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 6,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 6,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "compare",
+      "a": 6,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "minIndex",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "i",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 6
+    },
+    "counters": {
+      "comparisons": 6,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          7,
+          1,
+          2,
+          8,
+          45,
+          5,
+          0
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        7,
+        1,
+        2,
+        8,
+        45,
+        5,
+        0
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 6
+    },
+    "counters": {
+      "comparisons": 6,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 3,
+    "event": {
+      "kind": "assign",
+      "name": "temp",
+      "value": 7
+    },
+    "structures": [],
+    "env": {
+      "temp": 7
+    },
+    "counters": {
+      "comparisons": 6,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "a",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "temp": 7
+    },
+    "counters": {
+      "comparisons": 6,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 5,
+    "event": {
+      "kind": "assign",
+      "name": "b",
+      "value": 7
+    },
+    "structures": [],
+    "env": {
+      "temp": 7
+    },
+    "counters": {
+      "comparisons": 6,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "return",
+      "name": "swap",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "temp": 7
+    },
+    "counters": {
+      "comparisons": 6,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "swap",
+      "a": 7,
+      "b": 0,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          0
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          6
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 0,
+      "minIndex": 6
+    },
+    "counters": {
+      "comparisons": 6,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "minIndex",
+      "value": 1
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1
+    },
+    "counters": {
+      "comparisons": 6,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 2,
+      "b": 1,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          2
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 7,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 7,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 8,
+      "b": 1,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          3
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 8,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 8,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 45,
+      "b": 1,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          4
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1,
+      "j": 4
+    },
+    "counters": {
+      "comparisons": 9,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1,
+      "j": 4
+    },
+    "counters": {
+      "comparisons": 9,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 5,
+      "b": 1,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          5
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 10,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 10,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 7,
+      "b": 1,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          6
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 11,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 11,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "compare",
+      "a": 1,
+      "b": 1,
+      "result": false,
+      "aLocation": {
+        "structureId": "minIndex",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "i",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1
+    },
+    "counters": {
+      "comparisons": 11,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 1,
+      "minIndex": 1
+    },
+    "counters": {
+      "comparisons": 11,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "minIndex",
+      "value": 2
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 2,
+      "minIndex": 2
+    },
+    "counters": {
+      "comparisons": 11,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 8,
+      "b": 2,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          3
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 2,
+      "minIndex": 2,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 12,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 2,
+      "minIndex": 2,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 12,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 45,
+      "b": 2,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          4
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 2,
+      "minIndex": 2,
+      "j": 4
+    },
+    "counters": {
+      "comparisons": 13,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 2,
+      "minIndex": 2,
+      "j": 4
+    },
+    "counters": {
+      "comparisons": 13,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 5,
+      "b": 2,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          5
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 2,
+      "minIndex": 2,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 14,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 2,
+      "minIndex": 2,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 14,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 7,
+      "b": 2,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          6
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 2,
+      "minIndex": 2,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 15,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 2,
+      "minIndex": 2,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 15,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "compare",
+      "a": 2,
+      "b": 2,
+      "result": false,
+      "aLocation": {
+        "structureId": "minIndex",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "i",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 2,
+      "minIndex": 2
+    },
+    "counters": {
+      "comparisons": 15,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 2,
+      "minIndex": 2
+    },
+    "counters": {
+      "comparisons": 15,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "minIndex",
+      "value": 3
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 3,
+      "minIndex": 3
+    },
+    "counters": {
+      "comparisons": 15,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 45,
+      "b": 8,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          4
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          3
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 3,
+      "minIndex": 3,
+      "j": 4
+    },
+    "counters": {
+      "comparisons": 16,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 3,
+      "minIndex": 3,
+      "j": 4
+    },
+    "counters": {
+      "comparisons": 16,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 5,
+      "b": 8,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          5
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          3
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 3,
+      "minIndex": 3,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 17,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 3,
+      "minIndex": 3,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 17,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "assign",
+      "name": "minIndex",
+      "value": 5
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 3,
+      "minIndex": 5,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 17,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 7,
+      "b": 5,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          6
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          5
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 3,
+      "minIndex": 5,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 18,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 3,
+      "minIndex": 5,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 18,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "compare",
+      "a": 5,
+      "b": 3,
+      "result": true,
+      "aLocation": {
+        "structureId": "minIndex",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "i",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 3,
+      "minIndex": 5
+    },
+    "counters": {
+      "comparisons": 18,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          8,
+          45,
+          5,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        8,
+        45,
+        5,
+        7
+      ],
+      "n": 7,
+      "i": 3,
+      "minIndex": 5
+    },
+    "counters": {
+      "comparisons": 18,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 3,
+    "event": {
+      "kind": "assign",
+      "name": "temp",
+      "value": 8
+    },
+    "structures": [],
+    "env": {
+      "temp": 8
+    },
+    "counters": {
+      "comparisons": 18,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "a",
+      "value": 5
+    },
+    "structures": [],
+    "env": {
+      "temp": 8
+    },
+    "counters": {
+      "comparisons": 18,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 5,
+    "event": {
+      "kind": "assign",
+      "name": "b",
+      "value": 8
+    },
+    "structures": [],
+    "env": {
+      "temp": 8
+    },
+    "counters": {
+      "comparisons": 18,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "return",
+      "name": "swap",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "temp": 8
+    },
+    "counters": {
+      "comparisons": 18,
+      "swaps": 1,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "swap",
+      "a": 8,
+      "b": 5,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          3
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          5
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          45,
+          8,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        45,
+        8,
+        7
+      ],
+      "n": 7,
+      "i": 3,
+      "minIndex": 5
+    },
+    "counters": {
+      "comparisons": 18,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "minIndex",
+      "value": 4
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          45,
+          8,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        45,
+        8,
+        7
+      ],
+      "n": 7,
+      "i": 4,
+      "minIndex": 4
+    },
+    "counters": {
+      "comparisons": 18,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 8,
+      "b": 45,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          5
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          4
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          45,
+          8,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        45,
+        8,
+        7
+      ],
+      "n": 7,
+      "i": 4,
+      "minIndex": 4,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 19,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          45,
+          8,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        45,
+        8,
+        7
+      ],
+      "n": 7,
+      "i": 4,
+      "minIndex": 4,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 19,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "assign",
+      "name": "minIndex",
+      "value": 5
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          45,
+          8,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        45,
+        8,
+        7
+      ],
+      "n": 7,
+      "i": 4,
+      "minIndex": 5,
+      "j": 5
+    },
+    "counters": {
+      "comparisons": 19,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 7,
+      "b": 8,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          6
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          5
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          45,
+          8,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        45,
+        8,
+        7
+      ],
+      "n": 7,
+      "i": 4,
+      "minIndex": 5,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 20,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          45,
+          8,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        45,
+        8,
+        7
+      ],
+      "n": 7,
+      "i": 4,
+      "minIndex": 5,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 20,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "assign",
+      "name": "minIndex",
+      "value": 6
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          45,
+          8,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        45,
+        8,
+        7
+      ],
+      "n": 7,
+      "i": 4,
+      "minIndex": 6,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 20,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "compare",
+      "a": 6,
+      "b": 4,
+      "result": true,
+      "aLocation": {
+        "structureId": "minIndex",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "i",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          45,
+          8,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        45,
+        8,
+        7
+      ],
+      "n": 7,
+      "i": 4,
+      "minIndex": 6
+    },
+    "counters": {
+      "comparisons": 20,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          45,
+          8,
+          7
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        45,
+        8,
+        7
+      ],
+      "n": 7,
+      "i": 4,
+      "minIndex": 6
+    },
+    "counters": {
+      "comparisons": 20,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 3,
+    "event": {
+      "kind": "assign",
+      "name": "temp",
+      "value": 45
+    },
+    "structures": [],
+    "env": {
+      "temp": 45
+    },
+    "counters": {
+      "comparisons": 20,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "a",
+      "value": 7
+    },
+    "structures": [],
+    "env": {
+      "temp": 45
+    },
+    "counters": {
+      "comparisons": 20,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 5,
+    "event": {
+      "kind": "assign",
+      "name": "b",
+      "value": 45
+    },
+    "structures": [],
+    "env": {
+      "temp": 45
+    },
+    "counters": {
+      "comparisons": 20,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "return",
+      "name": "swap",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "temp": 45
+    },
+    "counters": {
+      "comparisons": 20,
+      "swaps": 2,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "swap",
+      "a": 45,
+      "b": 7,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          4
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          6
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          45
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        8,
+        45
+      ],
+      "n": 7,
+      "i": 4,
+      "minIndex": 6
+    },
+    "counters": {
+      "comparisons": 20,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "minIndex",
+      "value": 5
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          45
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        8,
+        45
+      ],
+      "n": 7,
+      "i": 5,
+      "minIndex": 5
+    },
+    "counters": {
+      "comparisons": 20,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 45,
+      "b": 8,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct0",
+        "indices": [
+          6
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct0",
+        "indices": [
+          5
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          45
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        8,
+        45
+      ],
+      "n": 7,
+      "i": 5,
+      "minIndex": 5,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 21,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          45
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        8,
+        45
+      ],
+      "n": 7,
+      "i": 5,
+      "minIndex": 5,
+      "j": 6
+    },
+    "counters": {
+      "comparisons": 21,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "compare",
+      "a": 5,
+      "b": 5,
+      "result": false,
+      "aLocation": {
+        "structureId": "minIndex",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "i",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          45
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        8,
+        45
+      ],
+      "n": 7,
+      "i": 5,
+      "minIndex": 5
+    },
+    "counters": {
+      "comparisons": 21,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          45
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        8,
+        45
+      ],
+      "n": 7,
+      "i": 5,
+      "minIndex": 5
+    },
+    "counters": {
+      "comparisons": 21,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 42,
+    "event": {
+      "kind": "return",
+      "name": "selectionSort",
+      "value": 0
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "A",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          45
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        8,
+        45
+      ],
+      "n": 7,
+      "minIndex": 5
+    },
+    "counters": {
+      "comparisons": 21,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 7
+    }
+  },
+  {
+    "line": 43,
+    "event": {
+      "kind": "assign",
+      "name": "b",
+      "value": [
+        3,
+        9,
+        1,
+        4,
+        1
+      ]
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "a",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          45
+        ]
+      },
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "b",
+        "values": [
+          3,
+          9,
+          1,
+          4,
+          1
+        ]
+      }
+    ],
+    "env": {
+      "a": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        8,
+        45
+      ],
+      "b": [
+        3,
+        9,
+        1,
+        4,
+        1
+      ]
+    },
+    "counters": {
+      "comparisons": 21,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 12
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 9,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          0
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          9,
+          1,
+          4,
+          1
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        9,
+        1,
+        4,
+        1
+      ],
+      "n": 5,
+      "i": 0,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 22,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          9,
+          1,
+          4,
+          1
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        9,
+        1,
+        4,
+        1
+      ],
+      "n": 5,
+      "i": 0,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 22,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "compare",
+      "a": 9,
+      "b": 1,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          1
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          9,
+          1,
+          4,
+          1
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        9,
+        1,
+        4,
+        1
+      ],
+      "n": 5,
+      "i": 0,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 23,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          9,
+          1,
+          4,
+          1
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        9,
+        1,
+        4,
+        1
+      ],
+      "n": 5,
+      "i": 0,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 23,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 3,
+    "event": {
+      "kind": "assign",
+      "name": "temp",
+      "value": 9
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 23,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "a",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 23,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 5,
+    "event": {
+      "kind": "assign",
+      "name": "b",
+      "value": 9
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 23,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "return",
+      "name": "swap",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 23,
+      "swaps": 3,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "swap",
+      "a": 9,
+      "b": 1,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          1
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          1,
+          9,
+          4,
+          1
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        1,
+        9,
+        4,
+        1
+      ],
+      "n": 5,
+      "i": 0,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 23,
+      "swaps": 4,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "compare",
+      "a": 9,
+      "b": 4,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          2
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          3
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          1,
+          9,
+          4,
+          1
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        1,
+        9,
+        4,
+        1
+      ],
+      "n": 5,
+      "i": 0,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 24,
+      "swaps": 4,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          1,
+          9,
+          4,
+          1
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        1,
+        9,
+        4,
+        1
+      ],
+      "n": 5,
+      "i": 0,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 24,
+      "swaps": 4,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 3,
+    "event": {
+      "kind": "assign",
+      "name": "temp",
+      "value": 9
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 24,
+      "swaps": 4,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "a",
+      "value": 4
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 24,
+      "swaps": 4,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 5,
+    "event": {
+      "kind": "assign",
+      "name": "b",
+      "value": 9
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 24,
+      "swaps": 4,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "return",
+      "name": "swap",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 24,
+      "swaps": 4,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "swap",
+      "a": 9,
+      "b": 4,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          2
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          3
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          1,
+          4,
+          9,
+          1
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        1,
+        4,
+        9,
+        1
+      ],
+      "n": 5,
+      "i": 0,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 24,
+      "swaps": 5,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "compare",
+      "a": 9,
+      "b": 1,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          3
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          4
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          1,
+          4,
+          9,
+          1
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        1,
+        4,
+        9,
+        1
+      ],
+      "n": 5,
+      "i": 0,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 25,
+      "swaps": 5,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          1,
+          4,
+          9,
+          1
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        1,
+        4,
+        9,
+        1
+      ],
+      "n": 5,
+      "i": 0,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 25,
+      "swaps": 5,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 3,
+    "event": {
+      "kind": "assign",
+      "name": "temp",
+      "value": 9
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 25,
+      "swaps": 5,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "a",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 25,
+      "swaps": 5,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 5,
+    "event": {
+      "kind": "assign",
+      "name": "b",
+      "value": 9
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 25,
+      "swaps": 5,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "return",
+      "name": "swap",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "temp": 9
+    },
+    "counters": {
+      "comparisons": 25,
+      "swaps": 5,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "swap",
+      "a": 9,
+      "b": 1,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          3
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          4
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          1,
+          4,
+          1,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        1,
+        4,
+        1,
+        9
+      ],
+      "n": 5,
+      "i": 0,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 25,
+      "swaps": 6,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 1,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          0
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          1,
+          4,
+          1,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        1,
+        4,
+        1,
+        9
+      ],
+      "n": 5,
+      "i": 1,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 26,
+      "swaps": 6,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          3,
+          1,
+          4,
+          1,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        3,
+        1,
+        4,
+        1,
+        9
+      ],
+      "n": 5,
+      "i": 1,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 26,
+      "swaps": 6,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 3,
+    "event": {
+      "kind": "assign",
+      "name": "temp",
+      "value": 3
+    },
+    "structures": [],
+    "env": {
+      "temp": 3
+    },
+    "counters": {
+      "comparisons": 26,
+      "swaps": 6,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "a",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "temp": 3
+    },
+    "counters": {
+      "comparisons": 26,
+      "swaps": 6,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 5,
+    "event": {
+      "kind": "assign",
+      "name": "b",
+      "value": 3
+    },
+    "structures": [],
+    "env": {
+      "temp": 3
+    },
+    "counters": {
+      "comparisons": 26,
+      "swaps": 6,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "return",
+      "name": "swap",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "temp": 3
+    },
+    "counters": {
+      "comparisons": 26,
+      "swaps": 6,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "swap",
+      "a": 3,
+      "b": 1,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          0
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          3,
+          4,
+          1,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        3,
+        4,
+        1,
+        9
+      ],
+      "n": 5,
+      "i": 1,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 26,
+      "swaps": 7,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 4,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          1
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          3,
+          4,
+          1,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        3,
+        4,
+        1,
+        9
+      ],
+      "n": 5,
+      "i": 1,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 27,
+      "swaps": 7,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          3,
+          4,
+          1,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        3,
+        4,
+        1,
+        9
+      ],
+      "n": 5,
+      "i": 1,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 27,
+      "swaps": 7,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "compare",
+      "a": 4,
+      "b": 1,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          2
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          3
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          3,
+          4,
+          1,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        3,
+        4,
+        1,
+        9
+      ],
+      "n": 5,
+      "i": 1,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 28,
+      "swaps": 7,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          3,
+          4,
+          1,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        3,
+        4,
+        1,
+        9
+      ],
+      "n": 5,
+      "i": 1,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 28,
+      "swaps": 7,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 3,
+    "event": {
+      "kind": "assign",
+      "name": "temp",
+      "value": 4
+    },
+    "structures": [],
+    "env": {
+      "temp": 4
+    },
+    "counters": {
+      "comparisons": 28,
+      "swaps": 7,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "a",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "temp": 4
+    },
+    "counters": {
+      "comparisons": 28,
+      "swaps": 7,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 5,
+    "event": {
+      "kind": "assign",
+      "name": "b",
+      "value": 4
+    },
+    "structures": [],
+    "env": {
+      "temp": 4
+    },
+    "counters": {
+      "comparisons": 28,
+      "swaps": 7,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "return",
+      "name": "swap",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "temp": 4
+    },
+    "counters": {
+      "comparisons": 28,
+      "swaps": 7,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "swap",
+      "a": 4,
+      "b": 1,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          2
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          3
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          3,
+          1,
+          4,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        3,
+        1,
+        4,
+        9
+      ],
+      "n": 5,
+      "i": 1,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 28,
+      "swaps": 8,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "compare",
+      "a": 1,
+      "b": 3,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          0
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          3,
+          1,
+          4,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        3,
+        1,
+        4,
+        9
+      ],
+      "n": 5,
+      "i": 2,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 29,
+      "swaps": 8,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          3,
+          1,
+          4,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        3,
+        1,
+        4,
+        9
+      ],
+      "n": 5,
+      "i": 2,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 29,
+      "swaps": 8,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 1,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          1
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          3,
+          1,
+          4,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        3,
+        1,
+        4,
+        9
+      ],
+      "n": 5,
+      "i": 2,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 30,
+      "swaps": 8,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          3,
+          1,
+          4,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        3,
+        1,
+        4,
+        9
+      ],
+      "n": 5,
+      "i": 2,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 30,
+      "swaps": 8,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 3,
+    "event": {
+      "kind": "assign",
+      "name": "temp",
+      "value": 3
+    },
+    "structures": [],
+    "env": {
+      "temp": 3
+    },
+    "counters": {
+      "comparisons": 30,
+      "swaps": 8,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "a",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "temp": 3
+    },
+    "counters": {
+      "comparisons": 30,
+      "swaps": 8,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 5,
+    "event": {
+      "kind": "assign",
+      "name": "b",
+      "value": 3
+    },
+    "structures": [],
+    "env": {
+      "temp": 3
+    },
+    "counters": {
+      "comparisons": 30,
+      "swaps": 8,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "return",
+      "name": "swap",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "temp": 3
+    },
+    "counters": {
+      "comparisons": 30,
+      "swaps": 8,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "swap",
+      "a": 3,
+      "b": 1,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          1
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          1,
+          3,
+          4,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        1,
+        3,
+        4,
+        9
+      ],
+      "n": 5,
+      "i": 2,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 30,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "compare",
+      "a": 1,
+      "b": 1,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct1",
+        "indices": [
+          0
+        ]
+      },
+      "bLocation": {
+        "structureId": "struct1",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          1,
+          3,
+          4,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        1,
+        3,
+        4,
+        9
+      ],
+      "n": 5,
+      "i": 3,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 31,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          1,
+          3,
+          4,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        1,
+        3,
+        4,
+        9
+      ],
+      "n": 5,
+      "i": 3,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 31,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 44,
+    "event": {
+      "kind": "return",
+      "name": "bubbleSort",
+      "value": 0
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "A",
+        "values": [
+          1,
+          1,
+          3,
+          4,
+          9
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        1,
+        1,
+        3,
+        4,
+        9
+      ],
+      "n": 5
+    },
+    "counters": {
+      "comparisons": 31,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 45,
+    "event": {
+      "kind": "assign",
+      "name": "c",
+      "value": [
+        6,
+        2,
+        8,
+        2,
+        5
+      ]
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "a",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          45
+        ]
+      },
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "b",
+        "values": [
+          1,
+          1,
+          3,
+          4,
+          9
+        ]
+      },
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "c",
+        "values": [
+          6,
+          2,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "a": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        8,
+        45
+      ],
+      "b": [
+        1,
+        1,
+        3,
+        4,
+        9
+      ],
+      "c": [
+        6,
+        2,
+        8,
+        2,
+        5
+      ]
+    },
+    "counters": {
+      "comparisons": 31,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 17
+    }
+  },
+  {
+    "line": 30,
+    "event": {
+      "kind": "assign",
+      "name": "key",
+      "value": 2
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          6,
+          2,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        6,
+        2,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 1,
+      "key": 2
+    },
+    "counters": {
+      "comparisons": 31,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 31,
+    "event": {
+      "kind": "assign",
+      "name": "j",
+      "value": 0
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          6,
+          2,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        6,
+        2,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 1,
+      "key": 2,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 31,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 0,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "j",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          6,
+          2,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        6,
+        2,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 1,
+      "key": 2,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 31,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 6,
+      "b": 2,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct2",
+        "indices": [
+          0
+        ]
+      },
+      "bLocation": {
+        "structureId": "key",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          6,
+          2,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        6,
+        2,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 1,
+      "key": 2,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 32,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 33,
+    "event": {
+      "kind": "assign",
+      "name": "A",
+      "value": 6,
+      "location": {
+        "structureId": "struct2",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          6,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        6,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 1,
+      "key": 2,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 32,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 34,
+    "event": {
+      "kind": "assign",
+      "name": "j",
+      "value": -1
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          6,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        6,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 1,
+      "key": 2,
+      "j": -1
+    },
+    "counters": {
+      "comparisons": 32,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": -1,
+      "b": 0,
+      "result": false,
+      "aLocation": {
+        "structureId": "j",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          6,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        6,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 1,
+      "key": 2,
+      "j": -1
+    },
+    "counters": {
+      "comparisons": 32,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 36,
+    "event": {
+      "kind": "assign",
+      "name": "A",
+      "value": 2,
+      "location": {
+        "structureId": "struct2",
+        "indices": [
+          0
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 1,
+      "key": 2,
+      "j": -1
+    },
+    "counters": {
+      "comparisons": 32,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 30,
+    "event": {
+      "kind": "assign",
+      "name": "key",
+      "value": 8
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 2,
+      "key": 8,
+      "j": -1
+    },
+    "counters": {
+      "comparisons": 32,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 31,
+    "event": {
+      "kind": "assign",
+      "name": "j",
+      "value": 1
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 2,
+      "key": 8,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 32,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 1,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "j",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 2,
+      "key": 8,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 32,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 6,
+      "b": 8,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct2",
+        "indices": [
+          1
+        ]
+      },
+      "bLocation": {
+        "structureId": "key",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 2,
+      "key": 8,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 33,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 36,
+    "event": {
+      "kind": "assign",
+      "name": "A",
+      "value": 8,
+      "location": {
+        "structureId": "struct2",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 2,
+      "key": 8,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 33,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 30,
+    "event": {
+      "kind": "assign",
+      "name": "key",
+      "value": 2
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 33,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 31,
+    "event": {
+      "kind": "assign",
+      "name": "j",
+      "value": 2
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 33,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 2,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "j",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 33,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 8,
+      "b": 2,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct2",
+        "indices": [
+          2
+        ]
+      },
+      "bLocation": {
+        "structureId": "key",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          2,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        2,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 34,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 33,
+    "event": {
+      "kind": "assign",
+      "name": "A",
+      "value": 8,
+      "location": {
+        "structureId": "struct2",
+        "indices": [
+          3
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 34,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 34,
+    "event": {
+      "kind": "assign",
+      "name": "j",
+      "value": 1
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 34,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 1,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "j",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 34,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 6,
+      "b": 2,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct2",
+        "indices": [
+          1
+        ]
+      },
+      "bLocation": {
+        "structureId": "key",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          8,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        8,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 35,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 33,
+    "event": {
+      "kind": "assign",
+      "name": "A",
+      "value": 6,
+      "location": {
+        "structureId": "struct2",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          6,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        6,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 35,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 34,
+    "event": {
+      "kind": "assign",
+      "name": "j",
+      "value": 0
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          6,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        6,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 35,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 0,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "j",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          6,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        6,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 35,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 2,
+      "b": 2,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct2",
+        "indices": [
+          0
+        ]
+      },
+      "bLocation": {
+        "structureId": "key",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          6,
+          6,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        6,
+        6,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 36,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 36,
+    "event": {
+      "kind": "assign",
+      "name": "A",
+      "value": 2,
+      "location": {
+        "structureId": "struct2",
+        "indices": [
+          1
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 3,
+      "key": 2,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 36,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 30,
+    "event": {
+      "kind": "assign",
+      "name": "key",
+      "value": 5
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 0
+    },
+    "counters": {
+      "comparisons": 36,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 31,
+    "event": {
+      "kind": "assign",
+      "name": "j",
+      "value": 3
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 36,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "j",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 36,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 8,
+      "b": 5,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct2",
+        "indices": [
+          3
+        ]
+      },
+      "bLocation": {
+        "structureId": "key",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          8,
+          5
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        8,
+        5
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 37,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 33,
+    "event": {
+      "kind": "assign",
+      "name": "A",
+      "value": 8,
+      "location": {
+        "structureId": "struct2",
+        "indices": [
+          4
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          8,
+          8
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        8,
+        8
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 3
+    },
+    "counters": {
+      "comparisons": 37,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 34,
+    "event": {
+      "kind": "assign",
+      "name": "j",
+      "value": 2
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          8,
+          8
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        8,
+        8
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 37,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 2,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "j",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          8,
+          8
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        8,
+        8
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 37,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 6,
+      "b": 5,
+      "result": true,
+      "aLocation": {
+        "structureId": "struct2",
+        "indices": [
+          2
+        ]
+      },
+      "bLocation": {
+        "structureId": "key",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          8,
+          8
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        8,
+        8
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 38,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 33,
+    "event": {
+      "kind": "assign",
+      "name": "A",
+      "value": 6,
+      "location": {
+        "structureId": "struct2",
+        "indices": [
+          3
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          6,
+          8
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        6,
+        8
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 2
+    },
+    "counters": {
+      "comparisons": 38,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 34,
+    "event": {
+      "kind": "assign",
+      "name": "j",
+      "value": 1
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          6,
+          8
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        6,
+        8
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 38,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 1,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "j",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          6,
+          8
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        6,
+        8
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 38,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 32,
+    "event": {
+      "kind": "compare",
+      "a": 2,
+      "b": 5,
+      "result": false,
+      "aLocation": {
+        "structureId": "struct2",
+        "indices": [
+          1
+        ]
+      },
+      "bLocation": {
+        "structureId": "key",
+        "indices": []
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          6,
+          6,
+          8
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        6,
+        6,
+        8
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 39,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 36,
+    "event": {
+      "kind": "assign",
+      "name": "A",
+      "value": 5,
+      "location": {
+        "structureId": "struct2",
+        "indices": [
+          2
+        ]
+      }
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          5,
+          6,
+          8
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        5,
+        6,
+        8
+      ],
+      "n": 5,
+      "i": 4,
+      "key": 5,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 39,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 46,
+    "event": {
+      "kind": "return",
+      "name": "insertionSort",
+      "value": 0
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "A",
+        "values": [
+          2,
+          2,
+          5,
+          6,
+          8
+        ]
+      }
+    ],
+    "env": {
+      "A": [
+        2,
+        2,
+        5,
+        6,
+        8
+      ],
+      "n": 5,
+      "key": 5,
+      "j": 1
+    },
+    "counters": {
+      "comparisons": 39,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 1,
+      "arrayCells": 5
+    }
+  },
+  {
+    "line": 46,
+    "event": {
+      "kind": "end"
+    },
+    "structures": [
+      {
+        "kind": "array",
+        "id": "struct0",
+        "name": "a",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          45
+        ]
+      },
+      {
+        "kind": "array",
+        "id": "struct1",
+        "name": "b",
+        "values": [
+          1,
+          1,
+          3,
+          4,
+          9
+        ]
+      },
+      {
+        "kind": "array",
+        "id": "struct2",
+        "name": "c",
+        "values": [
+          2,
+          2,
+          5,
+          6,
+          8
+        ]
+      }
+    ],
+    "env": {
+      "a": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        8,
+        45
+      ],
+      "b": [
+        1,
+        1,
+        3,
+        4,
+        9
+      ],
+      "c": [
+        2,
+        2,
+        5,
+        6,
+        8
+      ]
+    },
+    "counters": {
+      "comparisons": 39,
+      "swaps": 9,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 17
+    }
+  }
+]

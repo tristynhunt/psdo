@@ -1,0 +1,688 @@
+[
+  {
+    "line": 2,
+    "event": {
+      "kind": "assign",
+      "name": "a",
+      "value": 3
+    },
+    "structures": [],
+    "env": {
+      "a": 3
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 3,
+    "event": {
+      "kind": "assign",
+      "name": "b",
+      "value": 5
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "c",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 5,
+    "event": {
+      "kind": "assign",
+      "name": "d",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 0,
+      "d": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 5,
+      "result": true,
+      "aLocation": {
+        "structureId": "a",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "b",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 0,
+      "d": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 6,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 0,
+      "d": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "assign",
+      "name": "c",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 5,
+      "result": false,
+      "aLocation": {
+        "structureId": "a",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "b",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "branch",
+      "taken": false
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 14,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 5,
+      "result": true,
+      "aLocation": {
+        "structureId": "a",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "b",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 14,
+    "event": {
+      "kind": "compare",
+      "a": 5,
+      "b": 10,
+      "result": true,
+      "aLocation": {
+        "structureId": "b",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 14,
+    "event": {
+      "kind": "assign",
+      "name": "e",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0,
+      "e": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 15,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 5,
+      "result": false,
+      "aLocation": {
+        "structureId": "a",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "b",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0,
+      "e": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 15,
+    "event": {
+      "kind": "compare",
+      "a": 5,
+      "b": 4,
+      "result": true,
+      "aLocation": {
+        "structureId": "b",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0,
+      "e": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 15,
+    "event": {
+      "kind": "assign",
+      "name": "f",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0,
+      "e": 1,
+      "f": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 16,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 5,
+      "result": true,
+      "aLocation": {
+        "structureId": "a",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "b",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0,
+      "e": 1,
+      "f": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 16,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 5,
+      "result": true,
+      "aLocation": {
+        "structureId": "a",
+        "indices": []
+      },
+      "bLocation": {
+        "structureId": "b",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0,
+      "e": 1,
+      "f": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 16,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 0,
+      "e": 1,
+      "f": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 17,
+    "event": {
+      "kind": "assign",
+      "name": "d",
+      "value": 10
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 10,
+      "e": 1,
+      "f": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 19,
+    "event": {
+      "kind": "compare",
+      "a": 3,
+      "b": 3,
+      "result": true,
+      "aLocation": {
+        "structureId": "a",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 10,
+      "e": 1,
+      "f": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 19,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 10,
+      "e": 1,
+      "f": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "compare",
+      "a": 5,
+      "b": 5,
+      "result": true,
+      "aLocation": {
+        "structureId": "b",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 10,
+      "e": 1,
+      "f": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 20,
+    "event": {
+      "kind": "branch",
+      "taken": true
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 10,
+      "e": 1,
+      "f": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "assign",
+      "name": "d",
+      "value": 110
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 110,
+      "e": 1,
+      "f": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 19,
+    "event": {
+      "kind": "end"
+    },
+    "structures": [],
+    "env": {
+      "a": 3,
+      "b": 5,
+      "c": 1,
+      "d": 110,
+      "e": 1,
+      "f": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  }
+]

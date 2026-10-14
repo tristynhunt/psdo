@@ -1,0 +1,45 @@
+function selectionSort(A, n)
+  for i = 0 to n - 2 do
+    minIndex = i
+    for j = i + 1 to n - 1 do
+      if A[j] < A[minIndex] then
+        minIndex = j
+      endif
+    endfor
+    if minIndex != i then
+      swap(A[i], A[minIndex])
+    endif
+  endfor
+  return
+endfunction
+
+function bubbleSort(A, n)
+  for i = 0 to n - 2 do
+    for j = 0 to n - 2 - i do
+      if A[j] > A[j + 1] then
+        swap(A[j], A[j + 1])
+      endif
+    endfor
+  endfor
+  return
+endfunction
+
+function insertionSort(A, n)
+  for i = 1 to n - 1 do
+    key = A[i]
+    j = i - 1
+    while j >= 0 and A[j] > key do
+      A[j + 1] = A[j]
+      j = j - 1
+    endwhile
+    A[j + 1] = key
+  endfor
+  return
+endfunction
+
+a = [7, 1, 2, 8, 45, 5, 0]
+selectionSort(a, 7)
+b = [3, 9, 1, 4, 1]
+bubbleSort(b, 5)
+c = [6, 2, 8, 2, 5]
+insertionSort(c, 5)

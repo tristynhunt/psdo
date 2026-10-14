@@ -1,4 +1,4 @@
-import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location } from "./types.js";
+import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location, Target } from "./types.js";
 import { tokenise } from "./lexer.js";
 import { parseProgram } from "./ast.js";
 import { PRELUDE } from "./prelude.js"
@@ -108,25 +108,69 @@ interface Located {
   location?: Location;
 }
 
-function evaluateLocated(expr: Expr, scope: Scope, functions: FunctionMap, frames: Frame[], line: number): Located {
-  if (expr.kind === "Variable") {
-    const value = readVar(expr.name, scope);
-    const structureId = Array.isArray(value) ? stableIdFor(value) : expr.name;
-    return { value, location: { structureId, indices: [] } };
-  }
+function variableRef(name: string, scope: Scope): Ref {
+  const ref = scope.refs.get(name);
+  if (ref) return ref;
+  
+  const value = scope.env.get(name);
+  const structureId = Array.isArray(value) ? stableIdFor(value) : name;
+  return {
+    get: () => readVar(name, scope),
+    set: (v: Value) => writeVar(name, v, scope),
+    location: { structureId, indices: [] }
+  };
+}
 
-  if (expr.kind === "Index") {
-    const base = evaluateLocated(expr.array, scope, functions, frames, line);
-    const arr = toArr(base.value);
-    const idx = toNum(evaluate(expr.index, scope, functions, frames, line));
-    const val = arr[idx];
-    if (val === undefined) throw new Error(`Index ${idx} out of bounds`);
-    const location = base.location && { structureId: base.location.structureId, indices: [...base.location.indices, idx] };
-    return location ? { value: val, location } : { value: val };
+function elementRef(parent: Ref, index: Expr, scope: Scope, functions: FunctionMap, frames: Frame[], line: number): Ref {
+  const arr = toArr(parent.get());
+  const idx = toNum(evaluate(index, scope, functions, frames, line));
+  const location = parent.location && { structureId: parent.location.structureId, indices: [...parent.location.indices, idx] };
+  return {
+    get: () => {
+      const v = arr[idx];
+      if (v === undefined) throw new Error(`Index ${idx} out of bounds`);
+      return v;
+    },
+    set: (v: Value) => {
+      if (!Number.isInteger(idx) || idx < 0) throw new Error(`Index ${idx} out of bounds`)
+      arr[idx] = v;
+    },
+    ...(location ? { location } : {})
+  };
+}
+
+function resolveTarget(target: Target, scope: Scope, functions: FunctionMap, frames: Frame[], line: number): Ref {
+  const { root, path } = target;
+  if (root.kind === "This") throw new Error(`"this" is not supported yet...`);
+
+  let place = variableRef(root.name, scope);
+  for (const a of path) {
+    switch (a.kind) {
+      case "Field":
+        throw new Error("Fields are not supported yet...");
+      case "Index":
+        place = elementRef(place, a.index, scope, functions, frames, line);
+    }
+  }
+  return place;
+}
+
+function evaluateLocated(expr: Expr, scope: Scope, functions: FunctionMap, frames: Frame[], line: number): Located {
+  if (expr.kind === "Path") {
+    const { get, location } = resolveTarget(expr.target, scope, functions, frames, line);
+    return { value: get(), ...(location ? { location } : {}) };
   }
 
   return { value: evaluate(expr, scope, functions, frames, line) };
 }
+
+function rootName(target: Target): string {
+  if (target.root.kind === "This") throw new Error(`"this" is not supported yet...`);
+  return target.root.name;
+}
+
+
+
 
 function readVar(name: string, scope: Scope): Value {
   const ref = scope.refs.get(name);
@@ -142,55 +186,18 @@ function writeVar(name: string, value: Value, scope: Scope) {
   else scope.env.set(name, value);
 }
 
-function resolveRef(expr: Expr, scope: Scope, functions: FunctionMap, frames: Frame[], line: number): Ref {
-  if (expr.kind === "Variable") {
-    const existing = scope.refs.get(expr.name);
-    if (existing) return existing;
-    const name = expr.name;
-    const value = readVar(name, scope);
-    const structureId = Array.isArray(value) ? stableIdFor(value) : name;
-    return {
-      get: () => readVar(name, scope),
-      set: (v: Value) => writeVar(name, v, scope),
-      location: { structureId, indices: [] }
-    };
-  }
-
-  if (expr.kind === "Index") {
-    const base = evaluateLocated(expr.array, scope, functions, frames, line);
-    const arr = toArr(base.value);
-    const idx = toNum(evaluate(expr.index, scope, functions, frames, line));
-    const location = base.location && { structureId: base.location.structureId, indices: [...base.location.indices, idx] };
-    return {
-      get: () => {
-        const v = arr[idx];
-        if (v === undefined) throw new Error(`Index ${idx} out of bounds`);
-        return v;
-      },
-      set: (v: Value) => { arr[idx] = v; },
-      ...(location ? { location } : {})
-    };
-  }
-
-  throw new Error(`Cannot pass "${expr.kind}" by reference on line ${line}. only array elements and variables can be ref arguments`);
-}
-
 function evaluate(expr: Expr, scope: Scope, functions: FunctionMap, frames: Frame[], line: number): Value {
   switch (expr.kind) {
     case "Number": return expr.value;
-    case "Variable": return readVar(expr.name, scope);
     case "Array": {
       const arr: Value[] = [];
       expr.elements.forEach(e => arr.push(evaluate(e, scope, functions, frames, line)));
       return arr;
     }
-    case "Index": {
-      const arr = toArr(evaluate(expr.array, scope, functions, frames, line));
-      const idx = toNum(evaluate(expr.index, scope, functions, frames, line));
-      const val = arr[idx];
-      if (val === undefined) throw new Error(`Index ${idx} out of bounds`);
-      return val;
-    }
+    case "Path":
+      return resolveTarget(expr.target, scope, functions, frames, line).get();
+    case "New":
+      throw new Error("Classes are not supported yet");
     case "Binary": {
       const leftL = evaluateLocated(expr.left, scope, functions, frames, line);
       const left = toNum(leftL.value);
@@ -223,7 +230,7 @@ function evaluate(expr: Expr, scope: Scope, functions: FunctionMap, frames: Fram
     case "Call": {
       const result = callFunction(expr, scope, functions, frames);
       if (result === undefined) {
-        throw new Error(`Function "${expr.name}" does not have a return value on line ${expr.line}`);
+        throw new Error(`Function "${rootName(expr.callee)}" does not have a return value (line ${expr.line})`);
       }
       return result;
     }
@@ -285,36 +292,16 @@ function execute(stmt: Stmt, scope: Scope, functions: FunctionMap, frames: Frame
   
   switch (stmt.kind) {
     case "Assign": {
-      let value = evaluate(stmt.value, scope, functions, frames, stmt.line);
       const target = stmt.target;
-      let location: Location | undefined;
+      const value = evaluate(stmt.value, scope, functions, frames, stmt.line);
+      const place = resolveTarget(target, scope, functions, frames, stmt.line);
+      place.set(value);
 
-      if (target.indices.length === 0) {
-        writeVar(target.name, value, scope);
-      } else {
-        const root = toArr(readVar(target.name, scope));
-        const structureId = stableIdFor(root);
-        const indices: number[] = [];
-        let container = root;
-
-        for (let i = 0; i < target.indices.length - 1; i++) {
-          const idx = toNum(evaluate(target.indices[i]!, scope, functions, frames, stmt.line));
-          indices.push(idx);
-          const next = container[idx];
-          if (!Array.isArray(next)) {
-            throw new Error(`Cannot index into "${target.name}" at depth ${i}`);
-          }
-          container = next;
-        }
-        const lastIdx = toNum(evaluate(target.indices.at(-1)!, scope, functions, frames, stmt.line));
-        indices.push(lastIdx);
-        container[lastIdx] = value;
-        location = { structureId, indices };
-      }
+      const name = rootName(target);
 
       const event: FrameEvent = {
-        kind: "assign", name: target.name, value: structuredClone(value),
-        ...(location ? { location } : {})
+        kind: "assign", name, value: structuredClone(value),
+        ...(target.path.length > 0 && place.location ? { location: place.location } : {})
       };
       frames.push(makeFrame(frames, stmt.line, event, scope));
       return;
@@ -368,7 +355,9 @@ function callFunction(call: Call, scope: Scope, functions: FunctionMap, frames: 
     throw new Error(`Stack depth limit of ${STACK_DEPTH_LIMIT} reached, ensure there are no infinite loops (line ${call.line})`);
   }
   
-  const { name, args, line } = call;
+  const { callee, args, line } = call;
+  if (callee.path.length > 0) throw new Error(`Method calls are not supported yet (line ${line})`);
+  const name = rootName(callee);
 
   const funct = functions.get(name);
   if (funct === undefined) throw new Error(`Function "${name}" on line ${line} is undefined`);
@@ -383,7 +372,9 @@ function callFunction(call: Call, scope: Scope, functions: FunctionMap, frames: 
   for (let i = 0; i < args.length; i++) {
     const param = params[i]!;
     if (param.byRef) {
-      const ref = resolveRef(args[i]!, scope, functions, frames, line);
+      const arg = args[i]!;
+      if (arg.kind !== "Path") throw new Error(`Only variables and array elements can be passed by reference (line ${line})`);
+      const ref = resolveTarget(arg.target, scope, functions, frames, line);
       funcRefs.set(param.name, ref);
       argSnapshot.push(ref.get());
       argLocations.push(ref.location);
@@ -402,7 +393,7 @@ function callFunction(call: Call, scope: Scope, functions: FunctionMap, frames: 
     for (const fStmt of funct.block) {
       execute(fStmt, funcScope, functions, frames);
     }
-    throw new Error(`No return statment specified for function "${name}"`);
+    throw new Error(`No return statement specified for function "${name}"`);
   } catch (error) {
     if (!(error instanceof ReturnSignal)) throw error;
     returnValue = error.value;
@@ -422,6 +413,7 @@ function callFunction(call: Call, scope: Scope, functions: FunctionMap, frames: 
 export function interpret(program: Program): Frame[] {
   structureIds = new WeakMap();
   nextStructureId = 0;
+  EXECUTION_COUNT = 0;
   const env: Env = new Map();
   const frames: Frame[] = [];
   const functions: FunctionMap = new Map();
@@ -439,10 +431,12 @@ export function interpret(program: Program): Frame[] {
   }
 
   for (const stmt of program) {
-    if (stmt.kind !== "Function") execute(stmt, scope, functions, frames);
+    if (stmt.kind === "Function" || stmt.kind === "Class") continue;
+    execute(stmt, scope, functions, frames);
   }
 
-  frames.push(makeFrame(frames, program.at(-1)!.line, { kind: 'end' }, scope));
+  const endLine = program.at(-1)?.line ?? 1;
+  frames.push(makeFrame(frames, endLine, { kind: 'end' }, scope));
 
   return frames;
 }

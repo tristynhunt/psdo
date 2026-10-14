@@ -1,0 +1,35 @@
+function square(x)
+  return x * x
+endfunction
+
+function fact(n)
+  if n <= 1 then
+    return 1
+  endif
+  return n * fact(n - 1)
+endfunction
+
+function fib(n)
+  if n < 2 then
+    return n
+  else
+    return fib(n - 1) + fib(n - 2)
+  endif
+endfunction
+
+function bump(count)
+  count = count + 1
+  return count
+endfunction
+
+function noop(a)
+  return
+endfunction
+
+x = square(7)
+y = fact(5)
+z = fib(6)
+w = square(square(2)) + bump(1)
+noop(w)
+count = 10
+after = bump(count)

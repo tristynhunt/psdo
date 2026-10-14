@@ -98,7 +98,8 @@ class Checker {
     this.ctx = ctx;
     this.checkParams(fn.params, fn.line);
     // a function only has its parameters
-    this.block(fn.block, newFlow(fn.params.map(p => p.name)));
+    const flow = this.block(fn.block, newFlow(fn.params.map(p => p.name)));
+    if (!flow.returns) this.err(fn.line, `Function "${fn.name}" must return on every path`);
   }
 
   checkClass(def: ClassDef) {
@@ -156,6 +157,7 @@ class Checker {
         this.expr(s.from, flow);
         this.expr(s.to, flow);
         const body = clone(flow);
+        if (flow.vars.has(s.name)) this.err(s.line, `Loop variable "${s.name}" is already in use`);
         body.vars.add(s.name);
         this.block(s.block, body);
         return;

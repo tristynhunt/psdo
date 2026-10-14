@@ -1,0 +1,24 @@
+a = 3
+b = 5
+c = 0
+d = 0
+if a < b then
+  c = 1
+else
+  c = 2
+endif
+if a > b then
+  d = 1
+endif
+e = a < b and b < 10
+f = a > b or b > 4
+if a != b and a <= b then
+  d = d + 10
+endif
+if a == 3 then
+  if b >= 5 then
+    d = d + 100
+  else
+    d = d + 200
+  endif
+endif

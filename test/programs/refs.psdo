@@ -1,0 +1,38 @@
+function inc(ref n)
+  n = n + 1
+  return
+endfunction
+
+function incTwice(ref n)
+  inc(n)
+  inc(n)
+  return
+endfunction
+
+function fill(ref arr, size)
+  for i = 0 to size - 1 do
+    arr[i] = i * 2
+  endfor
+  return
+endfunction
+
+function setFirst(ref arr, v)
+  arr[0] = v
+  return
+endfunction
+
+a = [4, 9, 2]
+count = 0
+inc(count)
+incTwice(count)
+inc(a[1])
+swap(a[0], a[2])
+x = 1
+y = 2
+swap(x, y)
+b = []
+fill(b, 4)
+setFirst(a, 100)
+grid = [[1, 2], [3, 4]]
+swap(grid[0][1], grid[1][0])
+inc(grid[1][1])

@@ -1,0 +1,918 @@
+[
+  {
+    "line": 2,
+    "event": {
+      "kind": "assign",
+      "name": "sum",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "sum": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "sum",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "sum": 1,
+      "i": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "sum",
+      "value": 3
+    },
+    "structures": [],
+    "env": {
+      "sum": 3,
+      "i": 2
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "sum",
+      "value": 6
+    },
+    "structures": [],
+    "env": {
+      "sum": 6,
+      "i": 3
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "sum",
+      "value": 10
+    },
+    "structures": [],
+    "env": {
+      "sum": 10,
+      "i": 4
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 4,
+    "event": {
+      "kind": "assign",
+      "name": "sum",
+      "value": 15
+    },
+    "structures": [],
+    "env": {
+      "sum": 15,
+      "i": 5
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "assign",
+      "name": "sum",
+      "value": 5
+    },
+    "structures": [],
+    "env": {
+      "sum": 5,
+      "i": 5
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "assign",
+      "name": "sum",
+      "value": -3
+    },
+    "structures": [],
+    "env": {
+      "sum": -3,
+      "i": 4
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "assign",
+      "name": "sum",
+      "value": -9
+    },
+    "structures": [],
+    "env": {
+      "sum": -9,
+      "i": 3
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "assign",
+      "name": "sum",
+      "value": -13
+    },
+    "structures": [],
+    "env": {
+      "sum": -13,
+      "i": 2
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "assign",
+      "name": "sum",
+      "value": -15
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "i": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 9,
+    "event": {
+      "kind": "assign",
+      "name": "n",
+      "value": 10
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 10
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 10,
+    "event": {
+      "kind": "assign",
+      "name": "count",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 10,
+      "count": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "compare",
+      "a": 10,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "n",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 10,
+      "count": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 12,
+    "event": {
+      "kind": "assign",
+      "name": "n",
+      "value": 7
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 7,
+      "count": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 13,
+    "event": {
+      "kind": "assign",
+      "name": "count",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 7,
+      "count": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "compare",
+      "a": 7,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "n",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 7,
+      "count": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 12,
+    "event": {
+      "kind": "assign",
+      "name": "n",
+      "value": 4
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 4,
+      "count": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 13,
+    "event": {
+      "kind": "assign",
+      "name": "count",
+      "value": 2
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 4,
+      "count": 2
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "compare",
+      "a": 4,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "n",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 4,
+      "count": 2
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 12,
+    "event": {
+      "kind": "assign",
+      "name": "n",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 1,
+      "count": 2
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 13,
+    "event": {
+      "kind": "assign",
+      "name": "count",
+      "value": 3
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 1,
+      "count": 3
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "compare",
+      "a": 1,
+      "b": 0,
+      "result": true,
+      "aLocation": {
+        "structureId": "n",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": 1,
+      "count": 3
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 12,
+    "event": {
+      "kind": "assign",
+      "name": "n",
+      "value": -2
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 3
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 13,
+    "event": {
+      "kind": "assign",
+      "name": "count",
+      "value": 4
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 11,
+    "event": {
+      "kind": "compare",
+      "a": -2,
+      "b": 0,
+      "result": false,
+      "aLocation": {
+        "structureId": "n",
+        "indices": []
+      }
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 15,
+    "event": {
+      "kind": "assign",
+      "name": "prod",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 18,
+    "event": {
+      "kind": "assign",
+      "name": "prod",
+      "value": 1
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 1,
+      "r": 1,
+      "c": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 18,
+    "event": {
+      "kind": "assign",
+      "name": "prod",
+      "value": 3
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 3,
+      "r": 1,
+      "c": 2
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 18,
+    "event": {
+      "kind": "assign",
+      "name": "prod",
+      "value": 6
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 6,
+      "r": 1,
+      "c": 3
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 18,
+    "event": {
+      "kind": "assign",
+      "name": "prod",
+      "value": 8
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 8,
+      "r": 2,
+      "c": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 18,
+    "event": {
+      "kind": "assign",
+      "name": "prod",
+      "value": 12
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 12,
+      "r": 2,
+      "c": 2
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 18,
+    "event": {
+      "kind": "assign",
+      "name": "prod",
+      "value": 18
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 18,
+      "r": 2,
+      "c": 3
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 18,
+    "event": {
+      "kind": "assign",
+      "name": "prod",
+      "value": 21
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 21,
+      "r": 3,
+      "c": 1
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 18,
+    "event": {
+      "kind": "assign",
+      "name": "prod",
+      "value": 27
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 27,
+      "r": 3,
+      "c": 2
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 18,
+    "event": {
+      "kind": "assign",
+      "name": "prod",
+      "value": 36
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 36,
+      "r": 3,
+      "c": 3
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 21,
+    "event": {
+      "kind": "assign",
+      "name": "skipped",
+      "value": 0
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 36,
+      "skipped": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 22,
+    "event": {
+      "kind": "end"
+    },
+    "structures": [],
+    "env": {
+      "sum": -15,
+      "n": -2,
+      "count": 4,
+      "prod": 36,
+      "skipped": 0
+    },
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 0,
+      "arrayCells": 0
+    }
+  }
+]

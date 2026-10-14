@@ -1,0 +1,10 @@
+a = [5, 3, 8]
+b = a
+b[0] = 99
+grid = [[1, 2], [3, 4]]
+grid[1][0] = grid[0][1] + grid[1][1]
+total = a[0] + a[1] + a[2] + grid[1][0]
+empty = []
+empty[0] = 7
+empty[1] = empty[0] * 2
+neg = -total - -2
