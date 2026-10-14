@@ -1,0 +1,8 @@
+x = 1
+endif          // ERROR: Unexpected endif, there is nothing for it to close
+else           // ERROR: Unexpected else, there is nothing for it to close
+endwhile       // ERROR: Unexpected endwhile, there is nothing for it to close
+endfor         // ERROR: Unexpected endfor, there is nothing for it to close
+endfunction    // ERROR: Unexpected endfunction, there is nothing for it to close
+endclass       // ERROR: Unexpected endclass, there is nothing for it to close
+y = 2

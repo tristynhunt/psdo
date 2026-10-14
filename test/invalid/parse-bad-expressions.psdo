@@ -1,0 +1,8 @@
+a = (1 + 2         // ERROR: Expected RPAREN but found end of line
+b = 1 +            // ERROR: Unexpected end of line
+c = * 2            // ERROR: Unexpected *
+d = ()             // ERROR: Unexpected )
+f(1, )             // ERROR: Unexpected )
+f(1 2)             // ERROR: Expected RPAREN but found 2
+g[1 = 2            // ERROR: Expected RBRACK but found =
+h = k.             // ERROR: Expected IDENTIFIER but found end of line

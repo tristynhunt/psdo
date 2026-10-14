@@ -1,0 +1,8 @@
+// start
+x = 1   // trailing
+/* before */ y = 2 /* after */
+function f(a)   // header
+    /* inside */
+    return a    // done
+endfunction
+z = f(x)

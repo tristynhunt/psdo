@@ -1,0 +1,7 @@
+x = new Late(1)
+class Late
+    v
+    constructor(v)
+        this.v = v
+    endconstructor
+endclass

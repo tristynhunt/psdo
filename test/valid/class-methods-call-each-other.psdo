@@ -1,0 +1,14 @@
+class Calc
+    base
+    constructor(base)
+        this.base = base
+    endconstructor
+    function twice()
+        return this.addBase(this.base)
+    endfunction
+    function addBase(n)
+        return this.base + n
+    endfunction
+endclass
+c = new Calc(3)
+x = c.twice()

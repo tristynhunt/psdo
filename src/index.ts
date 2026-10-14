@@ -31,8 +31,8 @@ export function diagnose(source: string, inject = ""): Diagnostic[] {
   try {
     found = checkProgram([...PRELUDE_FUNCTIONS, ...parseProgram(tokenise(text))]);
   } catch (e) {
-    if (e instanceof CompileError) return e.diagnostics;
-    throw e;
+    if (!(e instanceof CompileError)) throw e;
+    found = e.diagnostics;
   }
 
   const mapped = found.map((d) =>

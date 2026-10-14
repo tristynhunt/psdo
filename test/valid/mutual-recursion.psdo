@@ -1,0 +1,13 @@
+function isEven(n)
+    if n == 0 then
+        return 1
+    endif
+    return isOdd(n - 1)
+endfunction
+function isOdd(n)
+    if n == 0 then
+        return 0
+    endif
+    return isEven(n - 1)
+endfunction
+x = isEven(10)

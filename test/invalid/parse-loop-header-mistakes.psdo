@@ -1,0 +1,7 @@
+x = 1
+while x < do       // ERROR: Unexpected do
+    x = x + 1
+endwhile
+for i = 1 2 do     // ERROR: Expected "to" or "downto" but found 2
+    y = i
+endfor

@@ -1,0 +1,8 @@
+function setTo(ref v, n)
+    v = n
+    return
+endfunction
+x = 1
+setTo(x, 5)
+a = [1, 2]
+setTo(a[1], 9)

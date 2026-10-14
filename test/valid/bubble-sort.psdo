@@ -1,0 +1,13 @@
+function bubbleSort(A, n)
+  for pass = 0 to n - 2 do
+    for i = 0 to n - 2 - pass do
+      if A[i] > A[i + 1] then
+        swap(A[i], A[i + 1])
+      endif
+    endfor
+  endfor
+  return
+endfunction
+
+data = [5, 3, 4, 1, 2]
+bubbleSort(data, 5)

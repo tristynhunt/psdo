@@ -1,0 +1,27 @@
+function never(a)            // ERROR: Function "never" must return on every path
+    b = a
+endfunction
+function oneBranch(a)        // ERROR: Function "oneBranch" must return on every path
+    if a then
+        return 1
+    endif
+endfunction
+function inWhile(a)          // ERROR: Function "inWhile" must return on every path
+    while a do
+        return 1
+    endwhile
+endfunction
+function inFor(n)            // ERROR: Function "inFor" must return on every path
+    for i = 1 to n do
+        return i
+    endfor
+endfunction
+function nestedElse(a, b)    // ERROR: Function "nestedElse" must return on every path
+    if a then
+        return 1
+    else
+        if b then
+            return 2
+        endif
+    endif
+endfunction

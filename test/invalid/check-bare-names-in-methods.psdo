@@ -1,0 +1,13 @@
+class C
+    count
+    constructor()
+        this.count = 0
+    endconstructor
+    function a()
+        return 1
+    endfunction
+    function b()
+        count = count + 1  // ERROR: "count" is a field, use "this.count"
+        return a()         // ERROR: "a" is a method, call it with "this.a()"
+    endfunction
+endclass

@@ -1,0 +1,9 @@
+function sign(n)
+    if n < 0 then
+        s = -1
+    else
+        s = 1
+    endif
+    return s
+endfunction
+x = sign(5)

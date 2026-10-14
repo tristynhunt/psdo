@@ -1,0 +1,8 @@
+a = [3, 1, 2]
+for i = 0 to 2 do
+    for j = 0 to 1 do
+        if a[j] > a[j + 1] then
+            swap(a[j], a[j + 1])
+        endif
+    endfor
+endfor

@@ -1,0 +1,3 @@
+x =           // ERROR: Unexpected end of line
+y = undefinedVar
+z = alsoUndefined(1)
