@@ -23,12 +23,22 @@ export function run(source: string, inject?: string): Frame[] {
   return interpret(compile(source, inject));
 }
 
-export function diagnose(source: string): Diagnostic[] {
+export function diagnose(source: string, inject = ""): Diagnostic[] {
+  const text = `${inject}\n${source}\n`;
+  const offset = inject.split("\n").length;
+  
+  let found: Diagnostic[];
   try {
-    const program = parseProgram(tokenise(source));
-    return checkProgram([...PRELUDE_FUNCTIONS, ...program]);
+    found = checkProgram([...PRELUDE_FUNCTIONS, ...parseProgram(tokenise(text))]);
   } catch (e) {
     if (e instanceof CompileError) return e.diagnostics;
     throw e;
   }
+
+  const mapped = found.map((d) =>
+    d.line > offset
+    ? { ...d, line: d.line - offset }
+    : { line: 1, message: `In the injected code: ${d.message}` }
+  );
+  return new CompileError(mapped).diagnostics;
 }
