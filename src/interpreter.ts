@@ -1,4 +1,5 @@
-import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location, Target, Params, ClassMap, ObjectValue, Args } from "./types.js";
+import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location, Target, Params, ClassMap, ObjectValue, Args, SessionStats } from "./types.js";
+import { COUNTERS_DEFAULT } from "./types.js";
 import { tokenise } from "./lexer.js";
 import { parseProgram } from "./ast.js";
 import { PRELUDE } from "./prelude.js"
@@ -71,6 +72,8 @@ const forDir: Record<Direction, (n: number) => number> = {
 
 const COMPARISON_OPS = new Set<Binary | Bool | Logic>(["<", ">", "<=", ">=", "==", "!="]);
 
+type Checkpoint = { env: Env; functions: FunctionMap; classes: ClassMap; counters: Counters };
+
 class ReturnSignal {
   constructor(public value: Value | undefined) {}
 }
@@ -139,27 +142,31 @@ function countArrayCells(env: Env): number {
   return total;
 }
 
-class Interpreter {
-  private readonly frames: Frame[] = [];
+export class Interpreter {
+  // == exists for whole session == //
   private readonly functions: FunctionMap = new Map();
   private readonly classes: ClassMap = new Map();
   private readonly structureIds = new WeakMap<Value[], string>;
   private nextStructureId = 0;
+  private scope: Scope = { env: new Map(), refs: new Map(), depth: 0 };
+  private counters: Counters = { ...COUNTERS_DEFAULT };
+  
+  // == one input == //
+  private frames: Frame[] = [];
   private executionCount = 0;
+  
   private line = 1;
 
-  private readonly program: Program;
-
-  constructor(program: Program) {
-    this.program = program;
-
+  constructor() {
     for (const builtin of PRELUDE_FUNCTIONS) this.functions.set(builtin.name, builtin);
+  }
 
-    for (const stmt of program) {
+  define(chunk: Program): void {
+    for (const stmt of chunk) {
       if (stmt.kind === "Class") this.classes.set(stmt.name, stmt);
     }
     
-    for (const stmt of program) {
+    for (const stmt of chunk) {
       if (stmt.kind === "Function") {
         if (PRELUDE_NAMES.has(stmt.name)) {
           throw makeError("reservedName", { name: stmt.name }).withLine(stmt.line);
@@ -169,19 +176,37 @@ class Interpreter {
     }
   }
 
-  run(): Frame[] {
-    const env: Env = new Map();
-    const scope: Scope = { env, refs: new Map(), depth: 0 };
+  exec(chunk: Program): Frame[] {
+    this.frames = [];
+    this.executionCount = 0;
 
-    for (const stmt of this.program) {
+    for (const stmt of chunk) {
       if (stmt.kind === "Function" || stmt.kind === "Class") continue;
-      this.execute(stmt, scope);
+      this.execute(stmt, this.scope);
     }
 
-    const endLine = this.program.at(-1)?.line ?? 1;
-    this.emit(endLine, { kind: 'end' }, scope);
+    const endLine = chunk.at(-1)?.line ?? 1;
+    this.emit(endLine, { kind: 'end' }, this.scope);
 
     return this.frames;
+  }
+
+  restore(point: Checkpoint): void {
+    this.scope.env = point.env;
+    this.functions.clear();
+    this.classes.clear();
+    for (const [name, def] of point.functions) this.functions.set(name, def);
+    for (const [name, def] of point.classes)   this.classes.set(name, def);
+    this.counters = point.counters;
+  }
+
+  checkpoint(): Checkpoint {
+    return {
+      env: structuredClone(this.scope.env),
+      functions: new Map(this.functions),
+      classes: new Map(this.classes),
+      counters: { ...this.counters }
+    };
   }
 
 
@@ -517,12 +542,10 @@ class Interpreter {
   // ====== Helpers ====== //
   
   private makeFrame(line: number, event: FrameEvent, scope: Scope, countersDelta?: Partial<Counters>): Frame {
-    const previous = this.frames.at(-1);
-    const prevCounters = previous?.counters ?? { comparisons: 0, swaps: 0, visits: 0 };
     const counters: Counters = {
-      comparisons: prevCounters.comparisons + (countersDelta?.comparisons ?? 0),
-      swaps:       prevCounters.swaps       + (countersDelta?.swaps       ?? 0),
-      visits:      prevCounters.visits      + (countersDelta?.visits      ?? 0),
+      comparisons: this.counters.comparisons + (countersDelta?.comparisons ?? 0),
+      swaps:       this.counters.swaps       + (countersDelta?.swaps       ?? 0),
+      visits:      this.counters.visits      + (countersDelta?.visits      ?? 0),
     };
     const memory: Memory = {
       stackDepth: scope.depth,
@@ -540,7 +563,9 @@ class Interpreter {
   }
 
   private emit(line: number, event: FrameEvent, scope: Scope, countersDelta?: Partial<Counters>): void {
-    this.frames.push(this.makeFrame(line, event, scope, countersDelta));
+    const frame = this.makeFrame(line, event, scope, countersDelta);
+    this.counters = {...frame.counters};
+    this.frames.push(frame);
   }
 
   private stableIdFor(arr: Value[]): string {
@@ -560,9 +585,29 @@ class Interpreter {
     }
     return structures;
   }
+
+
+  // ====== Accessors ====== //
+
+  variableNames(): string[] {
+    return [...this.scope.env.keys()];
+  }
+
+  variables(): Record<string, Value> {
+    return Object.fromEntries(structuredClone(this.scope.env));
+  }
+
+  stats(): SessionStats {
+    return {
+      ...this.counters,
+      arrayCells: countArrayCells(this.scope.env)
+    };
+  }
 }
 
 
 export function interpret(program: Program): Frame[] {  
-  return new Interpreter(program).run();
+  const interp = new Interpreter();
+  interp.define(program);
+  return interp.exec(program);
 }

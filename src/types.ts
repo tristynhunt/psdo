@@ -115,6 +115,8 @@ export interface Memory {
   // TODO: add graph cells
 }
 
+export type SessionStats = Counters & { arrayCells: number };
+
 export interface Frame {
   line: number;
   event: FrameEvent;
