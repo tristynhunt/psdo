@@ -10,7 +10,7 @@ import { parseProgram } from "./ast.js";
 import { interpret, PRELUDE_FUNCTIONS } from "./interpreter.js";
 import type { Frame, Program } from "./types.js";
 import { checkProgram } from "./checker.js";
-import { CompileError, type Diagnostic } from "./errors.js";
+import { CompileError, RuntimeError, type Diagnostic } from "./errors.js";
 
 const offsetOf = (inject: string) => inject.split("\n").length;
 
@@ -37,8 +37,15 @@ export function compile(source: string, inject = ""): Program {
 
 export function run(source: string, inject = ""): Frame[] {
   const offset = offsetOf(inject);
-  const frames = interpret(compile(source, inject));
-  return frames.map((f) => ({ ...f, line: Math.max(0, f.line - offset) }));
+  try {
+    const frames = interpret(compile(source, inject));
+    return frames.map((f) => ({ ...f, line: Math.max(0, f.line - offset) }));
+  } catch (e) {
+    if (e instanceof RuntimeError && e.line !== undefined) {
+      throw e.withLine(Math.max(0, e.line - offset));
+    }
+    throw e;
+  }
 }
 
 export function diagnose(source: string, inject = ""): Diagnostic[] {

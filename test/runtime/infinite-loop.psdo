@@ -1,0 +1,4 @@
+n = 0
+while 1 == 1 do
+    n = n + 1               // RUNTIME: Execution limit
+endwhile

@@ -1,0 +1,7 @@
+function inner(arr)
+    return arr[10]          // RUNTIME: Index 10 out of bounds
+endfunction
+function outer(arr)
+    return inner(arr)
+endfunction
+x = outer([1, 2, 3])

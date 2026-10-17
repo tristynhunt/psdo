@@ -1,0 +1,2 @@
+n = 3
+x = n[0]                    // RUNTIME: Expected an array but got a number

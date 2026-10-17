@@ -3,6 +3,8 @@ import { tokenise } from "./lexer.js";
 import { parseProgram } from "./ast.js";
 import { PRELUDE } from "./prelude.js"
 import { INSTRUMENTATION } from "./instrumentation.js"
+import { RuntimeError } from "./errors.js";
+import { fail, makeError } from "./messages.js";
 
 const STACK_DEPTH_LIMIT = 128;
 const EXECUTION_LIMIT = 165535;
@@ -79,12 +81,12 @@ function describe(val: Value): string {
 
 function toNum(val: Value): number {
   if (typeof val === "number") return val;
-  throw new Error(`Expected a number but got ${describe(val)}`);
+  fail("expectedNumber", { got: describe(val) });
 }
 
 function toArr(val: Value): Value[] {
   if (Array.isArray(val)) return val;
-  throw new Error(`Expected an array but got ${describe(val)}`);
+  fail("expectedArray", { got: describe(val) });
 }
 
 function isObject(val: Value): val is ObjectValue {
@@ -112,7 +114,7 @@ function readVar(name: string, scope: Scope): Value {
   const ref = scope.refs.get(name);
   if (ref) return ref.get();
   const v = scope.env.get(name);
-  if (v === undefined) throw new Error(`Undefined variable "${name}"`);
+  if (v === undefined) fail("undefinedVariable", { name });
   return v;
 }
 
@@ -121,7 +123,6 @@ function writeVar(name: string, value: Value, scope: Scope) {
   if (ref) ref.set(value);
   else scope.env.set(name, value);
 }
-
 
 function countArrayCells(env: Env): number {
   function count(v: Value): number {
@@ -159,7 +160,7 @@ class Interpreter {
     for (const stmt of program) {
       if (stmt.kind === "Function") {
         if (PRELUDE_NAMES.has(stmt.name)) {
-          throw new Error(`"${stmt.name}" is a reserved built-in and cannot be redefined (line ${stmt.line})`);
+          throw makeError("reservedName", { name: stmt.name }).withLine(stmt.line);
         }
         this.functions.set(stmt.name, stmt);
       }
@@ -208,11 +209,11 @@ class Interpreter {
     return {
       get: () => {
         const v = arr[idx];
-        if (v === undefined) throw new Error(`Index ${idx} out of bounds`);
+        if (v === undefined) fail("indexOutOfBounds", { idx });
         return v;
       },
       set: (v: Value) => {
-        if (!Number.isInteger(idx) || idx < 0) throw new Error(`Index ${idx} out of bounds`)
+        if (!Number.isInteger(idx) || idx < 0) fail("indexOutOfBounds", { idx });
         arr[idx] = v;
       },
       ...(location ? { location } : {})
@@ -225,8 +226,8 @@ class Interpreter {
     let place: Ref;
     if (root.kind === "This") {
       const self = scope.self;
-      if (!self) throw new Error(`"this" can only be used inside a class (line ${this.line})`);
-      place = { get: () => self, set: () => { throw new Error(`Can't assign to "this" (line ${this.line})`); } };
+      if (!self) fail("thisOutsideClass");
+      place = { get: () => self, set: () => fail("cannotAssignThis") };
     } else {
       place = this.variableRef(root.name, scope);
     }
@@ -294,7 +295,7 @@ class Interpreter {
       case "Call": {
         const result = this.callFunction(expr, scope);
         if (result === undefined) {
-          throw new Error(`Function "${rootName(expr.callee)}" does not have a return value (line ${expr.line})`);
+          fail("noReturnValue", { name: rootName(expr.callee) });
         }
         return result;
       }
@@ -363,15 +364,15 @@ class Interpreter {
     }
   }
 
-  private execute(stmt: Stmt, scope: Scope) {
-    if (++this.executionCount >= EXECUTION_LIMIT) {
-      throw new Error(`Execution limit of ${EXECUTION_LIMIT} reached, ensure there are no infinite loops (line ${stmt.line})`);
-    }
-    
+  private execute(stmt: Stmt, scope: Scope) {    
     const outerLine = this.line;
     this.line = stmt.line;
     try {
+      if (++this.executionCount >= EXECUTION_LIMIT) fail("executionLimit", { limit: EXECUTION_LIMIT });
       this.executeStmt(stmt, scope);
+    } catch (e) {
+      if (e instanceof RuntimeError && e.line === undefined) throw e.withLine(stmt.line);
+      throw e;
     } finally {
       this.line = outerLine;
     }
@@ -387,7 +388,7 @@ class Interpreter {
       const param = params[i]!;
       if (param.byRef) {
         const arg = args[i]!;
-        if (arg.kind !== "Path") throw new Error(`Only variables and array elements can be passed by reference (line ${this.line})`);
+        if (arg.kind !== "Path") fail("byRefNeedsVariable");
         const ref = this.resolveTarget(arg.target, scope);
         refs.set(param.name, ref);
         snapshot.push(ref.get());
@@ -406,7 +407,7 @@ class Interpreter {
   private runBody(block: Stmt[], scope: Scope, name: string, enforceRtrn = true): Value | undefined {
     try {
       for (const stmt of block) this.execute(stmt, scope);
-      if (enforceRtrn) throw new Error(`No return statement specified for function "${name}"`);
+      if (enforceRtrn) fail("missingReturn", { name });
       return undefined;
     } catch (error) {
       if (!(error instanceof ReturnSignal)) throw error;
@@ -417,18 +418,16 @@ class Interpreter {
   }
 
   private callFunction(call: Call, scope: Scope): Value | undefined {
-    if (scope.depth >= STACK_DEPTH_LIMIT) {
-      throw new Error(`Stack depth limit of ${STACK_DEPTH_LIMIT} reached, ensure there are no infinite loops (line ${call.line})`);
-    }
+    if (scope.depth >= STACK_DEPTH_LIMIT) fail("stackDepth", { limit: STACK_DEPTH_LIMIT });
     
     const { callee, args, line } = call;
     if (callee.path.length > 0) return this.callMethod(call, scope);
     const name = rootName(callee);
 
     const funct = this.functions.get(name);
-    if (funct === undefined) throw new Error(`Function "${name}" is undefined (line ${line})`);
+    if (funct === undefined) fail("undefinedFunction", { name });
     const params = funct.params;
-    if (params.length !== args.length) throw new Error(`Function ${name} expected ${params.length} but got ${args.length} (line ${line})`);
+    if (params.length !== args.length) fail("wrongArgCount", { kind: "Function", name, expected: params.length, got: args.length });
 
     const { env, refs, snapshot, locations } = this.bindArguments(params, args, scope);
     const funcScope: Scope = { env, refs, depth: scope.depth + 1 };
@@ -448,23 +447,21 @@ class Interpreter {
 
   private fieldRef(parent: Ref, name: string, scope: Scope): Ref {
     const obj = parent.get();
-    if (!isObject(obj)) throw new Error(`Can't read field "${name}" of ${describe(obj)} (line ${this.line})`);
+    if (!isObject(obj)) fail("fieldOfNonObject", { field: name, got: describe(obj) });
 
     const cls = this.classes.get(obj.cls)!;
     const decl = cls.fields.find((f) => f.name === name);
     if (!decl) {
-      if (cls.methods.some((m) => m.fn.name === name)) throw new Error(`"${name}" is a method of ${cls.name}, not a field (line ${this.line})`);
-      throw new Error(`Class ${cls.name} has no field "${name}" (line ${this.line})`);
+      if (cls.methods.some((m) => m.fn.name === name)) fail("fieldIsMethod", { cls: cls.name, name });
+      fail("noSuchField", { cls: cls.name, name });
     }
-    if (decl.access === "private" && scope.self?.cls !== obj.cls) {
-      throw new Error(`Field "${name}" of ${cls.name} is private, declare it as "public ${name}" to use it outside the class (line ${this.line})`);
-    }
+    if (decl.access === "private" && scope.self?.cls !== obj.cls) fail("privateField", { cls: cls.name, name });
 
     const value = obj.fields[name];
     return {
       get: () => {
         const v = obj.fields[name];
-        if (v === undefined) throw new Error(`Field "${name}" has not been assigned (line ${this.line})`);
+        if (v === undefined) fail("unassignedField", { name });
         return v;
       },
       set: (v: Value) => { obj.fields[name] = v; },
@@ -474,16 +471,14 @@ class Interpreter {
 
   private newObject(name: string, args: Args, scope: Scope): ObjectValue {
     const cls = this.classes.get(name);
-    if (!cls) throw new Error(`Class definition for ${name} does not exist (line ${this.line})`);
+    if (!cls) fail("unknownClass", { name });
     if (args.length !== (cls.ctor?.params.length ?? 0)) 
-      throw new Error(`Incorrect number of arguments for ${name} constructor, expected ${cls.ctor?.params.length ?? 0} but got ${args.length} (line ${this.line})`);
+      fail("wrongArgCount", { kind: "Constructor", name, expected: cls.ctor?.params.length ?? 0, got: args.length });
 
     const obj: ObjectValue = { kind: "object", cls: name, fields: {} };
     if (!cls.ctor) return obj;
 
-    if (scope.depth >= STACK_DEPTH_LIMIT) {
-      throw new Error(`Stack depth limit of ${STACK_DEPTH_LIMIT} reached, ensure there are no infinite loops (line ${this.line})`);
-    }
+    if (scope.depth >= STACK_DEPTH_LIMIT) fail("stackDepth", { limit: STACK_DEPTH_LIMIT });
 
     const { env, refs } = this.bindArguments(cls.ctor.params, args, scope); 
     const ctorScope: Scope = { env, refs, depth: scope.depth + 1, self: obj };
@@ -495,24 +490,22 @@ class Interpreter {
   private callMethod(call: Call, scope: Scope): Value | undefined {
     const callee = {...call.callee, path: call.callee.path.slice()};
     const target = callee.path.splice(-1, 1)[0]!;
-    if(target.kind === "Index") throw new Error(`An array index cannot be called as a method (line ${this.line})`);
+    if(target.kind === "Index") fail("notCallable");
     
     const name = target.name;
     const obj = this.resolveTarget(callee, scope).get();
-    if(!isObject(obj)) throw new Error(`Can't call method "${name}" on ${describe(obj)}`);
+    if(!isObject(obj)) fail("methodOnNonObject", { name, got: describe(obj) });
     
     const cls = this.classes.get(obj.cls)!;
     const method = cls.methods.find((m) => m.fn.name === name);
     if (!method) {
-      if (cls.fields.some((f) => f.name === name)) throw new Error(`"${name}" is a field of ${cls.name}, not a method (line ${this.line})`);
-      throw new Error(`Class ${cls.name} has no method "${name}" (line ${this.line})`);
+      if (cls.fields.some((f) => f.name === name)) fail("methodIsField", { cls: cls.name, name });
+      fail("noSuchMethod", { cls: cls.name, name });
     }
-    if (method.access === "private" && scope.self?.cls !== obj.cls) {
-      throw new Error(`Method "${name}" of ${cls.name} is private, declare it as "public function ${name}()" to use it outside the class (line ${this.line})`);
-    }
+    if (method.access === "private" && scope.self?.cls !== obj.cls) fail("privateMethod", { cls: cls.name, name });
 
     const { params, block } = method.fn;
-    if (params.length !== call.args.length) throw new Error(`Function ${name} expected ${params.length} but got ${call.args.length} (line ${this.line})`);
+    if (params.length !== call.args.length) fail("wrongArgCount", { kind: "Method", name, expected: params.length, got: call.args.length });
     const { env, refs } = this.bindArguments(params, call.args, scope);
     const mthdScope: Scope = { env, refs, depth: scope.depth + 1, self: obj };
 

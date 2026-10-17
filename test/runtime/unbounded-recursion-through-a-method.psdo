@@ -1,0 +1,9 @@
+class R
+    constructor()
+    endconstructor
+    function loop()
+        return this.loop()      // RUNTIME: Stack depth limit
+    endfunction
+endclass
+r = new R()
+x = r.loop()

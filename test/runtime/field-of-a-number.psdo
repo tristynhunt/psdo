@@ -1,0 +1,2 @@
+n = 3
+x = n.foo                   // RUNTIME: Can't read field "foo" of a number

@@ -1,0 +1,2 @@
+arr = [1, 2, 3]
+arr[0].foo()                // RUNTIME: Can't call method "foo" on a number

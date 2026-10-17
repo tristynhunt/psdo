@@ -1,0 +1,18 @@
+class Point
+    public x
+    public y
+    private secret
+    constructor(x, y)
+        this.x = x
+        this.y = y
+        this.secret = 7
+    endconstructor
+    public function sum()
+        return this.x + this.y
+    endfunction
+    private function hidden()
+        return this.secret
+    endfunction
+endclass
+p = new Point(1, 2)
+x = p.x()                   // RUNTIME: is a field of Point
