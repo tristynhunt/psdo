@@ -12,33 +12,41 @@ import type { Frame, Program } from "./types.js";
 import { checkProgram } from "./checker.js";
 import { CompileError, type Diagnostic } from "./errors.js";
 
-export function compile(source: string, inject?: string): Program {
-  const program = parseProgram(tokenise(`${inject ?? ""}\n${source}\n`));
-  const problems = checkProgram([...PRELUDE_FUNCTIONS, ...program]);
-  if (problems.length > 0) throw new CompileError(problems);
-  return program;
-}
+const offsetOf = (inject: string) => inject.split("\n").length;
 
-export function run(source: string, inject?: string): Frame[] {
-  return interpret(compile(source, inject));
-}
-
-export function diagnose(source: string, inject = ""): Diagnostic[] {
-  const text = `${inject}\n${source}\n`;
-  const offset = inject.split("\n").length;
-  
-  let found: Diagnostic[];
-  try {
-    found = checkProgram([...PRELUDE_FUNCTIONS, ...parseProgram(tokenise(text))]);
-  } catch (e) {
-    if (!(e instanceof CompileError)) throw e;
-    found = e.diagnostics;
-  }
-
+function toSourceLines(found: Diagnostic[], offset: number): Diagnostic[] {
   const mapped = found.map((d) =>
     d.line > offset
     ? { ...d, line: d.line - offset }
     : { line: 1, message: `In the injected code: ${d.message}` }
   );
   return new CompileError(mapped).diagnostics;
+}
+
+export function compile(source: string, inject = ""): Program {
+  try {
+    const program = parseProgram(tokenise(`${inject}\n${source}\n`));
+    const problems = checkProgram([...PRELUDE_FUNCTIONS, ...program]);
+    if (problems.length > 0) throw new CompileError(problems);
+    return program
+  } catch (e) {
+    if (e instanceof CompileError) throw new CompileError(toSourceLines(e.diagnostics, offsetOf(inject)));
+    throw e;
+  }
+}
+
+export function run(source: string, inject = ""): Frame[] {
+  const offset = offsetOf(inject);
+  const frames = interpret(compile(source, inject));
+  return frames.map((f) => ({ ...f, line: Math.max(0, f.line - offset) }));
+}
+
+export function diagnose(source: string, inject = ""): Diagnostic[] {
+  try {
+    compile(source, inject);
+    return [];
+  } catch (e) {
+    if (e instanceof CompileError) return e.diagnostics;
+    throw e;
+  }
 }

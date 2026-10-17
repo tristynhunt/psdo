@@ -1,6 +1,6 @@
 [
   {
-    "line": 2,
+    "line": 1,
     "event": {
       "kind": "assign",
       "name": "a",
@@ -21,7 +21,7 @@
     }
   },
   {
-    "line": 3,
+    "line": 2,
     "event": {
       "kind": "assign",
       "name": "b",
@@ -43,7 +43,7 @@
     }
   },
   {
-    "line": 4,
+    "line": 3,
     "event": {
       "kind": "assign",
       "name": "c",
@@ -66,7 +66,7 @@
     }
   },
   {
-    "line": 5,
+    "line": 4,
     "event": {
       "kind": "assign",
       "name": "d",
@@ -90,7 +90,7 @@
     }
   },
   {
-    "line": 6,
+    "line": 5,
     "event": {
       "kind": "compare",
       "a": 3,
@@ -123,7 +123,7 @@
     }
   },
   {
-    "line": 6,
+    "line": 5,
     "event": {
       "kind": "branch",
       "taken": true
@@ -146,7 +146,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "assign",
       "name": "c",
@@ -170,7 +170,7 @@
     }
   },
   {
-    "line": 11,
+    "line": 10,
     "event": {
       "kind": "compare",
       "a": 3,
@@ -203,7 +203,7 @@
     }
   },
   {
-    "line": 11,
+    "line": 10,
     "event": {
       "kind": "branch",
       "taken": false
@@ -226,7 +226,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 3,
@@ -259,7 +259,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 5,
@@ -288,7 +288,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "assign",
       "name": "e",
@@ -313,7 +313,7 @@
     }
   },
   {
-    "line": 15,
+    "line": 14,
     "event": {
       "kind": "compare",
       "a": 3,
@@ -347,7 +347,7 @@
     }
   },
   {
-    "line": 15,
+    "line": 14,
     "event": {
       "kind": "compare",
       "a": 5,
@@ -377,7 +377,7 @@
     }
   },
   {
-    "line": 15,
+    "line": 14,
     "event": {
       "kind": "assign",
       "name": "f",
@@ -403,7 +403,7 @@
     }
   },
   {
-    "line": 16,
+    "line": 15,
     "event": {
       "kind": "compare",
       "a": 3,
@@ -438,7 +438,7 @@
     }
   },
   {
-    "line": 16,
+    "line": 15,
     "event": {
       "kind": "compare",
       "a": 3,
@@ -473,7 +473,7 @@
     }
   },
   {
-    "line": 16,
+    "line": 15,
     "event": {
       "kind": "branch",
       "taken": true
@@ -498,7 +498,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "assign",
       "name": "d",
@@ -524,7 +524,7 @@
     }
   },
   {
-    "line": 19,
+    "line": 18,
     "event": {
       "kind": "compare",
       "a": 3,
@@ -555,7 +555,7 @@
     }
   },
   {
-    "line": 19,
+    "line": 18,
     "event": {
       "kind": "branch",
       "taken": true
@@ -580,7 +580,7 @@
     }
   },
   {
-    "line": 20,
+    "line": 19,
     "event": {
       "kind": "compare",
       "a": 5,
@@ -611,7 +611,7 @@
     }
   },
   {
-    "line": 20,
+    "line": 19,
     "event": {
       "kind": "branch",
       "taken": true
@@ -636,7 +636,7 @@
     }
   },
   {
-    "line": 21,
+    "line": 20,
     "event": {
       "kind": "assign",
       "name": "d",
@@ -662,7 +662,7 @@
     }
   },
   {
-    "line": 19,
+    "line": 18,
     "event": {
       "kind": "end"
     },

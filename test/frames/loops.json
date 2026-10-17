@@ -1,6 +1,6 @@
 [
   {
-    "line": 2,
+    "line": 1,
     "event": {
       "kind": "assign",
       "name": "sum",
@@ -21,7 +21,7 @@
     }
   },
   {
-    "line": 4,
+    "line": 3,
     "event": {
       "kind": "assign",
       "name": "sum",
@@ -43,7 +43,7 @@
     }
   },
   {
-    "line": 4,
+    "line": 3,
     "event": {
       "kind": "assign",
       "name": "sum",
@@ -65,7 +65,7 @@
     }
   },
   {
-    "line": 4,
+    "line": 3,
     "event": {
       "kind": "assign",
       "name": "sum",
@@ -87,7 +87,7 @@
     }
   },
   {
-    "line": 4,
+    "line": 3,
     "event": {
       "kind": "assign",
       "name": "sum",
@@ -109,7 +109,7 @@
     }
   },
   {
-    "line": 4,
+    "line": 3,
     "event": {
       "kind": "assign",
       "name": "sum",
@@ -131,7 +131,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "assign",
       "name": "sum",
@@ -153,7 +153,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "assign",
       "name": "sum",
@@ -175,7 +175,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "assign",
       "name": "sum",
@@ -197,7 +197,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "assign",
       "name": "sum",
@@ -219,7 +219,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "assign",
       "name": "sum",
@@ -241,7 +241,7 @@
     }
   },
   {
-    "line": 9,
+    "line": 8,
     "event": {
       "kind": "assign",
       "name": "n",
@@ -263,7 +263,7 @@
     }
   },
   {
-    "line": 10,
+    "line": 9,
     "event": {
       "kind": "assign",
       "name": "count",
@@ -286,7 +286,7 @@
     }
   },
   {
-    "line": 11,
+    "line": 10,
     "event": {
       "kind": "compare",
       "a": 10,
@@ -314,7 +314,7 @@
     }
   },
   {
-    "line": 12,
+    "line": 11,
     "event": {
       "kind": "assign",
       "name": "n",
@@ -337,7 +337,7 @@
     }
   },
   {
-    "line": 13,
+    "line": 12,
     "event": {
       "kind": "assign",
       "name": "count",
@@ -360,7 +360,7 @@
     }
   },
   {
-    "line": 11,
+    "line": 10,
     "event": {
       "kind": "compare",
       "a": 7,
@@ -388,7 +388,7 @@
     }
   },
   {
-    "line": 12,
+    "line": 11,
     "event": {
       "kind": "assign",
       "name": "n",
@@ -411,7 +411,7 @@
     }
   },
   {
-    "line": 13,
+    "line": 12,
     "event": {
       "kind": "assign",
       "name": "count",
@@ -434,7 +434,7 @@
     }
   },
   {
-    "line": 11,
+    "line": 10,
     "event": {
       "kind": "compare",
       "a": 4,
@@ -462,7 +462,7 @@
     }
   },
   {
-    "line": 12,
+    "line": 11,
     "event": {
       "kind": "assign",
       "name": "n",
@@ -485,7 +485,7 @@
     }
   },
   {
-    "line": 13,
+    "line": 12,
     "event": {
       "kind": "assign",
       "name": "count",
@@ -508,7 +508,7 @@
     }
   },
   {
-    "line": 11,
+    "line": 10,
     "event": {
       "kind": "compare",
       "a": 1,
@@ -536,7 +536,7 @@
     }
   },
   {
-    "line": 12,
+    "line": 11,
     "event": {
       "kind": "assign",
       "name": "n",
@@ -559,7 +559,7 @@
     }
   },
   {
-    "line": 13,
+    "line": 12,
     "event": {
       "kind": "assign",
       "name": "count",
@@ -582,7 +582,7 @@
     }
   },
   {
-    "line": 11,
+    "line": 10,
     "event": {
       "kind": "compare",
       "a": -2,
@@ -610,7 +610,7 @@
     }
   },
   {
-    "line": 15,
+    "line": 14,
     "event": {
       "kind": "assign",
       "name": "prod",
@@ -634,7 +634,7 @@
     }
   },
   {
-    "line": 18,
+    "line": 17,
     "event": {
       "kind": "assign",
       "name": "prod",
@@ -660,7 +660,7 @@
     }
   },
   {
-    "line": 18,
+    "line": 17,
     "event": {
       "kind": "assign",
       "name": "prod",
@@ -686,7 +686,7 @@
     }
   },
   {
-    "line": 18,
+    "line": 17,
     "event": {
       "kind": "assign",
       "name": "prod",
@@ -712,7 +712,7 @@
     }
   },
   {
-    "line": 18,
+    "line": 17,
     "event": {
       "kind": "assign",
       "name": "prod",
@@ -738,7 +738,7 @@
     }
   },
   {
-    "line": 18,
+    "line": 17,
     "event": {
       "kind": "assign",
       "name": "prod",
@@ -764,7 +764,7 @@
     }
   },
   {
-    "line": 18,
+    "line": 17,
     "event": {
       "kind": "assign",
       "name": "prod",
@@ -790,7 +790,7 @@
     }
   },
   {
-    "line": 18,
+    "line": 17,
     "event": {
       "kind": "assign",
       "name": "prod",
@@ -816,7 +816,7 @@
     }
   },
   {
-    "line": 18,
+    "line": 17,
     "event": {
       "kind": "assign",
       "name": "prod",
@@ -842,7 +842,7 @@
     }
   },
   {
-    "line": 18,
+    "line": 17,
     "event": {
       "kind": "assign",
       "name": "prod",
@@ -868,7 +868,7 @@
     }
   },
   {
-    "line": 21,
+    "line": 20,
     "event": {
       "kind": "assign",
       "name": "skipped",
@@ -893,7 +893,7 @@
     }
   },
   {
-    "line": 22,
+    "line": 21,
     "event": {
       "kind": "end"
     },

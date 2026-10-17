@@ -422,7 +422,7 @@ class Interpreter {
     }
     
     const { callee, args, line } = call;
-    if (callee.path.length > 0) throw new Error(`Method calls are not supported yet (line ${line})`);
+    if (callee.path.length > 0) return this.callMethod(call, scope);
     const name = rootName(callee);
 
     const funct = this.functions.get(name);
@@ -490,6 +490,33 @@ class Interpreter {
     this.runBody(cls.ctor.block, ctorScope, name, false);
 
     return obj;
+  }
+
+  private callMethod(call: Call, scope: Scope): Value | undefined {
+    const callee = {...call.callee, path: call.callee.path.slice()};
+    const target = callee.path.splice(-1, 1)[0]!;
+    if(target.kind === "Index") throw new Error(`An array index cannot be called as a method (line ${this.line})`);
+    
+    const name = target.name;
+    const obj = this.resolveTarget(callee, scope).get();
+    if(!isObject(obj)) throw new Error(`Can't call method "${name}" on ${describe(obj)}`);
+    
+    const cls = this.classes.get(obj.cls)!;
+    const method = cls.methods.find((m) => m.fn.name === name);
+    if (!method) {
+      if (cls.fields.some((f) => f.name === name)) throw new Error(`"${name}" is a field of ${cls.name}, not a method (line ${this.line})`);
+      throw new Error(`Class ${cls.name} has no method "${name}" (line ${this.line})`);
+    }
+    if (method.access === "private" && scope.self?.cls !== obj.cls) {
+      throw new Error(`Method "${name}" of ${cls.name} is private, declare it as "public function ${name}()" to use it outside the class (line ${this.line})`);
+    }
+
+    const { params, block } = method.fn;
+    if (params.length !== call.args.length) throw new Error(`Function ${name} expected ${params.length} but got ${call.args.length} (line ${this.line})`);
+    const { env, refs } = this.bindArguments(params, call.args, scope);
+    const mthdScope: Scope = { env, refs, depth: scope.depth + 1, self: obj };
+
+    return this.runBody(block, mthdScope, name);
   }
 
   // ====== Helpers ====== //

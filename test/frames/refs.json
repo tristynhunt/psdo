@@ -1,6 +1,6 @@
 [
   {
-    "line": 25,
+    "line": 24,
     "event": {
       "kind": "assign",
       "name": "a",
@@ -40,7 +40,7 @@
     }
   },
   {
-    "line": 26,
+    "line": 25,
     "event": {
       "kind": "assign",
       "name": "count",
@@ -77,7 +77,7 @@
     }
   },
   {
-    "line": 3,
+    "line": 2,
     "event": {
       "kind": "assign",
       "name": "n",
@@ -96,7 +96,7 @@
     }
   },
   {
-    "line": 27,
+    "line": 26,
     "event": {
       "kind": "return",
       "name": "inc",
@@ -115,11 +115,49 @@
     }
   },
   {
-    "line": 3,
+    "line": 2,
     "event": {
       "kind": "assign",
       "name": "n",
       "value": 2
+    },
+    "structures": [],
+    "env": {},
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 7,
+    "event": {
+      "kind": "return",
+      "name": "inc",
+      "value": 0
+    },
+    "structures": [],
+    "env": {},
+    "counters": {
+      "comparisons": 0,
+      "swaps": 0,
+      "visits": 0
+    },
+    "memory": {
+      "stackDepth": 2,
+      "arrayCells": 0
+    }
+  },
+  {
+    "line": 2,
+    "event": {
+      "kind": "assign",
+      "name": "n",
+      "value": 3
     },
     "structures": [],
     "env": {},
@@ -153,45 +191,7 @@
     }
   },
   {
-    "line": 3,
-    "event": {
-      "kind": "assign",
-      "name": "n",
-      "value": 3
-    },
-    "structures": [],
-    "env": {},
-    "counters": {
-      "comparisons": 0,
-      "swaps": 0,
-      "visits": 0
-    },
-    "memory": {
-      "stackDepth": 2,
-      "arrayCells": 0
-    }
-  },
-  {
-    "line": 9,
-    "event": {
-      "kind": "return",
-      "name": "inc",
-      "value": 0
-    },
-    "structures": [],
-    "env": {},
-    "counters": {
-      "comparisons": 0,
-      "swaps": 0,
-      "visits": 0
-    },
-    "memory": {
-      "stackDepth": 2,
-      "arrayCells": 0
-    }
-  },
-  {
-    "line": 28,
+    "line": 27,
     "event": {
       "kind": "return",
       "name": "incTwice",
@@ -210,7 +210,7 @@
     }
   },
   {
-    "line": 3,
+    "line": 2,
     "event": {
       "kind": "assign",
       "name": "n",
@@ -229,7 +229,7 @@
     }
   },
   {
-    "line": 29,
+    "line": 28,
     "event": {
       "kind": "return",
       "name": "inc",
@@ -248,7 +248,7 @@
     }
   },
   {
-    "line": 3,
+    "line": 2,
     "event": {
       "kind": "assign",
       "name": "temp",
@@ -269,7 +269,7 @@
     }
   },
   {
-    "line": 4,
+    "line": 3,
     "event": {
       "kind": "assign",
       "name": "a",
@@ -290,7 +290,7 @@
     }
   },
   {
-    "line": 5,
+    "line": 4,
     "event": {
       "kind": "assign",
       "name": "b",
@@ -311,7 +311,7 @@
     }
   },
   {
-    "line": 30,
+    "line": 29,
     "event": {
       "kind": "return",
       "name": "swap",
@@ -332,7 +332,7 @@
     }
   },
   {
-    "line": 30,
+    "line": 29,
     "event": {
       "kind": "swap",
       "a": 4,
@@ -381,7 +381,7 @@
     }
   },
   {
-    "line": 31,
+    "line": 30,
     "event": {
       "kind": "assign",
       "name": "x",
@@ -419,7 +419,7 @@
     }
   },
   {
-    "line": 32,
+    "line": 31,
     "event": {
       "kind": "assign",
       "name": "y",
@@ -458,7 +458,7 @@
     }
   },
   {
-    "line": 3,
+    "line": 2,
     "event": {
       "kind": "assign",
       "name": "temp",
@@ -479,7 +479,7 @@
     }
   },
   {
-    "line": 4,
+    "line": 3,
     "event": {
       "kind": "assign",
       "name": "a",
@@ -500,7 +500,7 @@
     }
   },
   {
-    "line": 5,
+    "line": 4,
     "event": {
       "kind": "assign",
       "name": "b",
@@ -521,7 +521,7 @@
     }
   },
   {
-    "line": 33,
+    "line": 32,
     "event": {
       "kind": "return",
       "name": "swap",
@@ -542,7 +542,7 @@
     }
   },
   {
-    "line": 33,
+    "line": 32,
     "event": {
       "kind": "swap",
       "a": 1,
@@ -589,7 +589,7 @@
     }
   },
   {
-    "line": 34,
+    "line": 33,
     "event": {
       "kind": "assign",
       "name": "b",
@@ -635,7 +635,7 @@
     }
   },
   {
-    "line": 15,
+    "line": 14,
     "event": {
       "kind": "assign",
       "name": "arr",
@@ -663,7 +663,7 @@
     }
   },
   {
-    "line": 15,
+    "line": 14,
     "event": {
       "kind": "assign",
       "name": "arr",
@@ -691,7 +691,7 @@
     }
   },
   {
-    "line": 15,
+    "line": 14,
     "event": {
       "kind": "assign",
       "name": "arr",
@@ -719,7 +719,7 @@
     }
   },
   {
-    "line": 15,
+    "line": 14,
     "event": {
       "kind": "assign",
       "name": "arr",
@@ -747,7 +747,7 @@
     }
   },
   {
-    "line": 35,
+    "line": 34,
     "event": {
       "kind": "return",
       "name": "fill",
@@ -768,7 +768,7 @@
     }
   },
   {
-    "line": 21,
+    "line": 20,
     "event": {
       "kind": "assign",
       "name": "arr",
@@ -795,7 +795,7 @@
     }
   },
   {
-    "line": 36,
+    "line": 35,
     "event": {
       "kind": "return",
       "name": "setFirst",
@@ -816,7 +816,7 @@
     }
   },
   {
-    "line": 37,
+    "line": 36,
     "event": {
       "kind": "assign",
       "name": "grid",
@@ -906,7 +906,7 @@
     }
   },
   {
-    "line": 3,
+    "line": 2,
     "event": {
       "kind": "assign",
       "name": "temp",
@@ -927,7 +927,7 @@
     }
   },
   {
-    "line": 4,
+    "line": 3,
     "event": {
       "kind": "assign",
       "name": "a",
@@ -948,7 +948,7 @@
     }
   },
   {
-    "line": 5,
+    "line": 4,
     "event": {
       "kind": "assign",
       "name": "b",
@@ -969,7 +969,7 @@
     }
   },
   {
-    "line": 38,
+    "line": 37,
     "event": {
       "kind": "return",
       "name": "swap",
@@ -990,7 +990,7 @@
     }
   },
   {
-    "line": 38,
+    "line": 37,
     "event": {
       "kind": "swap",
       "a": 2,
@@ -1085,7 +1085,7 @@
     }
   },
   {
-    "line": 3,
+    "line": 2,
     "event": {
       "kind": "assign",
       "name": "n",
@@ -1104,7 +1104,7 @@
     }
   },
   {
-    "line": 39,
+    "line": 38,
     "event": {
       "kind": "return",
       "name": "inc",
@@ -1123,7 +1123,7 @@
     }
   },
   {
-    "line": 39,
+    "line": 38,
     "event": {
       "kind": "end"
     },

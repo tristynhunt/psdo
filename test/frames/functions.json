@@ -1,6 +1,6 @@
 [
   {
-    "line": 30,
+    "line": 29,
     "event": {
       "kind": "return",
       "name": "square",
@@ -21,7 +21,7 @@
     }
   },
   {
-    "line": 30,
+    "line": 29,
     "event": {
       "kind": "assign",
       "name": "x",
@@ -42,7 +42,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "compare",
       "a": 5,
@@ -68,7 +68,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "branch",
       "taken": false
@@ -88,7 +88,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "compare",
       "a": 4,
@@ -114,7 +114,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "branch",
       "taken": false
@@ -134,7 +134,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "compare",
       "a": 3,
@@ -160,7 +160,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "branch",
       "taken": false
@@ -180,7 +180,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "compare",
       "a": 2,
@@ -206,7 +206,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "branch",
       "taken": false
@@ -226,7 +226,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "compare",
       "a": 1,
@@ -252,7 +252,7 @@
     }
   },
   {
-    "line": 7,
+    "line": 6,
     "event": {
       "kind": "branch",
       "taken": true
@@ -272,7 +272,7 @@
     }
   },
   {
-    "line": 10,
+    "line": 9,
     "event": {
       "kind": "return",
       "name": "fact",
@@ -293,7 +293,7 @@
     }
   },
   {
-    "line": 10,
+    "line": 9,
     "event": {
       "kind": "return",
       "name": "fact",
@@ -314,7 +314,7 @@
     }
   },
   {
-    "line": 10,
+    "line": 9,
     "event": {
       "kind": "return",
       "name": "fact",
@@ -335,7 +335,7 @@
     }
   },
   {
-    "line": 10,
+    "line": 9,
     "event": {
       "kind": "return",
       "name": "fact",
@@ -356,7 +356,7 @@
     }
   },
   {
-    "line": 31,
+    "line": 30,
     "event": {
       "kind": "return",
       "name": "fact",
@@ -377,7 +377,7 @@
     }
   },
   {
-    "line": 31,
+    "line": 30,
     "event": {
       "kind": "assign",
       "name": "y",
@@ -399,7 +399,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 6,
@@ -425,7 +425,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -445,7 +445,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 5,
@@ -471,7 +471,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -491,7 +491,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 4,
@@ -517,7 +517,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -537,7 +537,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 3,
@@ -563,7 +563,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -583,7 +583,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 2,
@@ -609,7 +609,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -629,7 +629,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 1,
@@ -655,7 +655,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -675,7 +675,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -696,7 +696,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 0,
@@ -722,7 +722,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -742,7 +742,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -763,7 +763,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -784,7 +784,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 1,
@@ -810,7 +810,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -830,7 +830,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -851,7 +851,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -872,7 +872,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 2,
@@ -898,7 +898,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -918,7 +918,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 1,
@@ -944,7 +944,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -964,7 +964,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -985,7 +985,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 0,
@@ -1011,7 +1011,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -1031,7 +1031,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1052,7 +1052,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1073,7 +1073,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1094,7 +1094,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 3,
@@ -1120,7 +1120,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -1140,7 +1140,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 2,
@@ -1166,7 +1166,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -1186,7 +1186,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 1,
@@ -1212,7 +1212,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -1232,7 +1232,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1253,7 +1253,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 0,
@@ -1279,7 +1279,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -1299,7 +1299,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1320,7 +1320,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1341,7 +1341,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 1,
@@ -1367,7 +1367,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -1387,7 +1387,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1408,7 +1408,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1429,7 +1429,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1450,7 +1450,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 4,
@@ -1476,7 +1476,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -1496,7 +1496,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 3,
@@ -1522,7 +1522,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -1542,7 +1542,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 2,
@@ -1568,7 +1568,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -1588,7 +1588,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 1,
@@ -1614,7 +1614,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -1634,7 +1634,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1655,7 +1655,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 0,
@@ -1681,7 +1681,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -1701,7 +1701,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1722,7 +1722,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1743,7 +1743,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 1,
@@ -1769,7 +1769,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -1789,7 +1789,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1810,7 +1810,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1831,7 +1831,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 2,
@@ -1857,7 +1857,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": false
@@ -1877,7 +1877,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 1,
@@ -1903,7 +1903,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -1923,7 +1923,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -1944,7 +1944,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "compare",
       "a": 0,
@@ -1970,7 +1970,7 @@
     }
   },
   {
-    "line": 14,
+    "line": 13,
     "event": {
       "kind": "branch",
       "taken": true
@@ -1990,7 +1990,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -2011,7 +2011,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -2032,7 +2032,7 @@
     }
   },
   {
-    "line": 17,
+    "line": 16,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -2053,7 +2053,7 @@
     }
   },
   {
-    "line": 32,
+    "line": 31,
     "event": {
       "kind": "return",
       "name": "fib",
@@ -2074,7 +2074,7 @@
     }
   },
   {
-    "line": 32,
+    "line": 31,
     "event": {
       "kind": "assign",
       "name": "z",
@@ -2097,7 +2097,7 @@
     }
   },
   {
-    "line": 33,
+    "line": 32,
     "event": {
       "kind": "return",
       "name": "square",
@@ -2118,7 +2118,7 @@
     }
   },
   {
-    "line": 33,
+    "line": 32,
     "event": {
       "kind": "return",
       "name": "square",
@@ -2139,7 +2139,7 @@
     }
   },
   {
-    "line": 22,
+    "line": 21,
     "event": {
       "kind": "assign",
       "name": "count",
@@ -2160,7 +2160,7 @@
     }
   },
   {
-    "line": 33,
+    "line": 32,
     "event": {
       "kind": "return",
       "name": "bump",
@@ -2181,7 +2181,7 @@
     }
   },
   {
-    "line": 33,
+    "line": 32,
     "event": {
       "kind": "assign",
       "name": "w",
@@ -2205,7 +2205,7 @@
     }
   },
   {
-    "line": 34,
+    "line": 33,
     "event": {
       "kind": "return",
       "name": "noop",
@@ -2226,7 +2226,7 @@
     }
   },
   {
-    "line": 35,
+    "line": 34,
     "event": {
       "kind": "assign",
       "name": "count",
@@ -2251,7 +2251,7 @@
     }
   },
   {
-    "line": 22,
+    "line": 21,
     "event": {
       "kind": "assign",
       "name": "count",
@@ -2272,7 +2272,7 @@
     }
   },
   {
-    "line": 36,
+    "line": 35,
     "event": {
       "kind": "return",
       "name": "bump",
@@ -2293,7 +2293,7 @@
     }
   },
   {
-    "line": 36,
+    "line": 35,
     "event": {
       "kind": "assign",
       "name": "after",
@@ -2319,7 +2319,7 @@
     }
   },
   {
-    "line": 36,
+    "line": 35,
     "event": {
       "kind": "end"
     },
