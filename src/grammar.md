@@ -85,8 +85,9 @@ expression 	   := logic
 logic          := comparison (("and" | "or") comparison)?
 comparison 	   := arithmetic (("<" | ">" | "<=" | ">=" | "==" | "!=") arithmatic)?
 arithmetic     := term (("+" | "-") term)*
-term           := factor (("*" | "/") factor)*
+term           := factor (("*" | "/" | "%") factor)*
 factor         := "-" factor | postfix
+power          := postfix ("^" postfix)*
 postfix        := primary | (target call?)
 primary        := NUMBER | arrayLiteral | "(" expression ")" | "new" IDENTIFIER "(" arguments ")"
 arrayLiteral   := "[" (expression ("," expression)*)? "]"

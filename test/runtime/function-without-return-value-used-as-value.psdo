@@ -1,0 +1,4 @@
+function log(n)
+    return
+endfunction
+x = log(1)                  // RUNTIME: does not have a return value

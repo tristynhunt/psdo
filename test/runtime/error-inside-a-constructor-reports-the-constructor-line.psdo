@@ -1,0 +1,8 @@
+class Bag
+    items
+    constructor()
+        this.items = [1, 2]
+        this.items[0 - 1] = 0   // RUNTIME: Index -1 out of bounds
+    endconstructor
+endclass
+b = new Bag()

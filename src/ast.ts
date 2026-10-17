@@ -183,7 +183,20 @@ function parsePostfix(tokens: Token[], pos: number): { node: Expr, nextPos: numb
 }
 
 
-// factor := "-" factor | postfix
+// power := postfix (("*" | "/") postfix)*
+function parsePower(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
+  let { node: left, nextPos } = parsePostfix(tokens, pos);
+  while (tokens[nextPos]?.type === "CARET") {
+    const right = parsePostfix(tokens, nextPos + 1);
+    left = { kind: "Binary", op: "^", left, right: right.node };
+    nextPos = right.nextPos;
+  }
+  
+  return { node: left, nextPos };
+}
+
+
+// factor := "-" factor | power
 // Unary minus recurses into itself (not postfix) so "--x" parses as
 // nested negation rather than being rejected.
 function parseFactor(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
@@ -194,20 +207,21 @@ function parseFactor(tokens: Token[], pos: number): { node: Expr, nextPos: numbe
     return { node: { kind: "Unary", op: "-", operand }, nextPos };
   }
 
-  return parsePostfix(tokens, pos);
+  return parsePower(tokens, pos);
 }
 
 
-// term := factor (("*" | "/") factor)*
+// term := factor (("*" | "/" | "%") factor)*
 // "*" and "/" bind tighter than "+" and "-" simply by being one level deeper in the chain
 function parseTerm(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
   let { node: left, nextPos } = parseFactor(tokens, pos);
-  while (tokens[nextPos]?.type === "STAR" || tokens[nextPos]?.type === "SLASH") {
-    const opToken = tokens[nextPos]!;
-    const op = opToken.type === "STAR" ? "*" : "/";
+  let token = tokens[nextPos]?.type;
+  while (token === "STAR" || token === "SLASH" || token === "PERCENT") {
+    const op = token === "STAR" ? "*" : token === "SLASH" ? "/" : "%";
     const right = parseFactor(tokens, nextPos + 1);
     left = { kind: "Binary", op, left, right: right.node };
     nextPos = right.nextPos;
+    token = tokens[nextPos]?.type;
   }
   
   return { node: left, nextPos };

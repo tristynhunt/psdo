@@ -35,3 +35,18 @@ it("names the actual type in conversion errors", () => {
   expect(() => run("a = [1]\nx = a + 1")).toThrow(/Expected a number but got an array/);
   expect(() => run("x = 3\ny = x[0]")).toThrow(/Expected an array but got a number/);
 });
+
+it("modular division works as expected", () => {
+  const src = "x = 7 % 3\ny = 10/3 % 2";
+  const env = finalEnv(src);
+  expect(env.x).toBe(7 % 3);
+  expect(env.y).toBeCloseTo((10/3) % 2);
+});
+
+it("powers works as expected", () => {
+  const src = "x = 7 ^ 3\ny = -2^4\nz = 1 - 3 * 2^3";
+  const env = finalEnv(src);
+  expect(env.x).toBe(343);
+  expect(env.y).toBe(-16);
+  expect(env.z).toBe(-23);
+});

@@ -52,6 +52,8 @@ const binaryOp: Record<Binary | Bool | Logic, (a: number, b: number) => number> 
   "-":  (a, b) => a - b,
   "*":  (a, b) => a * b,
   "/":  (a, b) => a / b,
+  "%":  (a, b) => a % b,
+  "^":  (a, b) => Math.pow(a, b),
   "<":  (a, b) => a < b ? 1 : 0,
   ">":  (a, b) => a > b ? 1 : 0,
   "<=": (a, b) => a <= b ? 1 : 0,

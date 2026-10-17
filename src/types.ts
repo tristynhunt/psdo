@@ -1,6 +1,6 @@
 // =========== AST Types =========== //
 
-export type Binary = | "+" | "-" | "*" | "/";
+export type Binary = | "+" | "-" | "*" | "/" | "%" | "^";
 export type Bool   = | "<" | ">" | "<=" | ">=" | "==" | "!=";
 export type Logic  = | "and" | "or";
 export type Unary  =   "-";

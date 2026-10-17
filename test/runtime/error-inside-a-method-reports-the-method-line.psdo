@@ -1,0 +1,11 @@
+class Bag
+    items
+    constructor()
+        this.items = [1, 2]
+    endconstructor
+    function third()
+        return this.items[2]    // RUNTIME: Index 2 out of bounds
+    endfunction
+endclass
+b = new Bag()
+x = b.third()

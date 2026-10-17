@@ -1,0 +1,4 @@
+function forever(n)
+    return forever(n + 1)   // RUNTIME: Stack depth limit
+endfunction
+x = forever(0)

@@ -21,9 +21,9 @@ export type TokenType =
   | "IF" | "THEN" | "ELSE" | "END" | "ENDIF"
   | "FOR" | "WHILE" | "DO" | "TO" | "DOWNTO" | "ENDFOR" | "ENDWHILE"
   | "FUNCTION" | "RETURN" | "REF" | "ENDFUNCTION"
-  | "PLUS" | "MINUS" | "STAR" | "SLASH"
+  | "PLUS" | "MINUS" | "STAR" | "SLASH" | "PERCENT"
   | "EQ" | "LT" | "GT" | "LE" | "GE" | "EQEQ" | "NE"
-  | "AND" | "OR"
+  | "AND" | "OR" | "NOT" | "CARET"
   | "LPAREN" | "RPAREN" | "LBRACK" | "RBRACK" | "COMMA" | "DOT"
   | "CONSTRUCTOR" | "CLASS" | "PUBLIC" | "PRIVATE" | "NEW"
   | "ENDCONSTRUCTOR" | "ENDCLASS" | "THIS"
@@ -60,7 +60,7 @@ const KEYWORDS = new Map<string, TokenType>([
   ["while", "WHILE"], ["for", "FOR"], ["do", "DO"], ["to", "TO"], ["downto", "DOWNTO"],
   ["endwhile", "ENDWHILE"], ["endfor", "ENDFOR"], ["endfunction", "ENDFUNCTION"],
   ["function", "FUNCTION"], ["return", "RETURN"], ["ref", "REF"], 
-  ["and", "AND"], ["or", "OR"], ["this", "THIS"],
+  ["and", "AND"], ["or", "OR"], ["this", "THIS"], ["not", "NOT"],
   ["public", "PUBLIC"], ["private", "PRIVATE"], ["new", "NEW"],
   ["class", "CLASS"], ["constructor", "CONSTRUCTOR"],
   ["endclass", "ENDCLASS"], ["endconstructor", "ENDCONSTRUCTOR"]
@@ -95,8 +95,9 @@ function scanComp(source: string, start: number, line: number): { token: Token, 
 }
 
 const SYMBOLS: Record<string, TokenType> = {
- "+": "PLUS", "-": "MINUS","*": "STAR", "/": "SLASH", ",": "COMMA",
- "(": "LPAREN", ")": "RPAREN", "[": "LBRACK", "]": "RBRACK", ".": "DOT"
+ "+": "PLUS", "-": "MINUS","*": "STAR", "/": "SLASH", "%": "PERCENT",
+ "(": "LPAREN", ")": "RPAREN", "[": "LBRACK", "]": "RBRACK",
+ ".": "DOT", ",": "COMMA", "^": "CARET"
 };
 
 /**
@@ -174,7 +175,7 @@ export function tokenise(source: string): Token[] {
       continue;
     }
 
-    if (/[-+*/()\[\],.]/.test(char)) {
+    if (/[-+*/()\[\],.%^]/.test(char)) {
       const type: TokenType = SYMBOLS[char]!;
       tokens.push({ type, value: char, line });
       pos++;

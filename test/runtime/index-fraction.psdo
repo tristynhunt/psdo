@@ -1,0 +1,2 @@
+arr = [1, 2, 3]
+x = arr[1 / 2]              // RUNTIME: Index 0.5 out of bounds
