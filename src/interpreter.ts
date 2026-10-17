@@ -1,4 +1,4 @@
-import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location, Target, Params, ClassMap, ObjectValue } from "./types.js";
+import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location, Target, Params, ClassMap, ObjectValue, Args } from "./types.js";
 import { tokenise } from "./lexer.js";
 import { parseProgram } from "./ast.js";
 import { PRELUDE } from "./prelude.js"
@@ -267,7 +267,7 @@ class Interpreter {
       case "Path":
         return this.resolveTarget(expr.target, scope).get();
       case "New":
-        throw new Error("Classes are not supported yet");
+        return this.newObject(expr.name, expr.args, scope);
       case "Binary": {
         const leftL = this.evaluateLocated(expr.left, scope);
         const left = toNum(leftL.value);
@@ -377,7 +377,7 @@ class Interpreter {
     }
   }
 
-  private bindArguments(params: Params, args: Expr[], scope: Scope) {
+  private bindArguments(params: Params, args: Args, scope: Scope) {
     const env: Env = new Map();
     const refs: RefEnv = new Map();
     const snapshot: Value[] = [];
@@ -403,10 +403,11 @@ class Interpreter {
     return { env, refs, snapshot, locations };
   }
 
-  private runBody(block: Stmt[], scope: Scope, name: string): Value | undefined {
+  private runBody(block: Stmt[], scope: Scope, name: string, enforceRtrn = true): Value | undefined {
     try {
       for (const stmt of block) this.execute(stmt, scope);
-      throw new Error(`No return statement specified for function "${name}"`);
+      if (enforceRtrn) throw new Error(`No return statement specified for function "${name}"`);
+      return undefined;
     } catch (error) {
       if (!(error instanceof ReturnSignal)) throw error;
       const event: FrameEvent = { kind: "return", name, value: structuredClone(error.value ?? 0) };
@@ -452,7 +453,7 @@ class Interpreter {
     const cls = this.classes.get(obj.cls)!;
     const decl = cls.fields.find((f) => f.name === name);
     if (!decl) {
-      if (cls.methods.some((m) => m.fn.name === name)) throw new Error(`"${name}" is a method if ${cls.name}, not a field (line ${this.line})`);
+      if (cls.methods.some((m) => m.fn.name === name)) throw new Error(`"${name}" is a method of ${cls.name}, not a field (line ${this.line})`);
       throw new Error(`Class ${cls.name} has no field "${name}" (line ${this.line})`);
     }
     if (decl.access === "private" && scope.self?.cls !== obj.cls) {
@@ -469,6 +470,26 @@ class Interpreter {
       set: (v: Value) => { obj.fields[name] = v; },
       ...(Array.isArray(value) ? { location: { structureId: this.stableIdFor(value), indices: [] } } : {})
     };
+  }
+
+  private newObject(name: string, args: Args, scope: Scope): ObjectValue {
+    const cls = this.classes.get(name);
+    if (!cls) throw new Error(`Class definition for ${name} does not exist (line ${this.line})`);
+    if (args.length !== (cls.ctor?.params.length ?? 0)) 
+      throw new Error(`Incorrect number of arguments for ${name} constructor, expected ${cls.ctor?.params.length ?? 0} but got ${args.length} (line ${this.line})`);
+
+    const obj: ObjectValue = { kind: "object", cls: name, fields: {} };
+    if (!cls.ctor) return obj;
+
+    if (scope.depth >= STACK_DEPTH_LIMIT) {
+      throw new Error(`Stack depth limit of ${STACK_DEPTH_LIMIT} reached, ensure there are no infinite loops (line ${this.line})`);
+    }
+
+    const { env, refs } = this.bindArguments(cls.ctor.params, args, scope); 
+    const ctorScope: Scope = { env, refs, depth: scope.depth + 1, self: obj };
+    this.runBody(cls.ctor.block, ctorScope, name, false);
+
+    return obj;
   }
 
   // ====== Helpers ====== //

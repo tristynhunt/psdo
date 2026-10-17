@@ -25,7 +25,7 @@ describe("new, constructors, and public fields", () => {
   });
  
   it("lets a class be used before it is defined", () => {
-    const env = final("p = new Point(6, 7)\na = p.x\nb= p.y" + POINT);
+    const env = final("p = new Point(6, 7)\na = p.x\nb= p.y\n" + POINT);
     expect(env.a).toBe(6);
     expect(env.b).toBe(7);
   });
