@@ -1,4 +1,4 @@
-import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location, Target } from "./types.js";
+import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location, Target, Params, ClassMap, ObjectValue } from "./types.js";
 import { tokenise } from "./lexer.js";
 import { parseProgram } from "./ast.js";
 import { PRELUDE } from "./prelude.js"
@@ -71,20 +71,25 @@ class ReturnSignal {
   constructor(public value: Value | undefined) {}
 }
 
+function describe(val: Value): string {
+  if (typeof val === "number") return "a number";
+  if (Array.isArray(val)) return "an array";
+  return `an object (${val.cls})`;
+}
+
 function toNum(val: Value): number {
-  if (typeof val === "number") {
-    return val;
-  }
-  throw new Error("Cannot do arithmetic on a non-number");
+  if (typeof val === "number") return val;
+  throw new Error(`Expected a number but got ${describe(val)}`);
 }
 
 function toArr(val: Value): Value[] {
-  if (Array.isArray(val)) {
-    return val;
-  }
-  throw new Error("Expected array type type");
+  if (Array.isArray(val)) return val;
+  throw new Error(`Expected an array but got ${describe(val)}`);
 }
 
+function isObject(val: Value): val is ObjectValue {
+  return typeof val === "object" && !Array.isArray(val);
+}
 
 interface Located {
   value: Value;
@@ -92,8 +97,15 @@ interface Located {
 }
 
 function rootName(target: Target): string {
-  if (target.root.kind === "This") throw new Error(`"this" is not supported yet...`);
-  return target.root.name;
+  return target.root.kind === "This" ? "this" : target.root.name;
+}
+
+function eventName(target: Target): string {
+  let name = rootName(target);
+  for (const a of target.path) {
+    if (a.kind === "Field") name += `.${a.name}`;
+  }
+  return name;
 }
 
 function readVar(name: string, scope: Scope): Value {
@@ -127,6 +139,7 @@ function countArrayCells(env: Env): number {
 class Interpreter {
   private readonly frames: Frame[] = [];
   private readonly functions: FunctionMap = new Map();
+  private readonly classes: ClassMap = new Map();
   private readonly structureIds = new WeakMap<Value[], string>;
   private nextStructureId = 0;
   private executionCount = 0;
@@ -138,6 +151,10 @@ class Interpreter {
     this.program = program;
 
     for (const builtin of PRELUDE_FUNCTIONS) this.functions.set(builtin.name, builtin);
+
+    for (const stmt of program) {
+      if (stmt.kind === "Class") this.classes.set(stmt.name, stmt);
+    }
     
     for (const stmt of program) {
       if (stmt.kind === "Function") {
@@ -204,15 +221,24 @@ class Interpreter {
 
   private resolveTarget(target: Target, scope: Scope): Ref {
     const { root, path } = target;
-    if (root.kind === "This") throw new Error(`"this" is not supported yet...`);
 
-    let place = this.variableRef(root.name, scope);
+    let place: Ref;
+    if (root.kind === "This") {
+      const self = scope.self;
+      if (!self) throw new Error(`"this" can only be used inside a class (line ${this.line})`);
+      place = { get: () => self, set: () => { throw new Error(`Can't assign to "this" (line ${this.line})`); } };
+    } else {
+      place = this.variableRef(root.name, scope);
+    }
+
     for (const a of path) {
       switch (a.kind) {
         case "Field":
-          throw new Error("Fields are not supported yet...");
+          place = this.fieldRef(place, a.name, scope);
+          break;
         case "Index":
           place = this.elementRef(place, a.index, scope);
+          break;
       }
     }
     return place;
@@ -286,8 +312,7 @@ class Interpreter {
         const place = this.resolveTarget(target, scope);
         place.set(value);
 
-        const name = rootName(target);
-
+        const name = eventName(target);
         const event: FrameEvent = {
           kind: "assign", name, value: structuredClone(value),
           ...(target.path.length > 0 && place.location ? { location: place.location } : {})
@@ -352,6 +377,44 @@ class Interpreter {
     }
   }
 
+  private bindArguments(params: Params, args: Expr[], scope: Scope) {
+    const env: Env = new Map();
+    const refs: RefEnv = new Map();
+    const snapshot: Value[] = [];
+    const locations: (Location | undefined)[] = [];
+
+    for (let i = 0; i < args.length; i++) {
+      const param = params[i]!;
+      if (param.byRef) {
+        const arg = args[i]!;
+        if (arg.kind !== "Path") throw new Error(`Only variables and array elements can be passed by reference (line ${this.line})`);
+        const ref = this.resolveTarget(arg.target, scope);
+        refs.set(param.name, ref);
+        snapshot.push(ref.get());
+        locations.push(ref.location);
+      } else {
+        const located = this.evaluateLocated(args[i]!, scope);
+        env.set(param.name, located.value);
+        snapshot.push(located.value);
+        locations.push(located.location);
+      }
+    }
+
+    return { env, refs, snapshot, locations };
+  }
+
+  private runBody(block: Stmt[], scope: Scope, name: string): Value | undefined {
+    try {
+      for (const stmt of block) this.execute(stmt, scope);
+      throw new Error(`No return statement specified for function "${name}"`);
+    } catch (error) {
+      if (!(error instanceof ReturnSignal)) throw error;
+      const event: FrameEvent = { kind: "return", name, value: structuredClone(error.value ?? 0) };
+      this.emit(this.line, event, scope);
+      return error.value;
+    }
+  }
+
   private callFunction(call: Call, scope: Scope): Value | undefined {
     if (scope.depth >= STACK_DEPTH_LIMIT) {
       throw new Error(`Stack depth limit of ${STACK_DEPTH_LIMIT} reached, ensure there are no infinite loops (line ${call.line})`);
@@ -366,52 +429,47 @@ class Interpreter {
     const params = funct.params;
     if (params.length !== args.length) throw new Error(`Function ${name} expected ${params.length} but got ${args.length} (line ${line})`);
 
-    const funcEnv: Env = new Map();
-    const funcRefs: RefEnv = new Map();
-    const argSnapshot: Value[] = [];
-    const argLocations: (Location | undefined)[] = [];
-
-    for (let i = 0; i < args.length; i++) {
-      const param = params[i]!;
-      if (param.byRef) {
-        const arg = args[i]!;
-        if (arg.kind !== "Path") throw new Error(`Only variables and array elements can be passed by reference (line ${line})`);
-        const ref = this.resolveTarget(arg.target, scope);
-        funcRefs.set(param.name, ref);
-        argSnapshot.push(ref.get());
-        argLocations.push(ref.location);
-      } else {
-        const located = this.evaluateLocated(args[i]!, scope);
-        funcEnv.set(param.name, located.value);
-        argSnapshot.push(located.value);
-        argLocations.push(located.location);
-      }
-    }
-
-    const funcScope: Scope = { env: funcEnv, refs: funcRefs, depth: scope.depth + 1 };
-
-    let returnValue: Value | undefined;
-    try {
-      for (const fStmt of funct.block) {
-        this.execute(fStmt, funcScope);
-      }
-      throw new Error(`No return statement specified for function "${name}"`);
-    } catch (error) {
-      if (!(error instanceof ReturnSignal)) throw error;
-      returnValue = error.value;
-      const event: FrameEvent = { kind: "return", name, value: structuredClone(returnValue ?? 0) };
-      this.emit(line, event, funcScope);
-    }
+    const { env, refs, snapshot, locations } = this.bindArguments(params, args, scope);
+    const funcScope: Scope = { env, refs, depth: scope.depth + 1 };
+    const returnValue = this.runBody(funct.block, funcScope, name);
 
     const instrumentation = INSTRUMENTATION[name];
     if (instrumentation) {
-      const event = instrumentation.event ? applyEventTemplate(instrumentation.event, argSnapshot, argLocations) : undefined;
+      const event = instrumentation.event ? applyEventTemplate(instrumentation.event, snapshot, locations) : undefined;
       if (event) this.emit(line, event, scope, instrumentation.counters);
     }
 
     return returnValue;
   }
 
+
+  // ====== Classes ====== //
+
+  private fieldRef(parent: Ref, name: string, scope: Scope): Ref {
+    const obj = parent.get();
+    if (!isObject(obj)) throw new Error(`Can't read field "${name}" of ${describe(obj)} (line ${this.line})`);
+
+    const cls = this.classes.get(obj.cls)!;
+    const decl = cls.fields.find((f) => f.name === name);
+    if (!decl) {
+      if (cls.methods.some((m) => m.fn.name === name)) throw new Error(`"${name}" is a method if ${cls.name}, not a field (line ${this.line})`);
+      throw new Error(`Class ${cls.name} has no field "${name}" (line ${this.line})`);
+    }
+    if (decl.access === "private" && scope.self?.cls !== obj.cls) {
+      throw new Error(`Field "${name}" of ${cls.name} is private, declare it as "public ${name}" to use it outside the class (line ${this.line})`);
+    }
+
+    const value = obj.fields[name];
+    return {
+      get: () => {
+        const v = obj.fields[name];
+        if (v === undefined) throw new Error(`Field "${name}" has not been assigned (line ${this.line})`);
+        return v;
+      },
+      set: (v: Value) => { obj.fields[name] = v; },
+      ...(Array.isArray(value) ? { location: { structureId: this.stableIdFor(value), indices: [] } } : {})
+    };
+  }
 
   // ====== Helpers ====== //
   

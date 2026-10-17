@@ -30,3 +30,8 @@ it("rejects out-of-bounds reads and negative-index writes", () => {
   expect(() => run("a = [1]\nx = a[3]")).toThrow(/out of bounds/);
   expect(() => run("a = [1]\na[-1] = 5")).toThrow(/out of bounds/);
 });
+
+it("names the actual type in conversion errors", () => {
+  expect(() => run("a = [1]\nx = a + 1")).toThrow(/Expected a number but got an array/);
+  expect(() => run("x = 3\ny = x[0]")).toThrow(/Expected an array but got a number/);
+});

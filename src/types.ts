@@ -90,10 +90,13 @@ export const COUNTERS_DEFAULT: Counters = {
   visits: 0
 } as const;
 
-export type Value = number | Value[];
+export type ObjectValue = { kind: "object"; cls: string; fields: Record<string, Value> };
+
+export type Value = number | Value[] | ObjectValue;
 
 export type Env = Map<string, Value>;
 export type FunctionMap = Map<string, FunctionDef>;
+export type ClassMap = Map<string, ClassDef>;
 
 export type Ref = { get(): Value; set(v: Value): void, location?: Location };
 export type RefEnv = Map<string, Ref>;
@@ -102,6 +105,8 @@ export interface Scope {
   env: Env;
   refs: RefEnv;
   depth: number;
+  // only set when within a class
+  self?: ObjectValue;
 }
 
 export interface Memory {

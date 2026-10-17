@@ -2,7 +2,7 @@ export { tokenise } from "./lexer.js";
 export type { Token, TokenType } from "./lexer.js";
 export { parseProgram } from "./ast.js";
 export { interpret } from "./interpreter.js";
-export type { Program, Stmt, Expr, FunctionDef, Frame, FrameEvent, Value, Env, Scope, Memory, Counters, GraphNode, GraphEdge, Structure, Location } from "./types.js";
+export type { Program, Stmt, Expr, FunctionDef, Frame, FrameEvent, ObjectValue, Value, Env, Scope, Memory, Counters, GraphNode, GraphEdge, Structure, Location } from "./types.js";
 export { COUNTERS_DEFAULT } from './types.js'
 
 import { tokenise } from "./lexer.js";

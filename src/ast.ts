@@ -603,13 +603,14 @@ function parseStatement(tokens: Token[], pos: number): { node: Stmt, nextPos: nu
 }
 
 
-const DEFAULT_ACCESS: Access = "private";
+const DEFAULT_FIELD_ACCESS: Access = "private";
+const DEFAULT_METHOD_ACCESS: Access = "public";
 
-function parseAccess(tokens: Token[], pos: number): { access: Access, nextPos: number } {
+function parseAccess(tokens: Token[], pos: number): { access: Access | undefined, nextPos: number } {
   const type = tokens[pos]?.type;
   if (type === "PUBLIC") return  { access: "public", nextPos: pos + 1 };
   if (type === "PRIVATE") return { access: "private", nextPos: pos + 1 };
-  return { access: DEFAULT_ACCESS, nextPos: pos };
+  return { access: undefined, nextPos: pos };
 }
 
 
@@ -618,7 +619,7 @@ function parseField(tokens: Token[], pos: number): { node: FieldDef, nextPos: nu
   const { access, nextPos: afterAccess } = parseAccess(tokens, pos);
   const nextPos = expect(tokens, afterAccess, "IDENTIFIER");
   const token = tokens[nextPos - 1]!;
-  return { node: { kind: "Field", name: token.value, access, line: token.line }, nextPos };
+  return { node: { kind: "Field", name: token.value, access: access ?? DEFAULT_FIELD_ACCESS, line: token.line }, nextPos };
 }
 
 
@@ -684,7 +685,7 @@ function parseClassDef(tokens: Token[], pos: number): { node: ClassDef, nextPos:
           nextPos = c.nextPos;
         } else if (kind === "FUNCTION") {
           const fn = parseFunctionDef(tokens, afterAccess);
-          methods.push({ kind: "Method", access, fn: fn.node });
+          methods.push({ kind: "Method", access: access ?? DEFAULT_METHOD_ACCESS, fn: fn.node });
           nextPos = fn.nextPos;
         } else if (hasAccess) {
           fail(tokens, start,
