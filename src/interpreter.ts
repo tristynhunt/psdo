@@ -191,6 +191,21 @@ export class Interpreter {
     return this.frames;
   }
 
+  evalTop(expr: Expr): { value: Value | undefined; frames: Frame[] } {
+    this.frames = [];
+    this.executionCount = 0;
+    const scope = this.scope;
+    this.line = 1;
+    try {
+      const value = expr.kind === "Call" ? this.callFunction(expr, scope) : this.evaluate(expr, scope); 
+      this.emit(this.line, { kind: 'end' }, scope);
+      return { value, frames: this.frames };
+    } catch (e) {
+      if (e instanceof RuntimeError && e.line === undefined) throw e.withLine(1);
+      throw e;
+    }
+  }
+
   restore(point: Checkpoint): void {
     this.scope.env = point.env;
     this.functions.clear();

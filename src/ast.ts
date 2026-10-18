@@ -721,6 +721,21 @@ function parseClassDef(tokens: Token[], pos: number): { node: ClassDef, nextPos:
 }
 
 
+export function parseExpressionOnly(tokens: Token[]): Expr {
+  errors = [];
+  openBlocks = [];
+  try {
+    const start = skipNewLines(tokens, 0);
+    const { node, nextPos } = parseExpression(tokens, start);
+    const end = skipNewLines(tokens, nextPos);
+    if (tokens[end] && tokens[end].type !== "EOF") fail(tokens, end, `Unexpected ${found(tokens[end])}.`);
+    return node;
+  } catch (e) {
+    if (e instanceof ParseError) throw new CompileError([{ message: e.message, line: e.line }]);
+    throw e;
+  }
+}
+
 
 
 /**
