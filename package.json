@@ -24,7 +24,7 @@
     "dev": "tsc -p tsconfig.build.json --watch",
     "typecheck": "tsc --noEmit",
 
-    "repl": "npx tsx scripts/repl.mts",
+    "psdo-repl": "npx tsx scripts/repl.mts",
     
     "test": "vitest run",
     "lexer-test": "tsx manual/lexer-test.ts",

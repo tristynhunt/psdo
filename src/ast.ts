@@ -136,7 +136,8 @@ function parseArrayLiteral(tokens: Token[], pos: number): { node: Expr, nextPos:
 }
 
 
-// primary := NUMBER | arrayLiteral | "(" expression ")" | IDENTIFIER ("(" arguments ")")?
+// primary := NUMBER | "true" | "false" | arrayLiteral | 
+//           "(" expression ")" | "new" IDENTIFIER "(" arguments ")"
 // the base case of the expression grammar -- everything that hasn't built out of a 
 // binary/unary operator around another expression
 function parsePrimary(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
@@ -144,6 +145,14 @@ function parsePrimary(tokens: Token[], pos: number): { node: Expr, nextPos: numb
 
   if (token.type === "NUMBER") {
     return { node: { kind: "Number", value: Number(token.value) }, nextPos: pos + 1};
+  }
+
+  if (token.type === "TRUE") {
+    return { node: { kind: "Number", value: 1 }, nextPos: pos + 1 };
+  }
+
+  if (token.type === "FALSE") {
+    return { node: { kind: "Number", value: 0 }, nextPos: pos + 1 };
   }
 
   if (token.type === "LBRACK") {

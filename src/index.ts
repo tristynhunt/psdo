@@ -6,6 +6,8 @@ export type { Program, Stmt, Expr, FunctionDef, Frame, FrameEvent, ObjectValue, 
 export { COUNTERS_DEFAULT } from './types.js';
 export { Session, isComplete, formatValue } from "./session.js";
 export type { Outcome, SessionError } from "./session.js";
+export { CompileError, RuntimeError} from "./errors.js"; 
+export type { Diagnostic } from "./errors.js"; 
 
 import { tokenise } from "./lexer.js";
 import { parseProgram } from "./ast.js";
