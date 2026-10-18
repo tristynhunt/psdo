@@ -1,3 +1,4 @@
+// IGNORE_PRELUDE
 
 // :SWAP
 function swap(ref a, ref b)

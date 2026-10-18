@@ -24,9 +24,10 @@ function toSourceLines(found: Diagnostic[], offset: number): Diagnostic[] {
 }
 
 export function compile(source: string, inject = ""): Program {
+  const isPrelude = /\/\/\s+IGNORE_PRELUDE/.test(source);
   try {
     const program = parseProgram(tokenise(`${inject}\n${source}\n`));
-    const problems = checkProgram([...PRELUDE_FUNCTIONS, ...program]);
+    const problems = checkProgram([...(isPrelude ? [] : PRELUDE_FUNCTIONS), ...program]);
     if (problems.length > 0) throw new CompileError(problems);
     return program
   } catch (e) {
