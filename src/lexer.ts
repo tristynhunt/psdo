@@ -23,7 +23,7 @@ export type TokenType =
   | "FUNCTION" | "RETURN" | "REF" | "ENDFUNCTION"
   | "PLUS" | "MINUS" | "STAR" | "SLASH" | "PERCENT"
   | "EQ" | "LT" | "GT" | "LE" | "GE" | "EQEQ" | "NE"
-  | "AND" | "OR" | "NOT" | "CARET"
+  | "AND" | "OR" | "NOT" | "TRUE" | "FALSE" | "CARET"
   | "LPAREN" | "RPAREN" | "LBRACK" | "RBRACK" | "COMMA" | "DOT"
   | "CONSTRUCTOR" | "CLASS" | "PUBLIC" | "PRIVATE" | "NEW"
   | "ENDCONSTRUCTOR" | "ENDCLASS" | "THIS"
@@ -70,7 +70,8 @@ const KEYWORDS = new Map<string, TokenType>([
   ["and", "AND"], ["or", "OR"], ["this", "THIS"], ["not", "NOT"],
   ["public", "PUBLIC"], ["private", "PRIVATE"], ["new", "NEW"],
   ["class", "CLASS"], ["constructor", "CONSTRUCTOR"],
-  ["endclass", "ENDCLASS"], ["endconstructor", "ENDCONSTRUCTOR"]
+  ["endclass", "ENDCLASS"], ["endconstructor", "ENDCONSTRUCTOR"],
+  ["true", "TRUE"], ["false", "FALSE"]
 ]);
 
 function scanWord(source: string, start: number, line: number): { token: Token, nextPos: number} {

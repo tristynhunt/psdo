@@ -15,7 +15,7 @@
 
 import { CompileError, type Diagnostic } from "./errors.js";
 import type { Token, TokenType } from "./lexer.js";
-import type { Bool, Expr, Target, Stmt, Program, Args, Params, FunctionDef, Param, Logic, Root, Accessor, Call, Access, FieldDef, ClassDef, ConstructorDef, MethodDef, Direction } from "./types.js";
+import type { Bool, Expr, Target, Stmt, Program, Args, Params, FunctionDef, Param, Root, Accessor, Call, Access, FieldDef, ClassDef, ConstructorDef, MethodDef, Direction } from "./types.js";
 
 const found = (t: Token | undefined) => !t || t.type === "EOF" ? "end of input" 
   : t.type === "NEWLINE" ? "end of line" : `${t.value}`;
@@ -266,19 +266,38 @@ function parseComparison(tokens: Token[], pos: number): { node: Expr, nextPos: n
   return { node: left, nextPos };
 }
 
-const LOGIC_OP: Partial<Record<TokenType, Logic>> = {
-  AND: "and", OR: "or"
-};
 
-function parseLogic(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
-  let { node: left, nextPos } = parseComparison(tokens, pos);
+// not := "not" not | comparison
+function parseNot(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
+  if (tokens[pos]?.type === "NOT") {
+    const { node: operand, nextPos} = parseNot(tokens, ++pos);
+    return { node: { kind: "Unary", op: "not", operand }, nextPos };
+  }
+  
+  return parseComparison(tokens, pos);
+}
 
-  const opToken = tokens[nextPos];
-  const op = opToken && LOGIC_OP[opToken.type];
 
-  if (op) {
-    const right = parseComparison(tokens, nextPos + 1);
-    left = { kind: "Binary", op, left, right: right.node };
+// and := not ("and" not)*
+function parseAnd(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
+  let { node: left, nextPos } = parseNot(tokens, pos);
+
+  while (tokens[nextPos]?.type === "AND") {
+    const right = parseNot(tokens, nextPos + 1);
+    left = { kind: "Binary", op: "and", left, right: right.node };
+    nextPos = right.nextPos;
+  }
+
+  return { node: left, nextPos };
+}
+
+// or := and ("or" and)*
+function parseOr(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
+  let { node: left, nextPos } = parseAnd(tokens, pos);
+
+  while (tokens[nextPos]?.type === "OR") {
+    const right = parseAnd(tokens, nextPos + 1);
+    left = { kind: "Binary", op: "or", left, right: right.node };
     nextPos = right.nextPos;
   }
 
@@ -286,12 +305,12 @@ function parseLogic(tokens: Token[], pos: number): { node: Expr, nextPos: number
 }
 
 
-// expression := comparison
+// expression := or
 // the named entry point for the chain above (primary -> postfix -> factor ->
 // term -> comparison). every other parseX function that needs "any expression"
 // calls this instead of parseComparison directly
 function parseExpression(tokens: Token[], pos: number): { node: Expr, nextPos: number } {
-  return parseLogic(tokens, pos);
+  return parseOr(tokens, pos);
 }
 
 

@@ -3,7 +3,7 @@
 export type Binary = | "+" | "-" | "*" | "/" | "%" | "^";
 export type Bool   = | "<" | ">" | "<=" | ">=" | "==" | "!=";
 export type Logic  = | "and" | "or";
-export type Unary  =   "-";
+export type Unary  = "-" | "not";
 export type Direction = | "TO" | "DOWNTO";
 
 export type Args = Expr[];

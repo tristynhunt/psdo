@@ -333,7 +333,11 @@ export class Interpreter {
         }
         return result;
       }
-      case "Unary": return -1 * toNum(this.evaluate(expr.operand, scope));
+      case "Unary": {
+        const v = toNum(this.evaluate(expr.operand, scope));
+        if (expr.op === "-") return -1 * v;
+        return v === 0 ? 1 : 0;
+      }
       case "Call": {
         const result = this.callFunction(expr, scope);
         if (result === undefined) {
