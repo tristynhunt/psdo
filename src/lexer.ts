@@ -50,7 +50,14 @@ function scanNumber(source: string, start: number, line: number): { token: Token
   while (end < source.length && /[0-9]/.test(source[end]!)) {
     end++;
   }
+  if (source[end] === ".") {
+    end++;
+    while (end < source.length && /[0-9]/.test(source[end]!)) {
+      end++;
+    }
+  }
   const text = source.slice(start, end);
+  
   return {token: { type: "NUMBER", value: text, line }, nextPos: end};
 }
 

@@ -16,7 +16,9 @@
     "dist"
   ],
   "scripts": {
-    "prebuild": "npm run clean",
+    "prelude": "tsx scripts/build-prelude.ts",
+    "prebuild": "npm run clean && npm run prelude",
+    "predev": "npm run clean && npm run prelude",
     "build": "tsc -p tsconfig.build.json",
     "clean": "rimraf dist",
     "dev": "tsc -p tsconfig.build.json --watch",
@@ -26,6 +28,7 @@
     "lexer-test": "tsx manual/lexer-test.ts",
     "ast-test": "tsx manual/ast-test.ts",
     "interp-test": "tsx manual/interp-test.ts",
+    "run-test": "tsx manual/run-test.ts",
     "check": "npm run typecheck && npm test"
   },
   "devDependencies": {

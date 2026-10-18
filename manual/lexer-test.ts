@@ -6,7 +6,7 @@ let file = "selectsort.psdo";
 
 if (args[2]) file = args[2];
 
-const data = await readFile(`test/fixtures/${file}`, "utf8");
+const data = await readFile(`test/programs/${file}`, "utf8");
 try {
   const tokens = tokenise(data);
   console.log(tokens);

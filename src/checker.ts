@@ -24,6 +24,11 @@ type Flow = {
   returns: boolean;
 };
 
+export type Known = {
+  defs: (FunctionDef | ClassDef)[];
+  vars: string[];
+};
+
 const newFlow = (names: string[]): Flow => ({ vars: new Set(names), fields: new Set(),returns: false });
 const clone = (f: Flow): Flow => ({ vars: new Set(f.vars), fields: new Set(f.fields), returns: f.returns });
 const intersect = (a: Set<string>, b: Set<string>) => new Set([...a].filter(x => b.has(x)));
@@ -82,8 +87,8 @@ class Checker {
   }
 
   // phase B -- walk every body in order
-  run(program: Program) {
-    const top = newFlow([]);
+  run(program: Program, vars: string[] = []) {
+    const top = newFlow(vars);
     for (const item of program) {
       if (item.kind === "Function") this.checkFunction(item, { kind: "function" });
       else if (item.kind === "Class") this.checkClass(item);
@@ -358,5 +363,20 @@ export function checkProgram(program: Program): Diagnostic[] {
   const checker = new Checker();
   checker.declare(program);
   checker.run(program);
+  return checker.errors.sort((a, b) => a.line - b.line);
+}
+
+export function checkChunk(chunk: Program, known: Known): Diagnostic[] {
+  const checker = new Checker();
+  checker.declare(known.defs);
+  checker.declare(chunk);
+  checker.run(chunk, known.vars);
+  return checker.errors.sort((a, b) => a.line - b.line);
+}
+
+export function checkExpression(expr: Expr, known: Known): Diagnostic[] {
+  const checker = new Checker();
+  checker.declare(known.defs);
+  checker.expr(expr, newFlow(known.vars));
   return checker.errors.sort((a, b) => a.line - b.line);
 }
