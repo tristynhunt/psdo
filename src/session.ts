@@ -17,12 +17,44 @@ export type Outcome =
   | { kind: "value"; value: Value; frames: Frame[] }
   | { kind: "error"; error: SessionError };
 
+const OPENERS = new Set(["IF", "WHILE", "FOR", "FUNCTION", "CLASS", "CONSTRUCTOR"]);
+const CLOSERS = new Set(["ENDIF", "ENDWHILE", "ENDFOR", "ENDFUNCTION", "ENDCLASS", "ENDCONSTRUCTOR"]);
+
 export function isComplete(source: string): boolean {
-  throw new Error();
+  let tokens: Token[];
+  try {
+    tokens = tokenise(source);
+  } catch {
+    return true;
+  }
+
+  let depth = 0;
+  for (const t of tokens) {
+    OPENERS.has(t.type) && depth++;
+    CLOSERS.has(t.type) && depth--;
+  }
+  return depth <= 0;
 }
 
 export function formatValue(value: Value): string {
-  throw new Error();
+  const inside = new Set<object>();
+
+  const show = (v: Value): string => {
+    if (typeof v === "number") return String(Number(v.toPrecision(12)));
+
+    if (inside.has(v)) return "...";
+    inside.add(v);
+    try {
+      if (Array.isArray(v)) return "[" + v.map(e => show(e)).join(", ") + "]";
+
+      const fields = Object.entries(v.fields).map(f => f[0] + ": " + show(f[1]));
+      return `${v.cls} {${fields.length ? ` ${fields.join(", ")} ` : ""}}`;
+    } finally {
+      inside.delete(v);
+    }
+  };
+
+  return show(value);
 }
 
 const isBlank = (tokens: Token[]) => tokens.every(t => t.type === "EOF" || t.type === "NEWLINE");
