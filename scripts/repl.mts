@@ -108,6 +108,7 @@ function command(line: string): boolean {
   return true;
 }
 
+if (process.stdout.isTTY) process.stdout.write("\x1b[2J\x1b[3J\x1b[H");
 if (process.stdin.isTTY) console.log(cyan("psdo") + " REPL. :help for commands, :quit or Ctrl-D to leave.");
 ask();
 
@@ -128,8 +129,12 @@ rl.on("line", (line) => {
 });
 
 rl.on("SIGINT", () => {
-  if (buffer.length > 0) { buffer = []; console.log(dim("\n(input cancelled)")); }
-  else console.log(dim("\n(use :quit or Ctrl-D to leave)"));
+  const somethingTyped = buffer.length > 0 || rl.line.length > 0;
+  const line = rl.line;
+  rl.write(null, { ctrl: true, name: "k" });
+  rl.write(null, { ctrl: true, name: "u" });
+  buffer = [];
+  console.log(dim(somethingTyped ? line + "\n(input cancelled)" : "\n(use :quit or Ctrl-D to leave)"));
   ask();
 });
 
