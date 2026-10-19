@@ -5,6 +5,7 @@ const [inArg = "src/prelude.psdo", outArg = "src/prelude.ts"] = process.argv.sli
 
 // "// :NAME" on its own line starts a new section
 const MARKER = /^\s*\/\/\s*:([A-Za-z_][A-Za-z0-9_]*)\s*$/;
+const COMMENT = /^\s*\/\/.*$/;
 
 const source = readFileSync(resolve(inArg), "utf8").replace(/\r\n/g, "\n");
 
@@ -19,6 +20,7 @@ for (let i = 0; i < lines.length; i++) {
     current = { name: match[1]!, lines: [] };
     sections.push(current);
   } else if (current) {
+    if (COMMENT.test(lines[i]!)) continue;
     current.lines.push(lines[i]!);
   } else if (lines[i]!.trim() !== "") {
     console.warn(`${inArg}:${i + 1}: text before the first marker is ignored`);

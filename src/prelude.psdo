@@ -1,6 +1,8 @@
 // IGNORE_PRELUDE
 
 // :SWAP
+// DESC: Swap the values of two variables, array elements or fields.
+// EXAMPLE: swap(A[i], A[j])
 function swap(ref a, ref b)
   temp = a
   a = b
@@ -9,7 +11,20 @@ function swap(ref a, ref b)
 endfunction
 
 
+// class Math
+//   public PI
+//   public E
+
+//   constructor()
+//     this.PI = 3.1415926535897931159979634685442
+//     this.E =  2.7182818284590452353602874713527
+//   endconstructor
+// endclass
+
+
 // :ABS
+// DESC: Absolute value of x, its distance from zero.
+// EXAMPLE: d = abs(a - b)
 function abs(x)
   if x >= 0 then
     return x
@@ -19,6 +34,8 @@ function abs(x)
 endfunction
 
 // :FLOOR
+// DESC: Round x down to a whole number, so floor(-1.5) is -2.
+// EXAMPLE: half = floor(n / 2)
 function floor(x)
   r = x % 1
   if r < 0 then
@@ -28,11 +45,15 @@ function floor(x)
 endfunction
 
 // :CEIL
+// DESC: Round x up to a whole number, so ceil(-1.5) is -1.
+// EXAMPLE: pages = ceil(items / 10)
 function ceil(x)
   return -floor(-x)
 endfunction
 
 // :GCD
+// DESC: Greatest common divisor of two whole numbers.
+// EXAMPLE: g = gcd(12, 18)
 function gcd(a, b)
   a = abs(a)
   b = abs(b)
@@ -45,6 +66,8 @@ function gcd(a, b)
 endfunction
 
 // :LN
+// DESC: Natural logarithm of x, which must be above 0. This is an approximation.
+// EXAMPLE: y = ln(10)
 function ln(x)
   LN2 = 0.6931471805599453
   k = 0
@@ -73,8 +96,10 @@ function ln(x)
 endfunction
 
 // :SIN
+// DESC: Sine of x, with x in radians. This is an approximation.
+// EXAMPLE: y = sin(3.14159 / 2)
 function sin(x)
-PI = 3.141592653589793
+  PI = 3.141592653589793
   x = x - 2 * PI * floor(x / (2 * PI))
   if x > PI then
     x = x - 2 * PI
@@ -92,12 +117,16 @@ PI = 3.141592653589793
 endfunction
 
 // :COS
+// DESC: Cosine of x, with x in radians. This is an approximation.
+// EXAMPLE: y = cos(0)
 function cos(x)
   PI = 3.141592653589793
   return sin(x + PI / 2)
 endfunction
 
 // :TAN
+// DESC: Tangent of x, with x in radians. This is an approximation.
+// EXAMPLE: y = tan(0.7853981)
 function tan(x)
   return sin(x) / cos(x)
 endfunction

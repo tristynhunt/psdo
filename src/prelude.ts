@@ -79,7 +79,7 @@ endfunction
 
 const SIN = `
 function sin(x)
-PI = 3.141592653589793
+  PI = 3.141592653589793
   x = x - 2 * PI * floor(x / (2 * PI))
   if x > PI then
     x = x - 2 * PI
