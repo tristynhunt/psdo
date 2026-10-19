@@ -1,4 +1,4 @@
-import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location, Target, Params, ClassMap, ObjectValue, Args, SessionStats } from "./types.js";
+import type { Binary, Bool, Counters, Expr, Frame, FrameEvent, Program, Stmt, Structure, Env, FunctionDef, Value, Direction, FunctionMap, Call, Scope, Memory, RefEnv, Ref, Logic, Location, Target, Params, ClassMap, ObjectValue, Args, SessionStats, ClassDef } from "./types.js";
 import { COUNTERS_DEFAULT } from "./types.js";
 import { tokenise } from "./lexer.js";
 import { parseProgram } from "./ast.js";
@@ -10,13 +10,14 @@ import { fail, makeError } from "./messages.js";
 const STACK_DEPTH_LIMIT = 128;
 const EXECUTION_LIMIT = 165535;
 
-function loadPrelude(): FunctionDef[] {
+function loadPrelude(): (FunctionDef | ClassDef)[] {
   const program = parseProgram(tokenise(PRELUDE));
-  return program.filter((stmt): stmt is FunctionDef => stmt.kind === "Function");
+  const defs = program.filter((stmt) => stmt.kind === "Class" || stmt.kind === "Function");
+  return defs;
 }
 
-export const PRELUDE_FUNCTIONS = loadPrelude();
-const PRELUDE_NAMES = new Set(PRELUDE_FUNCTIONS.map(f => f.name));
+export const PRELUDE_DEFS = loadPrelude();
+const PRELUDE_NAMES = new Set(PRELUDE_DEFS.map(stmt => stmt.name));
 
 function applyEventTemplate(template: Record<string, unknown>, argValues: Value[], argLocations: (Location | undefined)[]): FrameEvent {
   const result: Record<string, unknown> = {};
@@ -158,12 +159,20 @@ export class Interpreter {
   private line = 1;
 
   constructor() {
-    for (const builtin of PRELUDE_FUNCTIONS) this.functions.set(builtin.name, builtin);
+    for (const builtin of PRELUDE_DEFS) {
+      if (builtin.kind === "Class") this.classes.set(builtin.name, builtin);
+      if (builtin.kind === "Function") this.functions.set(builtin.name, builtin);
+    }
   }
 
   define(chunk: Program): void {
     for (const stmt of chunk) {
-      if (stmt.kind === "Class") this.classes.set(stmt.name, stmt);
+      if (stmt.kind === "Class") {
+        if (PRELUDE_NAMES.has(stmt.name)) {
+          throw makeError("reservedName", { name: stmt.name }).withLine(stmt.line);
+        }
+        this.classes.set(stmt.name, stmt);
+      }
     }
     
     for (const stmt of chunk) {

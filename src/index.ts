@@ -11,7 +11,7 @@ export type { Diagnostic } from "./errors.js";
 
 import { tokenise } from "./lexer.js";
 import { parseProgram } from "./ast.js";
-import { interpret, PRELUDE_FUNCTIONS } from "./interpreter.js";
+import { interpret, PRELUDE_DEFS } from "./interpreter.js";
 import type { Frame, Program } from "./types.js";
 import { checkProgram } from "./checker.js";
 import { CompileError, RuntimeError, type Diagnostic } from "./errors.js";
@@ -31,7 +31,7 @@ export function compile(source: string, inject = ""): Program {
   const isPrelude = /\/\/\s+IGNORE_PRELUDE/.test(source);
   try {
     const program = parseProgram(tokenise(`${inject}\n${source}\n`));
-    const problems = checkProgram([...(isPrelude ? [] : PRELUDE_FUNCTIONS), ...program]);
+    const problems = checkProgram([...(isPrelude ? [] : PRELUDE_DEFS), ...program]);
     if (problems.length > 0) throw new CompileError(problems);
     return program
   } catch (e) {

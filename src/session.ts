@@ -2,7 +2,7 @@ import { tokenise, type Token, type TokenType } from "./lexer.js";
 import { parseExpressionOnly, parseProgram } from "./ast.js";
 import { checkChunk, checkExpression } from "./checker.js";
 import type { Known } from "./checker.js";
-import { Interpreter, PRELUDE_FUNCTIONS } from "./interpreter.js";
+import { Interpreter, PRELUDE_DEFS } from "./interpreter.js";
 import { CompileError, RuntimeError } from "./errors.js";
 import type { Diagnostic } from "./errors.js";
 import type { RuntimeCode } from "./messages.js";
@@ -67,7 +67,7 @@ export class Session {
   private defs: (FunctionDef | ClassDef)[] = [];
 
   private known(): Known {
-    return { defs: [...PRELUDE_FUNCTIONS, ...this.defs], vars: this.interp.variableNames() };
+    return { defs: [...PRELUDE_DEFS, ...this.defs], vars: this.interp.variableNames() };
   }
 
   feed(source: string): Outcome {
