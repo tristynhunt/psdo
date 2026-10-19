@@ -1,4 +1,4 @@
-export { tokenise } from "./lexer.js";
+export { tokenise, KEYWORDS } from "./lexer.js";
 export type { Token, TokenType } from "./lexer.js";
 export { parseProgram } from "./ast.js";
 export { interpret } from "./interpreter.js";

@@ -62,7 +62,7 @@ function scanNumber(source: string, start: number, line: number): { token: Token
 }
 
 // reserved words -- anything scanned by scanWord() that isn't here is an IDENTIFIER
-const KEYWORDS = new Map<string, TokenType>([
+export const KEYWORDS = new Map<string, TokenType>([
   ["if", "IF"], ["then", "THEN"], ["else", "ELSE"], ["endif", "ENDIF"],
   ["while", "WHILE"], ["for", "FOR"], ["do", "DO"], ["to", "TO"], ["downto", "DOWNTO"],
   ["endwhile", "ENDWHILE"], ["endfor", "ENDFOR"], ["endfunction", "ENDFUNCTION"],
