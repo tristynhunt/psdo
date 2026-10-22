@@ -83,6 +83,12 @@ function ln(x)
 endfunction
 ` as const;
 
+const LOG = `
+function log(x, n)
+  return ln(x) / ln(n)
+endfunction
+` as const;
+
 const SIN = `
 function sin(x)
   PI = 3.141592653589793
@@ -124,6 +130,7 @@ export const PRELUDE = [
   CEIL,
   GCD,
   LN,
+  LOG,
   SIN,
   COS,
   TAN,

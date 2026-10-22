@@ -102,6 +102,13 @@ function ln(x)
   return 2 * total + k * LN2
 endfunction
 
+// :LOG
+// DESC: Logarithm of x with base n, which must be above 0. This is an approximation.
+// EXAMPLE: y = log(16, 2)
+function log(x, n)
+  return ln(x) / ln(n)
+endfunction
+
 // :SIN
 // DESC: Sine of x, with x in radians. This is an approximation.
 // EXAMPLE: y = sin(3.14159 / 2)
