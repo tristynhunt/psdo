@@ -9,6 +9,12 @@ function swap(ref a, ref b)
 endfunction
 ` as const;
 
+const LEN = `
+function len(A)
+  return 0
+endfunction
+` as const;
+
 const ABS = `
 function abs(x)
   if x >= 0 then
@@ -112,6 +118,7 @@ endfunction
 
 export const PRELUDE = [
   SWAP,
+  LEN,
   ABS,
   FLOOR,
   CEIL,

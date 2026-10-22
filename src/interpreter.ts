@@ -99,6 +99,12 @@ function isObject(val: Value): val is ObjectValue {
   return typeof val === "object" && !Array.isArray(val);
 }
 
+// functions where the body is written here in typescript because psdo cant
+// express them, still needs to be declared in prelude.psdo
+const NATIVE: Record<string, (args: Value[]) => Value> = {
+  len: ([a]) => toArr(a!).length,
+};
+
 interface Located {
   value: Value;
   location?: Location;
@@ -485,6 +491,10 @@ export class Interpreter {
     if (params.length !== args.length) fail("wrongArgCount", { kind: "Function", name, expected: params.length, got: args.length });
 
     const { env, refs, snapshot, locations } = this.bindArguments(params, args, scope);
+
+    const native = NATIVE[name];
+    if (native) return native(snapshot);
+
     const funcScope: Scope = { env, refs, depth: scope.depth + 1 };
     const returnValue = this.runBody(funct.block, funcScope, name);
 

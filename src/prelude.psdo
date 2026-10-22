@@ -11,6 +11,13 @@ function swap(ref a, ref b)
 endfunction
 
 
+// :LEN
+// DESC: Number of elements in an array.
+// EXAMPLE: n = len(A)
+function len(A)
+  return 0
+endfunction
+
 // class Math
 //   public PI
 //   public E
