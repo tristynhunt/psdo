@@ -3,7 +3,7 @@ export type { Token, TokenType } from "./lexer.js";
 export { parseProgram } from "./ast.js";
 export { interpret } from "./interpreter.js";
 export type { Program, Stmt, Expr, FunctionDef, Frame, FrameEvent, ObjectValue, Value, Env, Scope, Memory, Counters, GraphNode, GraphEdge, Structure, Location } from "./types.js";
-export { COUNTERS_DEFAULT } from './types.js';
+export { COUNTERS_DEFAULT, MEMORY_DEFAULTS } from './types.js';
 export { Session, isComplete, formatValue } from "./session.js";
 export type { Outcome, SessionError } from "./session.js";
 export { CompileError, RuntimeError} from "./errors.js"; 

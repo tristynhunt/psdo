@@ -115,6 +115,11 @@ export interface Memory {
   // TODO: add graph cells
 }
 
+export const MEMORY_DEFAULTS: Memory = {
+  stackDepth: 0,
+  arrayCells: 0,
+} as const;
+
 export type SessionStats = Counters & { arrayCells: number };
 
 export interface Frame {
