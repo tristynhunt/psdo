@@ -18,7 +18,7 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": ["dist", "src/prelude.psdo"],
   "bin": { "psdo": "./dist/cli.js" },
   "scripts": {
     "prelude": "tsx scripts/build-prelude.ts",
