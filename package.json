@@ -1,14 +1,29 @@
 {
   "name": "@psdo/compiler",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A pseudocode language for teaching algorithms: every run produces a step-by-step trace for visualising comparisons, swaps and state",
-  "keywords": ["pseudocode", "education", "teaching", "algorithms", "interpreter", "visualisation", "repl"],
+  "keywords": [
+    "pseudocode",
+    "education",
+    "teaching",
+    "algorithms",
+    "interpreter",
+    "visualisation",
+    "repl"
+  ],
   "author": "tristynhunt",
   "license": "MIT",
   "homepage": "https://github.com/tristynhunt/psdo#readme",
-  "repository": { "type": "git", "url": "git+https://github.com/tristynhunt/psdo.git" },
-  "bugs": { "url": "https://github.com/tristynhunt/psdo/issues" },
-  "engines": { "node": ">=20" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tristynhunt/psdo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tristynhunt/psdo/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -18,8 +33,13 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist", "src/prelude.psdo"],
-  "bin": { "psdo": "./dist/cli.js" },
+  "files": [
+    "dist",
+    "src/prelude.psdo"
+  ],
+  "bin": {
+    "psdo": "./dist/cli.js"
+  },
   "scripts": {
     "prelude": "tsx scripts/build-prelude.ts",
     "prebuild": "npm run clean && npm run prelude",
