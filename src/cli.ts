@@ -1,6 +1,9 @@
+#!/usr/bin/env node
 import * as readline from "node:readline";
-import { formatValue, isComplete, Session, type Outcome } from "../src/session.js";
-import type { Frame, SessionStats } from "../src/types.js";
+import { formatValue, isComplete, Session, type Outcome } from "./session.js";
+import type { Frame, SessionStats } from "./types.js";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 const PRIMARY = ">>> ";
 const CONTINUE = "... ";
@@ -15,12 +18,14 @@ const HELP = [
   "Type psdo code. A block (if, while, for, function, class) keeps asking for lines until it is closed.",
   "Type an expression to see its value:  1 + 2,  double(4),  new Counter(0, 1)",
   "",
-  "  :vars    show the variables",
-  "  :stats   comparisons, swaps, visits and array cells so far",
-  "  :trace   switch the frame trace on or off (what psdo-viz would be given)",
-  "  :reset   forget everything",
-  "  :help    this text",
-  "  :quit    leave (Ctrl-D works too)",
+  "  :load <file>  run a .psdo file and keep its variables, functions and classes (:l)",
+  "  :reload       forget everything, then load the last file again (:rl)",
+  "  :vars         show the variables",
+  "  :stats        comparisons, swaps, visits and array cells so far",
+  "  :trace        switch the frame trace on or off (what psdo-viz would be given)",
+  "  :reset        forget everything",
+  "  :help         this text",
+  "  :quit         leave (Ctrl-D works too)",
 ];
 
 const STATS: Record<keyof SessionStats, string> = {
@@ -68,6 +73,7 @@ function render(outcome: Outcome, lines: number, trace: boolean): string[] {
 
 const session = new Session();
 let trace = false;
+let lastLoaded: string | undefined;
 let buffer: string[] = [];
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout, prompt: PRIMARY });
@@ -79,8 +85,27 @@ const ask = () => {
   }
 };
 
+function loadFile(path: string, reload: boolean): void {
+  let code: string;
+  try {
+    code = readFileSync(resolve(path), "utf8").replace(/\r\n/g, "\n");
+  } catch {
+    console.log(red(`error loading file: ${path}`));
+    return;
+  }
+
+  if (reload) session.reset();
+
+  const outcome = session.feed(code);
+  for (const l of render(outcome, code.split("\n").length, trace)) console.log(l);
+  if (outcome.kind !== "error") {
+    lastLoaded = path;
+    console.log(`successfully loaded: ${path}`);
+  }
+}
+
 function command(line: string): boolean {
-  const [name] = line.trim().split(/\s+/);
+  const [name, ...args] = line.trim().split(/\s+/);
   switch (name) {
     case ":h":
     case ":help": HELP.forEach((l) => console.log(l)); break;
@@ -89,6 +114,24 @@ function command(line: string): boolean {
       const vars = Object.entries(session.variables());
       if (vars.length === 0) console.log(dim("(no variables)"));
       for (const [k, v] of vars) console.log(`${k} = ${formatValue(v)}`);
+      break;
+    }
+    case ":l":
+    case ":load": {
+      if (args.length != 1) {
+        console.log(red(`load command expected 1 path but got ${args.length}`));
+        break;
+      }
+      loadFile(args[0]!, false);
+      break;
+    }
+    case ":rl":
+    case ":reload": {
+      if (!lastLoaded) {
+        console.log(red("no file loaded yet, use :load <path>"));
+        break;
+      }
+      loadFile(lastLoaded, true);
       break;
     }
     case ":s":

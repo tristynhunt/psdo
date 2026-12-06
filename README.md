@@ -1,37 +1,58 @@
-# psdo-compiler
+# psdo
 
-A lexer, parser, checker and tree-walking interpreter for **psdo**, a small pseudocode-style language for writing and stepping through classic algorithms.
+**psdo** is a small pseudocode language for teaching and learning algorithms. Programs look like the pseudocode in a textbook or lecture slide, but they actually run:
 
-Where this differs from a typical interpreter is that running a program doesn't return a single result. It returns an ordered list of **`Frame`s** with one snapshot per meaningful step of execution (assignments, comparisons, branches taken, swaps, function returns). Each frame has the full variable state, the running counters and the arrays in scope, so the program can be reconstructed at any point in time. That trace is what drives the step-by-step visualisations in `psdo-viz`.
+```psdo
+function bubbleSort(A)
+  for pass = 0 to len(A) - 2 do
+    for i = 0 to len(A) - 2 - pass do
+      if A[i] > A[i + 1] then
+        swap(A[i], A[i + 1])
+      endif
+    endfor
+  endfor
+  return
+endfunction
 
-The language itself (syntax, semantics, every error message, what isn't supported) is documented in [`docs/grammar.md`](docs/grammar.md). This README covers the package itself, how to use it, its API, and how to work on it.
-
-## Using it in the workspace
-
-This package is an npm workspace. Another workspace package depends on it by listing it as a plain dependency, as [`tools/psdo-vscode`](../../tools/psdo-vscode) does:
-
-```json
-{ "dependencies": { "psdo-compiler": "*" } }
+data = [5, 3, 8, 1]
+bubbleSort(data)        // data => [1, 3, 5, 8]
 ```
 
-`npm install` in the root `src/` folder symlinks it in, so no publishing or linking is needed while everything lives in the same repo.
+Running a program doesn't return a single result. It returns a trace: an ordered list of **frames**, one per meaningful step (assignments, comparisons, branches taken, swaps, returns). Each frame records every variable, every array and running counters of comparisons and swaps. Learners can step forwards and backwards through an algorithm and see *why* it works, not only what it outputs. That trace is what drives the visualisations in [psdo-viz](https://github.com/tristynhunt/psdo-viz).
 
-Consumers import from `dist/` (`main` and `types` point there), so **rebuild after changing the compiler**, or keep `npm run dev` running in watch mode.
+The language is kept deliberately small (numbers, arrays, functions, simple classes), and its error messages are written for beginners. Teachers can rely on the same code behaving the same way every time.
 
-These commands run from the root `src/` folder:
+This package contains the lexer, parser, checker and interpreter, a terminal REPL, and a TypeScript API for building tools such as editors, visualisers and autograders on top of it.
 
-| Command                | What it does                                                                                  |
-| ---------------------- | --------------------------------------------------------------------------------------------- |
-| `npm run psdo-build`   | builds `psdo-compiler`, then `psdo-viz` (which depends on the compiler's `dist/`)            |
-| `npm run psdo-install` | installs the VS Code extension (runs `install-ext` in `tools/psdo-vscode`)                    |
-| `npm run psdo-repl`    | starts the terminal REPL, see [The REPL](#the-repl)                                           |
+## Try it
+
+You need [Node.js](https://nodejs.org) 20 or newer.
+
+```sh
+npx @psdo/compiler      # start the REPL without installing anything
+npm install -g psdo && psdo   # or install the `psdo` command
+```
+
+Inside the REPL, type code directly, or load a file with `:load sort.psdo`. See [The REPL](#the-repl).
+
+## Learn the language
+
+- [`docs/grammar.md`](docs/grammar.md): the full language reference. It covers syntax, semantics, every error message, the built-in functions, and what isn't supported.
+
+## Use it from code
+
+```sh
+npm install @psdo/compiler
+```
+
+The rest of this README covers the API, for people building tools on psdo.
 
 ## Quick start
 
 `run()` chains the whole pipeline and returns the frames:
 
 ```ts
-import { run } from "psdo-compiler";
+import { run } from "@psdo/compiler";
 
 const frames = run(`
   function increment(ref x)
@@ -49,7 +70,7 @@ console.log(frames.at(-1)?.env); // { n: 6 }
 To check source without running it (this is what the VS Code extension's diagnostics do), use `diagnose()`:
 
 ```ts
-import { diagnose } from "psdo-compiler";
+import { diagnose } from "@psdo/compiler";
 
 diagnose("y = nope");
 // [{ message: 'Variable "nope" is not assigned before this point', line: 1 }]
@@ -58,7 +79,7 @@ diagnose("y = nope");
 To run and handle both kinds of failure:
 
 ```ts
-import { run, CompileError, RuntimeError } from "psdo-compiler";
+import { run, CompileError, RuntimeError } from "@psdo/compiler";
 
 try {
   const frames = run(source);
@@ -77,7 +98,7 @@ try {
 ## The REPL
 
 ```
-npm run psdo-repl      # from the root src/ folder or this package
+npx psdo      # or `psdo` if installed globally, or `npm run psdo-repl` in this repo
 ```
 
 ```
@@ -105,23 +126,25 @@ error: Unexpected end of input.
 - An input that fails changes nothing: variables, functions and counters are exactly as they were before it.
 - **Ctrl+C** drops the input you were typing, including a half-finished block. The typed text stays on screen but is not carried into the next input. **Ctrl+D** or `:quit` leaves.
 
-| Command  | What it does                                                                |
-| -------- | --------------------------------------------------------------------------- |
-| `:vars`  | shows the current variables                                                 |
-| `:stats` | comparisons, swaps, visits and array cells so far                           |
-| `:trace` | switches the frame trace on or off (prints each frame's event after a run)  |
-| `:reset` | forgets everything                                                          |
-| `:help`  | lists the commands                                                          |
-| `:quit`  | leaves                                                                      |
+| Command          | What it does                                                                 |
+| ---------------- | ---------------------------------------------------------------------------- |
+| `:load <file>`   | runs a `.psdo` file and keeps its variables, functions and classes (`:l`)    |
+| `:reload`        | forgets everything, then loads the last file again (`:rl`)                   |
+| `:vars`          | shows the current variables                                                  |
+| `:stats`         | comparisons, swaps, visits and array cells so far                            |
+| `:trace`         | switches the frame trace on or off (prints each frame's event after a run)   |
+| `:reset`         | forgets everything                                                           |
+| `:help`          | lists the commands                                                           |
+| `:quit`          | leaves                                                                       |
 
-The REPL script (`scripts/repl.mts`) only reads lines and prints results. All the behaviour lives in `Session` (see [Session](#session-the-repl-engine)), so a web page could drive the same thing with a text box.
+The REPL (`src/cli.ts`) only reads lines and prints results. All the behaviour lives in `Session` (see [Session](#session-the-repl-engine)), so a web page could drive the same thing with a text box.
 
 ## The pipeline
 
 `run()` is shorthand for stages that are each exported on their own, so a caller can stop after any of them:
 
 ```ts
-import { tokenise, parseProgram, interpret } from "psdo-compiler";
+import { tokenise, parseProgram, interpret } from "psdo";
 
 const tokens  = tokenise(sourceText);   // string  -> Token[]
 const program = parseProgram(tokens);   // Token[] -> Program (an AST)
@@ -238,7 +261,7 @@ Full details and a worked trace are in [`docs/grammar.md`, section 15](docs/gram
 `Session` keeps variables, functions, classes and counters between inputs. It does no input or output itself.
 
 ```ts
-import { Session, formatValue } from "psdo-compiler";
+import { Session, formatValue } from "psdo";
 
 const session = new Session();
 session.feed("x = 5");    // { kind: "ok", frames }
@@ -263,7 +286,7 @@ The rules that differ from running a whole file are in [`docs/grammar.md`, secti
 
 ## The prelude and instrumentation
 
-Built-in functions (`swap`, `abs`, `floor`, `ceil`, `gcd`, `ln`, `sin`, `cos`, `tan`) are ordinary psdo code, not special cases in the interpreter.
+Built-in functions (`swap`, `len`, `abs`, `floor`, `ceil`, `gcd`, `ln`, `log`, `sin`, `cos`, `tan`) are declared in psdo, not hard-coded into the interpreter. Most are also written in psdo. A few, such as `len`, can't be expressed in the language, so they have a psdo stub whose body is replaced by TypeScript in the `NATIVE` table in `src/interpreter.ts`.
 
 - They are written in [`src/prelude.psdo`](src/prelude.psdo) with one section per function, each starting with a `// :NAME` marker.
 - `npm run prelude` turns that file into `src/prelude.ts` (**generated, don't edit it**). It runs automatically before `build` and `dev`.
@@ -272,12 +295,13 @@ Built-in functions (`swap`, `abs`, `floor`, `ceil`, `gcd`, `ln`, `sin`, `cos`, `
 - Because the functions are real psdo, **their statements appear in the trace** with the prelude's own line numbers rather than the user's.
 
 To add a built-in: add a `// :NAME` section to `prelude.psdo`, rebuild, and document it in [`docs/grammar.md`, section 12](docs/grammar.md#12-built-in-functions-the-prelude).
+If the function can't be written in psdo, still add its `// :NAME` section with a stub body, then add the real implementation to `NATIVE` in `src/interpreter.ts`. Native functions produce no frames of their own.
 
 To make a built-in emit a trace event or bump a counter, add an entry to `INSTRUMENTATION` in [`src/instrumentation.ts`](src/instrumentation.ts). Only `swap` has one as of now -- it adds 1 to `swaps` and emits a `swap` event with the two arguments and their array locations (`$arg0`, `$argLoc0`, ...).
 
 ## Development
 
-All scripts run from this package's folder (or with `-w packages/psdo-compiler` from the root).
+All scripts run from the repo root. Requires Node.js 20+ so run `npm install` first.
 
 | Script                 | What it does                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------------ |
@@ -288,7 +312,7 @@ All scripts run from this package's folder (or with `-w packages/psdo-compiler` 
 | `npm run typecheck`    | `tsc --noEmit`                                                                       |
 | `npm test`             | `vitest run`                                                                         |
 | `npm run check`        | typecheck, then tests: run this before committing                                    |
-| `npm run repl`         | the terminal REPL                                                                    |
+| `npm run psdo-repl`    | the terminal REPL, run from source with `tsx`                                        |
 | `npm run lexer-test`, `ast-test`, `interp-test`, `run-test` | hand-run scripts in `manual/` that print what one stage produces, for debugging by eye |
 
 The automated tests are in `test/` (vitest). The `manual/` scripts are not part of `npm test` -- check the top of each for the arguments it takes.
@@ -296,17 +320,16 @@ The automated tests are in `test/` (vitest). The `manual/` scripts are not part 
 ## Project layout
 
 ```
-packages/psdo-compiler/
+psdo/
 ├── package.json
+├── LICENSE
 ├── README.md
 ├── tsconfig.json
 ├── tsconfig.build.json
 ├── docs/
-│   ├── outline.md             the language wiki/lesson outline
 │   └── grammar.md             the language reference
 ├── scripts/
-│   ├── build-prelude.ts       prelude.psdo -> src/prelude.ts
-│   └── repl.mts               the terminal REPL
+│   └── build-prelude.ts       prelude.psdo -> src/prelude.ts
 ├── src/
 │   ├── index.ts               public entry point: compile / run / diagnose, re-exports
 │   ├── lexer.ts               source text -> tokens
@@ -314,6 +337,7 @@ packages/psdo-compiler/
 │   ├── checker.ts             compile-time checks: names, calls, class rules
 │   ├── interpreter.ts         tree-walking interpreter that produces the frames
 │   ├── session.ts             Session, isComplete, formatValue (the REPL engine)
+│   ├── cli.ts                 the terminal REPL (the `psdo` command)
 │   │
 │   ├── errors.ts              CompileError, RuntimeError, Diagnostic
 │   ├── messages.ts            runtime error codes and messages
@@ -333,3 +357,11 @@ packages/psdo-compiler/
 - Runtime errors discard the frames collected so far, so a visualiser can't show the steps leading up to the failing one.
 - Frames from inside a prelude function carry the prelude's line numbers, not lines of the user's program.
 - `visit` events and the `visits` counter exist in the types but are never produced, and only arrays (not graphs) appear in `structures`.
+
+## Contributing
+
+Issues and pull requests are welcome, especially from people using psdo to teach. If something confused a student then that counts as a bug report. Please run `npm run check` before opening a pull request. When you change language behaviour please update `docs/grammar.md` and add a fixture under `test/valid`, `test/invalid` or `test/runtime`.
+
+## Licence
+
+[MIT](LICENSE)

@@ -703,7 +703,7 @@ endfor
 
 ### Loop limits
 
-A program may execute at most 165,535 statements in one run (one input in the REPL). A runaway loop stops with `Execution limit of 165535 reached, ensure there are no infinite loops` instead of freezing the page. There is one exception, see [section 18](#18-quirks-limits-and-what-is-not-supported), a loop with a completely empty body is not counted.
+A program may execute at most 165,535 statements in one run (one input in the REPL). A runaway loop stops with `Execution limit of 165535 reached, ensure there are no infinite loops` instead of freezing the page.
 
 ---
 
@@ -1041,16 +1041,18 @@ The built-in functions are ordinary psdo functions written in `prelude.psdo` (co
 | Function          | Returns                                              | Example (result)                      |
 | ----------------- | ---------------------------------------------------- | ------------------------------------- |
 | `swap(ref a, ref b)` | nothing -- exchanges two places                   | `swap(A[i], A[j])`                    |
+| `len(A)`          | the number of elements in array `A`                  | `len([4, 7, 1])` -> `3`                |
 | `abs(x)`          | the absolute value                                   | `abs(-2.5)` -> `2.5`                   |
 | `floor(x)`        | the largest whole number not above `x`               | `floor(2.7)` -> `2`, `floor(-2.5)` -> `-3` |
 | `ceil(x)`         | the smallest whole number not below `x`              | `ceil(2.1)` -> `3`, `ceil(-2.1)` -> `-2` |
 | `gcd(a, b)`       | the greatest common divisor (Euclid's algorithm)     | `gcd(12, 18)` -> `6`                   |
 | `ln(x)`           | the natural logarithm of `x`                         | `ln(1)` -> `0`                         |
+| `log(x, n)`       | the logarithm of `x` in base `n`                     | `log(8, 2)` -> `3`                     |
 | `sin(x)`          | sine, `x` in radians                                 | `sin(0)` -> `0`                        |
 | `cos(x)`          | cosine, `x` in radians                               | `cos(0)` -> `1`                        |
 | `tan(x)`          | tangent, `x` in radians                              | `tan(0)` -> `0`                        |
 
-All arguments must be numbers, giving an array is `Expected a number but got an array`, and the wrong number of arguments is a compile error.
+All arguments must be numbers, except `len`, which needs an array. Giving an array where a number is expected is `Expected a number but got an array`, giving `len` a number is `Expected an array but got a number`, and the wrong number of arguments is a compile error.
 
 ### `swap`
 
@@ -1066,6 +1068,20 @@ swap(x, y)                     // x => 20, y => 10
 
 `swap` is also **instrumented**, after it runs, the trace gets a `swap` event and the `swaps` counter goes up by one (see [section 15](#15-the-execution-trace-frames)). A hand-written swap function does not get that. `swap` is currently the only instrumented function and the table that does this is in `instrumentation.ts`.
 
+### `len`
+
+`len(A)` is the number of elements in `A`, so loops no longer need the size passed in:
+
+```psdo
+A = [5, 3, 8]
+n = len(A)                     // => 3
+len([])                        // => 0
+len([[1, 2], [3]])             // => 2    only the outer array is counted
+A[len(A)] = 9                  // appends: A => [5, 3, 8, 9]
+```
+
+`len` is built into the interpreter rather than written in psdo, so it adds **no frames** to the trace and changes no counters.
+
 ### Maths functions
 
 ```psdo
@@ -1077,19 +1093,21 @@ e = gcd(-12, 18)               // => 6    signs are ignored
 f = floor(-0.5)                // => -1
 g = ln(1)                      // => 0
 h = sin(0)                     // => 0
+i = log(8, 2)                  // => 3
 ```
 
 Things to know:
 
-- **They are approximations.** `ln`, `sin`, `cos` and `tan` are computed with series expansions written in psdo, so results agree with a maths library to roughly 15 digits but are not bit-for-bit identical. `cos(0)` is `1.0000000000000002` and `sin(3.141592653589793)` is about `2.5e-16`, not `0`. Never test these with `==` on math preludes, use a tolerance instead: `abs(sin(x)) < 0.000001`.
+- **They are approximations.** `ln`, `sin`, `cos` and `tan` are computed with series expansions written in psdo, so results agree with a maths library to roughly 15 digits but are not bit-for-bit identical. `cos(0)` is `1.0000000000000002` and `sin(3.141592653589793)` is about `2.5e-16`, not `0`. Never compare their results with `==` and use a tolerance instead: `abs(sin(x)) < 0.000001`.
 - **`ln(x)` needs `x > 0`.** For `0` or a negative number it never finishes and stops at the execution limit.
 - **`tan` does not raise an error** near π/2 and just returns a very large number.
 - `floor` and `ceil` use `%`, so they work for any finite number. `gcd` is meant for whole numbers.
 - **Every prelude call appears in the trace**, because the functions are real psdo code, a call adds the frames of every statement the function runs. So `swap` is a handful, `gcd` adds a few per loop pass, and `sin`, `cos`, `tan` and `ln` (which loop to build up a series) add dozens to hundreds. Frames produced inside a prelude function carry the prelude's own line numbers, not your program's. Tools that draw the trace usually ignore them.
+- **`log(x, n)` is `ln(x) / ln(n)`**, so it is an approximation, and it has the same rule as `ln`: `x` and `n` must be above `0`. A base of `1` gives `Infinity`.
 
 ### What is not built in, and how to get it
 
-There are no built-in constants and no `sqrt`, `exp`, `min`, `max`, `round` or array-length function. The operators cover most of them:
+There are no built-in constants and no `sqrt`, `exp`, `min`, `max` or `round`. The operators cover most of them:
 
 ```psdo
 PI = 3.141592653589793
@@ -1098,7 +1116,7 @@ E = 2.718281828459045
 root = 16 ^ 0.5                 // => 4         square root
 cube = 27 ^ (1 / 3)             // => 3         any root
 growth = E ^ 0                  // => 1         exp(x) is E ^ x
-log2 = ln(8) / ln(2)            // => 3         log of any base (displayed rounded)
+log2 = log(8, 2)                // => 3         log of any base
 rounded = floor(2.5 + 0.5)      // => 3         round half up
 ```
 
@@ -1216,7 +1234,7 @@ A runtime error stops the program at once. It carries a stable `code`, a message
 | `indexOutOfBounds`  | `Index <n> out of bounds`                                                | read outside `0..size-1`, a fractional index, or a bad write index |
 | `noReturnValue`     | `Function "<f>" does not have a return value`                            | using the result of a function that does a bare `return`        |
 | `stackDepth`        | `Stack depth limit of 128 reached, ensure there are no infinite loops`   | more than 128 active calls                                      |
-| `executionLimit`    | `Execution limit of 165535 reached, ensure there are no infinite loops`  | more than 165,535 statements in one run                         |
+| `executionLimit`    | `Execution limit of 165535 reached, ensure there are no infinite loops`  | more than 165,535 statements and loop passes in one run                         |
 | `fieldOfNonObject`  | `Can't read field "<f>" of a number` (or `an array`)                    | `x.f` where `x` is not an object                                |
 | `methodOnNonObject` | `Can't call method "<m>" on a number` (or `an array`)                   | `x.m()` where `x` is not an object                              |
 | `noSuchField`       | `Class <C> has no field "<f>"`                                           | unknown field on an object                                      |
@@ -1235,7 +1253,7 @@ A runtime error stops the program at once. It carries a stable `code`, a message
 | Limit                     | Value   | Notes                                                              |
 | ------------------------- | ------- | ------------------------------------------------------------------ |
 | Active calls (call depth) | 128     | functions, methods and constructors together                       |
-| Statements per run        | 165,535 | counted for every statement executed, including inside functions, the count restarts for each REPL input |
+| Statements per run        | 165,535 | counted for every statement executed and every loop pass, including inside functions, the count restarts for each REPL input |
 
 **Where the line number points.** The `line` is the statement being executed when the error happened in your source. An error inside a function is reported on the failing line **inside the function**. An error raised inside a prelude function (for example `abs([1])`) reports a line number from the prelude text, which means nothing in your file.
 
@@ -1359,7 +1377,7 @@ Two helpers are exported for front ends:
 
 ### A session in the terminal
 
-`scripts/repl.mts` is a small terminal front end (`npm run psdo-repl`). Lines starting with `:` are commands: `:vars`, `:stats`, `:trace` (print the frame events each input produces), `:reset`, `:help`, `:quit`. Ctrl-C drops a half-typed block, Ctrl-D leaves.
+`src/cli.ts` is a small terminal front end (the `psdo` command, or `npm run psdo-repl` in the repo). Lines starting with `:` are commands: `:load <file>`, `:reload`, `:vars`, `:stats`, `:trace` (print the frame events each input produces), `:reset`, `:help`, `:quit`. Ctrl-C drops a half-typed block, Ctrl-D leaves.
 
 ```repl
 >>> x = 5
@@ -1556,7 +1574,7 @@ left = q.size()                  // => 1
 - **Expressions:** indexing or `.field` access directly on a call result, a `new` expression or an array literal. expressions that continue over several lines.
 - **Functions:** nested or anonymous functions, closures, functions as values, default or variable-length arguments, overloading.
 - **Classes:** inheritance, interfaces, static members, field initialisers, destructors, comparing objects.
-- **Library:** an array-length function, built-in constants (`PI`, `E`), `sqrt`/`exp`/`min`/`max`/`round`, string or input/output functions.
+- **Library:** built-in constants (`PI`, `E`), `sqrt`/`exp`/`min`/`max`/`round`, string or input/output functions.
 - **Instrumentation:** only the compiler's own prelude functions can emit synthetic frame events (currently only `swap`).
 
 ### Behaviour that surprises people
@@ -1590,7 +1608,6 @@ left = q.size()                  // => 1
 
 These are bugs or gaps in the current implementation rather than language rules.
 
-- **An infinite loop with an empty body is not stopped.** The execution limit counts statements executed, and a loop whose body has no statements never adds to the count, so `while 1 do` ... `endwhile` with nothing inside runs forever (the same is true of a `for` with an enormous range). A loop that has at least one statement in its body is always stopped.
 - **Statements do not need a newline between them** (`x = 1 y = 2` and `if 1 then x = 1 endif` parse), but don't rely on it.
 - **Frames and error lines from inside a prelude function** use the prelude's line numbers, not lines of your program.
 - **After a failed REPL input**, arrays are restored from a copy and receive new structure ids (their contents are intact).

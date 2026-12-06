@@ -1,4 +1,4 @@
-function log(n)
+function log10(n)
     return
 endfunction
-x = log(1)                  // RUNTIME: does not have a return value
+x = log10(1)                  // RUNTIME: does not have a return value

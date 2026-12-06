@@ -393,8 +393,9 @@ export class Interpreter {
       }
       case "While": {
         let condition = toNum(this.evaluate(stmt.condition, scope)) !== 0;
-
+        
         while (condition) {
+          this.tick();
           stmt.block.forEach(s => this.execute(s, scope));
           condition = toNum(this.evaluate(stmt.condition, scope)) !== 0;
         }
@@ -408,6 +409,7 @@ export class Interpreter {
         const done = (i: number) => stmt.dir === "TO" ? i > to : i < to;
 
         for (let i = from; !done(i); i = step(i)) {
+          this.tick();
           writeVar(stmt.name, i, scope);
           stmt.block.forEach(s => this.execute(s, scope));
         }
@@ -425,11 +427,15 @@ export class Interpreter {
     }
   }
 
+  private tick() {
+    if (++this.executionCount >= EXECUTION_LIMIT) fail("executionLimit", { limit: EXECUTION_LIMIT });
+  }
+
   private execute(stmt: Stmt, scope: Scope) {    
     const outerLine = this.line;
     this.line = stmt.line;
     try {
-      if (++this.executionCount >= EXECUTION_LIMIT) fail("executionLimit", { limit: EXECUTION_LIMIT });
+      this.tick();
       this.executeStmt(stmt, scope);
     } catch (e) {
       if (e instanceof RuntimeError && e.line === undefined) throw e.withLine(stmt.line);

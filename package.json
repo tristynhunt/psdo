@@ -1,8 +1,14 @@
 {
-  "name": "psdo-compiler",
+  "name": "@psdo/compiler",
   "version": "0.1.0",
-  "description": "lexer, parser, and interpreter for the psdo pseudocode language",
-  "author": "rgbtq",
+  "description": "A pseudocode language for teaching algorithms: every run produces a step-by-step trace for visualising comparisons, swaps and state",
+  "keywords": ["pseudocode", "education", "teaching", "algorithms", "interpreter", "visualisation", "repl"],
+  "author": "tristynhunt",
+  "license": "MIT",
+  "homepage": "https://github.com/tristynhunt/psdo#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/tristynhunt/psdo.git" },
+  "bugs": { "url": "https://github.com/tristynhunt/psdo/issues" },
+  "engines": { "node": ">=20" },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -12,9 +18,8 @@
       "default": "./dist/index.js"
     }
   },
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
+  "bin": { "psdo": "./dist/cli.js" },
   "scripts": {
     "prelude": "tsx scripts/build-prelude.ts",
     "prebuild": "npm run clean && npm run prelude",
@@ -23,13 +28,14 @@
     "clean": "rimraf dist",
     "dev": "tsc -p tsconfig.build.json --watch",
     "typecheck": "tsc --noEmit",
-    "psdo-repl": "npx tsx scripts/repl.mts",
+    "psdo-repl": "tsx src/cli.ts",
     "test": "vitest run",
     "lexer-test": "tsx manual/lexer-test.ts",
     "ast-test": "tsx manual/ast-test.ts",
     "interp-test": "tsx manual/interp-test.ts",
     "run-test": "tsx manual/run-test.ts",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "prepublishOnly": "npm run check && npm run build"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",
